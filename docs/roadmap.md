@@ -92,7 +92,8 @@ Newest first. Refined decisions only.
   stories 1.1 to 1.4; epic 7 "Home and the alarm work for everyone", items 7.1 to 7.5; epic 8 design polish; epic 9
   widgets; item 10 Settings as a native Form (one page first); item 11 demo mode saves nothing. One release. New
   ideas go to 1.2.
-- **Waits for 1.2:** items 2 to 6 (theme polish, "Pop for fun" feel, Mood ring pop, travel buffer, Watch and Mac).
+- **Waits for 1.2:** items 2 to 6 (theme polish, "Pop for fun" feel, Mood ring pop, travel buffer, Watch and Mac)
+  and item 12 (pop without joining on this phone).
 - **Purchases approved:** none new.
 - **Go-aheads:** merge, standing for all 1.1 items as each passes review, when the merge uploads and deploys nothing
   (2026-11-16, 2026-11-18). From 2026-11-19, Graham's written exception (decision log) lets Opus also make 1.1
@@ -553,6 +554,19 @@ his phone with the test build. The audit walk doesn't reach widgets, so the phon
 - The Mac app would also fix a known iOS limit: when the phone is unlocked, AlarmKit shows a banner, not a full
   screen.
 - Large. Plan separately before building.
+
+### 12. Pop without joining on this phone (added 2026-11-28, 1.2)
+*As someone who joins meetings from my computer, I want to stop the alarm without the meeting app opening on my
+phone, so I can join where I'm working.*
+- Given an alarm for a meeting with a link, then the alarm screen offers "Join elsewhere" beside Not going and
+  Snooze. Tapping it stops and clears the alarm like a pop, and no app opens.
+- Given Settings, then "Open meetings on this iPhone" is on by default. When it's off, popping the bubble stops and
+  clears the alarm without opening any app, and the alarm screen offers "Join here" instead of "Join elsewhere".
+- Either way, the meeting stays on Home with Join until it starts, so it can still be joined from the phone.
+- The bubble stays the main button; Not going and Snooze work as today. Both words are at least 44 pt, grow with
+  text size, and have VoiceOver labels. Applies to the Lock Screen alarm's button too where AlarmKit allows.
+- Free, not Pro. Saved like other settings; demo mode saves nothing.
+- Steps: Opus shapes the words and the Lock Screen case; Sonnet builds with tests; Opus reviews.
 
 ## Small follow-ups
 - tangomike.app: add an App Store link to Pop In's entry now that the store page is live. Not yet approved.
