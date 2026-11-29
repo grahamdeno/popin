@@ -93,7 +93,7 @@ Newest first. Refined decisions only.
   widgets; item 10 Settings as a native Form (one page first); item 11 demo mode saves nothing. One release. New
   ideas go to 1.2.
 - **Waits for 1.2:** items 2 to 6 (theme polish, "Pop for fun" feel, Mood ring pop, travel buffer, Watch and Mac)
-  and item 12 (pop without joining on this phone).
+  and items 12 (pop without joining on this phone) and 13 (Pop for fun from the alarm screen).
 - **Purchases approved:** none new.
 - **Go-aheads:** merge, standing for all 1.1 items as each passes review, when the merge uploads and deploys nothing
   (2026-11-16, 2026-11-18). From 2026-11-19, Graham's written exception (decision log) lets Opus also make 1.1
@@ -567,6 +567,19 @@ phone, so I can join where I'm working.*
   text size, and have VoiceOver labels. Applies to the Lock Screen alarm's button too where AlarmKit allows.
 - Free, not Pro. Saved like other settings; demo mode saves nothing.
 - Steps: Opus shapes the words and the Lock Screen case; Sonnet builds with tests; Opus reviews.
+
+### 13. Pop for fun from the alarm screen (added 2026-11-28, 1.2)
+*As someone waiting for a meeting to start, I want the alarm screen to offer Pop for fun, so I don't have to find it
+in the menu.*
+- Given the alarm screen appears while the meeting is still at least a minute away, then it shows "Pop for fun until
+  it starts". (Not a fixed three minutes: the alarm rings 2 minutes before by default, so a fixed point would usually
+  come before the alarm screen shows.)
+- Tapping it opens Pop for fun's "pop away the minutes" mode, which ends when the meeting starts.
+- It's hidden once the meeting has started. With Reduce Motion it opens the still version, as the menu does.
+- Pop for fun stays in the ⋯ menu.
+- At least 44 pt, grows with text size, VoiceOver label; Not going, Snooze and item 12's word keep their places.
+- Steps: Opus places it on the alarm screen; Sonnet builds with tests; Opus reviews. Ties to item 3 ("Pop for fun"
+  feel).
 
 ## Small follow-ups
 - tangomike.app: add an App Store link to Pop In's entry now that the store page is live. Not yet approved.
