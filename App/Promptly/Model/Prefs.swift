@@ -140,20 +140,6 @@ enum BallStyle: String, CaseIterable, Sendable {
     case steady
 }
 
-/// How cards on Home are drawn. The white plate is the default; glass is behind the debug switch in Settings,
-/// Diagnostics, for Graham's phone check, and is removed before release.
-enum CardStyle: String, CaseIterable, Sendable {
-    case plate
-    case glass
-
-    static let key = "cardStyle"
-
-    /// The stored choice, or the plate.
-    static var current: CardStyle {
-        Prefs.current.defaults.string(forKey: key).flatMap(CardStyle.init(rawValue:)) ?? .plate
-    }
-}
-
 /// Settings and small state, kept in the shared App Group so the widget (next sprint) can read them.
 final class Prefs: @unchecked Sendable {
     static let suite = SettingsSuite.real
@@ -192,11 +178,6 @@ final class Prefs: @unchecked Sendable {
     var ballStyle: BallStyle {
         get { BallStyle(rawValue: defaults.string(forKey: "ballStyle") ?? "") ?? .bubble }
         set { defaults.set(newValue.rawValue, forKey: "ballStyle") }
-    }
-
-    var cardStyle: CardStyle {
-        get { CardStyle(rawValue: defaults.string(forKey: CardStyle.key) ?? "") ?? .plate }
-        set { defaults.set(newValue.rawValue, forKey: CardStyle.key) }
     }
 
     /// Countdown card on the Lock Screen and in the Dynamic Island for ten minutes before the alarm. Default on.
@@ -398,6 +379,13 @@ final class Prefs: @unchecked Sendable {
         set { defaults.set(Array(newValue).sorted(), forKey: "skippedMeetingIDs") }
     }
 
+    /// Meetings the owner popped themselves (story 1.4): the only ones that count as "in a meeting". Not the same as
+    /// cleared, which also holds Not going and meetings cleared along with another. Added in 1.1.
+    var poppedMeetingIDs: Set<String> {
+        get { Set(defaults.stringArray(forKey: "poppedMeetingIDs") ?? []) }
+        set { defaults.set(Array(newValue).sorted(), forKey: "poppedMeetingIDs") }
+    }
+
     /// Meetings whose alarm was dismissed on the Lock Screen: no more repeats for them (story 1.2). Not the same as
     /// cleared: the meeting stays on Home. Added in 1.1; older versions ignore it.
     var dismissedMeetingIDs: Set<String> {
@@ -416,6 +404,13 @@ final class Prefs: @unchecked Sendable {
     var repeatAlarmIDs: [String: [String]] {
         get { (defaults.dictionary(forKey: "repeatAlarmIDs") as? [String: [String]]) ?? [:] }
         set { defaults.set(newValue, forKey: "repeatAlarmIDs") }
+    }
+
+    /// Meetings dropped by picking another at the same minute (story 1.1): no alarm, a quiet line with Join. Added in
+    /// 1.1; older versions ignore it.
+    var clashDroppedIDs: Set<String> {
+        get { Set(defaults.stringArray(forKey: "clashDroppedIDs") ?? []) }
+        set { defaults.set(Array(newValue).sorted(), forKey: "clashDroppedIDs") }
     }
 }
 

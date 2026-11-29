@@ -6,9 +6,9 @@ enum Brand {
     static var coral: Color { GumColors.accent }
     static var coralLight: Color { GumPalette.current.accentLight }
     static var coralDark: Color { GumPalette.current.accentDark }
-    static let ink = Color(red: 0x14 / 255, green: 0x14 / 255, blue: 0x14 / 255)
+    static let ink = Tokens.ink
     /// 8:1 on white; stays readable on the glass pane over the bubble.
-    static let secondary = Color(red: 0x4A / 255, green: 0x4A / 255, blue: 0x4A / 255)
+    static let secondary = Tokens.secondary
     /// Pink for small words on white (links, labels): the bubble pinks are too light to read at small sizes.
     static var accentText: Color { GumPalette.current.accentText }
     static let hairline = Color(red: 0xEF / 255, green: 0xEF / 255, blue: 0xEF / 255)
@@ -44,19 +44,15 @@ struct Plate: ViewModifier {
     }
 }
 
-/// A card: keeps text readable when the bubble rises behind it. The white plate by default; glass only when the
-/// debug switch in Settings, Diagnostics asks for it (Graham's phone check).
+/// A card: keeps text readable when the bubble rises behind it. Always the white plate (7.1; the glass option was
+/// removed before 1.1 shipped).
 struct GlassCard: ViewModifier {
     func body(content: Content) -> some View {
-        let padded = content
+        content
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)
             .padding(.vertical, 20)
-        if CardStyle.current == .glass {
-            padded.glassEffect(.regular, in: .rect(cornerRadius: 24))
-        } else {
-            padded.plate(cornerRadius: 24)
-        }
+            .plate(cornerRadius: 24)
     }
 }
 

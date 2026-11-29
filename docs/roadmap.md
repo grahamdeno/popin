@@ -45,6 +45,17 @@ Newest first. Refined decisions only.
 |---|---|---|
 | 2026-11-19 | The seven findings first proposed for later (GR-16, GR-20, GR-21, GR-22, D-15, D-18, D-20) are in 1.1 as stories 8.13 to 8.17 | Graham: handle them in 1.1 |
 | 2026-11-19 | A missed alarm goes quiet for up to 15 minutes before the next meeting's alarm rather than risk silencing it | Graham chose the quiet gap (option A): the meeting he can still make always rings |
+| 2026-11-19 | Answering a shared alarm keeps its same-minute neighbour on Home as "Not ringing" with Join | Graham approved: one tap never loses a meeting (story 1.3) |
+| 2026-11-19 | A clash pick can be undone from the "Not ringing" line until the meeting starts | Graham approved: a mis-tapped pick is reversible, like Not going (story 1.1) |
+| 2026-11-19 | On a call on this phone, the alarm is the quiet full-screen one, not a nudge | iOS can't hold back a scheduled alarm or see calls while Pop In is closed; Graham approved (story 1.4) |
+| 2026-11-19 | Settings stays as built, not a native Form | Graham decided from the walk pictures (item 10); the trial is removed |
+| 2026-11-20 | Test build 1.1 from main at 2f2ecb6: `testflight.yml` run by hand (run 44677075012, upload on) | Under Graham's written exception for 1.1. The `testflight` branch is on 1.0's history and can't move without a force-push, so the workflow was run on main instead |
+| 2026-11-20 | Second test build 1.1 from main at cdd049a: `testflight.yml` run by hand (run 44704016605, upload on) | Under Graham's written exception; adds #100 (demo mode doesn't open links) and #101 (widget and Lock Screen contrast) before Graham tests, so the store page can declare Sufficient Contrast. This is the build to test and ship |
+| 2026-11-20 | Graham passed the second 1.1 test build (cdd049a): nothing in 1.1 needs correction | His phone test; next is Fable's go-live assessment, then the ship go |
+| 2026-11-20 | One-time exception for 1.1 only: Grok presses Submit for Review after reading the submission back to Graham and getting his yes. Release stays Graham's. The playbook rule is unchanged for every other release | Graham's decision |
+| 2026-11-20 | Third test build 1.1 from main at e9bfe11: `testflight.yml` run by hand (run 44752985399, upload on) | Under Graham's written exception; removes the Plate/Glass card switch (#104, Graham's go) and puts the white plate under Pop for fun's words. Graham opens it and confirms Home looks the same; this is the build to ship |
+| 2026-11-20 | Ship go for 1.1 at e9bfe11 (build 1059), which also confirms the ship allowance | Graham, after the go-live assessment. Tests passed on e9bfe11 (run 44752973079). Store screenshots published from run 44756541803 (`publish-screenshots.yml`, a ship trigger), with the clash pick replacing Running late. Grok fills App Store Connect and presses Submit for Review under the one-time exception; Release and the site (#87) wait for Apple's approval |
+| 2026-11-20 | 1.1 build 1059 submitted for review at 11:07 Eastern (Grok, under the one-time exception); manual release on; status Waiting for Review | At Release: Graham presses Release; Grok publishes the accessibility labels (left as drafts so 1.0's page doesn't claim them early) and checks the live page; Opus refreshes the site's pictures and merges #87 |
 | 2026-11-19 | Story 1.2 plans on a 15-minute alert (an iPhone alarm rings about 15 minutes, and AlarmKit alarms ring like Clock); no separate phone test | Published measurements; Graham asked not to be given a manual test |
 | 2026-11-19 | A missed alarm with no later meeting to hand over to stops when its meeting ends | Graham's decision; it never rings overnight |
 | 2026-11-19 | 1.1 carries every finding from Grok's design review: epics 8 to 11 join epics 1 and 7, in one release. Items 2 to 6 stay in 1.2. Epics 8 and 9 are still to shape; each is shaped and read back before it's built, and the scope stays frozen to what they list | Graham: one release; Pop In has no active users yet |
@@ -81,7 +92,8 @@ Newest first. Refined decisions only.
   stories 1.1 to 1.4; epic 7 "Home and the alarm work for everyone", items 7.1 to 7.5; epic 8 design polish; epic 9
   widgets; item 10 Settings as a native Form (one page first); item 11 demo mode saves nothing. One release. New
   ideas go to 1.2.
-- **Waits for 1.2:** items 2 to 6 (theme polish, "Pop for fun" feel, Mood ring pop, travel buffer, Watch and Mac).
+- **Waits for 1.2:** items 2 to 6 (theme polish, "Pop for fun" feel, Mood ring pop, travel buffer, Watch and Mac)
+  and items 12 (pop without joining on this phone) and 13 (Pop for fun from the alarm screen).
 - **Purchases approved:** none new.
 - **Go-aheads:** merge, standing for all 1.1 items as each passes review, when the merge uploads and deploys nothing
   (2026-11-16, 2026-11-18). From 2026-11-19, Graham's written exception (decision log) lets Opus also make 1.1
@@ -123,6 +135,9 @@ the meeting I choose rings.
 - Given the user doesn't pick, then the same-minute meetings ring once together (see 1.3).
 - Picking never changes the calendar. Calendar access stays read only.
 - Settled 2026-11-16: only meetings that start in the same minute clash. Partial overlaps are not a clash.
+- Approved by Graham 2026-11-19: the "Not ringing" line also has Undo
+  until the meeting starts, so a mis-tapped pick can be reversed, as Not going can (7.2); undone after its ring time,
+  its alarm comes up at once. A dropped meeting appears only on that line.
 
 #### 1.2 A missed alarm keeps ringing until it's handled or the next meeting takes over (changed 2026-11-19)
 As someone who sometimes misses an alarm, I want it to keep ringing at the same volume until I deal with it or my
@@ -181,6 +196,11 @@ phone I see what needs me now.
 - Given that stack, when the user pops the current alarm or chooses Not going, then the whole stack clears.
 - Given two meetings start at the same minute and no pick was made, then one alarm rings showing both, with a Join
   for each.
+- Approved by Graham 2026-11-19: popping or Not going on a shared alarm stops the same-minute
+  meetings ringing but doesn't clear them; they stay on Home as story 1.1's "Not ringing" line with Join, so a
+  meeting is never lost by answering its neighbour. Snooze snoozes them together. A meeting seconds later in the same
+  minute never takes over. Undo right after the pop brings everything back; Undo later on the quiet line brings back
+  only the skipped meeting.
 
 #### 1.4 Gentler alarms while in a meeting
 As someone already in a meeting, I want the next meeting's alarm to be gentle, so it doesn't startle me or
@@ -191,9 +211,12 @@ interrupt others while I'm speaking.
   meeting app is on a call), when the next alarm comes due, then there is no full-screen takeover. It's a nudge
   instead: a soft sound or haptic with Join.
 - Given the earlier meeting has ended, then alarms return to normal.
-- Open (check before shaping the build): can Pop In tell that the phone is on a call without network or new data
-  collection (for example, through CallKit's call observer)? Can AlarmKit play a quieter alarm, or does it need a
-  separate quiet sound file?
+- Answered 2026-11-19 (Opus, from the code and Apple's documentation): AlarmKit has no volume setting, so the quiet
+  alarm is a separate sound file (`quiet_alarm.wav`, the recorded pops at a quarter of the level). CallKit's call
+  observer only reports while Pop In is running, and a scheduled AlarmKit alarm can't be held back at the moment it
+  fires, so "no takeover while on a call on the phone" can't be built as written. Built: any alarm that rings while
+  a popped meeting is still running uses the quiet sound, full screen as usual. Graham approved 2026-11-19: the quiet
+  full-screen alarm covers the on-the-phone case in 1.1.
 
 **Out of scope:** a "joined elsewhere" button. Revisit if this epic isn't enough.
 
@@ -317,6 +340,9 @@ thinking.
 - The screenshot pipeline stores landscape iPad frames the right way round before they are published.
 - Checked by: the pictures from `screenshots.yml`; Grok on the live store after 1.1 is approved. Publishing and
   uploading happen under 1.1's ship go.
+- Checked 2026-11-19 (Opus): the pipeline already stores iPad frames upright (`screenshots.yml` turns sideways frames;
+  the `appstore-screenshots` branch from run 43700633526 holds 2752 x 2064 upright pictures). The live store still has
+  the older sideways ones; they are replaced with 1.1's pictures under the ship go (Grok).
 
 **Out of scope:** the rest of the design review (items 8 to 10, 1.2). A "Join" word on the card: only if 7.1's
 scrolling isn't enough at XXXL, and only with Graham's approval.
@@ -444,6 +470,36 @@ D-14, D-15, D-16, D-17, D-18, D-19, D-20; GR-10, GR-12 to GR-22). Every finding 
 - This deploys the site: it ships with 1.1 as a release trigger, after Graham confirms the ship allowance.
 - Checked by: a picture of the site at 1280 and 390 wide; review of `site/` and `docs/brand.md`.
 
+Added 2026-11-19 with Graham's approval: the review findings first set for later (GR-9, D-6, GR-23, GR-24, GR-25).
+
+#### 8.18 Calendars and first run at the largest text (GR-9)
+- Given an accessibility text size, then each account's "Turn all off" sits under the account name, so names don't
+  break mid-word, and stays at least 44 pt.
+- Given first run, then every pinned button (the calendar choices' Done and the welcome screens' buttons) has a solid
+  white backing to the bottom edge, so no words show behind or below it.
+- Checked by: big-text J1 and J7 pictures.
+
+#### 8.19 Home's top buttons (D-6)
+- Given Home, then ⋯ and the gear are two matching round glass buttons in one glass group, each at least 44 pt (not
+  the review's 40 pt, to keep the 44 pt rule). Names and VoiceOver labels are unchanged.
+- Checked by: J2 header checks and Home pictures.
+
+#### 8.20 One set of colors for the app and widgets (GR-24)
+- Given the app and the widgets, then ink and secondary come from one shared file, so the widgets' grey matches the
+  app's #4A4A4A. Unused code (the quiet-mode dimming) is removed. Corner radii and minimum heights stay as they are.
+- Checked by: the build; widget pictures on Graham's phone.
+
+#### 8.21 The site on phones (GR-23)
+- Given popin.tangomike.app on a phone, then "How it works" stacks with no sideways scroll, Support and Privacy stay
+  in the top bar (hidden under 360 px), links show a focus ring, and the unused `site/style.css` is removed.
+- This deploys the site: it ships with 8.12 and 8.17 under the ship go.
+- Checked by: the site pictures at 390 wide.
+
+#### 8.22 App Store accessibility labels (GR-25)
+- Given the App Store page, then it declares Larger Text, VoiceOver, Reduce Motion and Sufficient Contrast.
+- An App Store Connect change: Grok makes it at the ship, under the ship go.
+- Checked by: Grok's report of the live store page.
+
 ### 9. Epic: Widgets look like the app (approved 2026-11-18, in 1.1, shaped 2026-11-19)
 Goal: the widgets and the Live Activity read like Home, on every Home Screen look. From GR-11, D-12, D-13 (M5).
 The widgets stay light on a dark Home Screen (light only). Steps: Opus builds; Fable reviews; Graham checks them on
@@ -470,6 +526,9 @@ his phone with the test build. The audit walk doesn't reach widgets, so the phon
 - Sonnet builds the trial; Opus and Graham decide.
 - The trial view and its `formtrial` demo scene are removed, or adopted, before the 1.1 go-live verdict, as with 7.1's
   card switch (added 2026-11-19).
+- Decided 2026-11-19 (Graham): keep today's Settings. The walk pictures showed the two read much the same, and today's
+  keeps the Pro row and theme balls. The trial is removed. Revisit only if Settings gains several new pages or an
+  accessibility audit finds a problem a Form would fix.
 
 ### 11. Requirement: demo mode saves nothing (approved 2026-11-18, in 1.1)
 - Starting Pop In in demo mode (`-screenshots`) leaves the saved settings unchanged, including the theme and Surprise
@@ -497,6 +556,32 @@ his phone with the test build. The audit walk doesn't reach widgets, so the phon
 - The Mac app would also fix a known iOS limit: when the phone is unlocked, AlarmKit shows a banner, not a full
   screen.
 - Large. Plan separately before building.
+
+### 12. Pop without joining on this phone (added 2026-11-28, 1.2)
+*As someone who joins meetings from my computer, I want to stop the alarm without the meeting app opening on my
+phone, so I can join where I'm working.*
+- Given an alarm for a meeting with a link, then the alarm screen offers "Join elsewhere" beside Not going and
+  Snooze. Tapping it stops and clears the alarm like a pop, and no app opens.
+- Given Settings, then "Open meetings on this iPhone" is on by default. When it's off, popping the bubble stops and
+  clears the alarm without opening any app, and the alarm screen offers "Join here" instead of "Join elsewhere".
+- Either way, the meeting stays on Home with Join until it starts, so it can still be joined from the phone.
+- The bubble stays the main button; Not going and Snooze work as today. Both words are at least 44 pt, grow with
+  text size, and have VoiceOver labels. Applies to the Lock Screen alarm's button too where AlarmKit allows.
+- Free, not Pro. Saved like other settings; demo mode saves nothing.
+- Steps: Opus shapes the words and the Lock Screen case; Sonnet builds with tests; Opus reviews.
+
+### 13. Pop for fun from the alarm screen (added 2026-11-28, 1.2)
+*As someone waiting for a meeting to start, I want the alarm screen to offer Pop for fun, so I don't have to find it
+in the menu.*
+- Given the alarm screen appears while the meeting is still at least a minute away, then it shows "Pop for fun until
+  it starts". (Not a fixed three minutes: the alarm rings 2 minutes before by default, so a fixed point would usually
+  come before the alarm screen shows.)
+- Tapping it opens Pop for fun's "pop away the minutes" mode, which ends when the meeting starts.
+- It's hidden once the meeting has started. With Reduce Motion it opens the still version, as the menu does.
+- Pop for fun stays in the ⋯ menu.
+- At least 44 pt, grows with text size, VoiceOver label; Not going, Snooze and item 12's word keep their places.
+- Steps: Opus places it on the alarm screen; Sonnet builds with tests; Opus reviews. Ties to item 3 ("Pop for fun"
+  feel).
 
 ## Small follow-ups
 - tangomike.app: add an App Store link to Pop In's entry now that the store page is live. Not yet approved.
