@@ -55,6 +55,7 @@ Newest first. Refined decisions only.
 | 2026-11-20 | One-time exception for 1.1 only: Grok presses Submit for Review after reading the submission back to Graham and getting his yes. Release stays Graham's. The playbook rule is unchanged for every other release | Graham's decision |
 | 2026-11-20 | Third test build 1.1 from main at e9bfe11: `testflight.yml` run by hand (run 44752985399, upload on) | Under Graham's written exception; removes the Plate/Glass card switch (#104, Graham's go) and puts the white plate under Pop for fun's words. Graham opens it and confirms Home looks the same; this is the build to ship |
 | 2026-11-20 | Ship go for 1.1 at e9bfe11 (build 1059), which also confirms the ship allowance | Graham, after the go-live assessment. Tests passed on e9bfe11 (run 44752973079). Store screenshots published from run 44756541803 (`publish-screenshots.yml`, a ship trigger), with the clash pick replacing Running late. Grok fills App Store Connect and presses Submit for Review under the one-time exception; Release and the site (#87) wait for Apple's approval |
+| 2026-11-20 | 1.1 build 1059 (shipped commit e9bfe11) released; App Store Connect shows Ready for Distribution, November 20 | Graham pressed Release. On 2026-11-28 Opus refreshed the site pictures from the published store screenshots and merged #87 (a ship trigger under "Ship 1.1 at e9bfe11"), which deploys popin.tangomike.app. Grok published Larger Text, Reduced Motion and Sufficient Contrast (iPhone and iPad) on 2026-11-28 and checked the live page: 1.1, What's New, description, subtitle, 8 iPhone and 8 iPad screenshots (4th is the clash pick) and the three labels all match. No crashes on builds 1059 or 1056 in TestFlight. First in search for "Pop In Meeting Alarms" |
 | 2026-11-20 | 1.1 build 1059 submitted for review at 11:07 Eastern (Grok, under the one-time exception); manual release on; status Waiting for Review | At Release: Graham presses Release; Grok publishes the accessibility labels (left as drafts so 1.0's page doesn't claim them early) and checks the live page; Opus refreshes the site's pictures and merges #87 |
 | 2026-11-19 | Story 1.2 plans on a 15-minute alert (an iPhone alarm rings about 15 minutes, and AlarmKit alarms ring like Clock); no separate phone test | Published measurements; Graham asked not to be given a manual test |
 | 2026-11-19 | A missed alarm with no later meeting to hand over to stops when its meeting ends | Graham's decision; it never rings overnight |
@@ -75,7 +76,9 @@ Newest first. Refined decisions only.
 | 2026-11-16 | Pop In moves onto the playbook (1.0.0); 1.1 is the first release planned under it | One process across all apps |
 | 2026-11-16 | Epic "Ring only when it matters" approved as a 1.1 candidate | Found in real use on 1.0: several alarms rang at once |
 
-## Where things stand (2026-11-19)
+## Where things stand (2026-11-28)
+- 2026-11-20: 1.1 build 1059 (e9bfe11) released. 2026-11-28: site update #87 merged and deploying. Grok
+  published the accessibility labels and the live page checks out. Next: 1.2 planning (items 2 to 6, 12 and 13).
 - 1.0 (build 1056) approved and live in the US App Store, EU excluded. Grok checked on 2026-11-16: the page,
   subtitle, icon, 8 screenshots, Pop In Pro $6.99 and all three tips are live, and it shows up in search
   (12th for "Pop In Meeting Alarms").
@@ -587,4 +590,5 @@ in the menu.*
 - tangomike.app: add an App Store link to Pop In's entry now that the store page is live. Not yet approved.
 
 ## Shipped
+- 1.1 build 1059 from e9bfe11, released 2026-11-20.
 - 1.0 build 1056, approved 2026-11-16.
