@@ -1,4 +1,4 @@
-# App Store listing: Pop In: Meeting Alarms (1.0, owner decisions 2026-11-14)
+# App Store listing: Pop In: Meeting Alarms (1.0 owner decisions 2026-11-14; 1.1 live 2026-11-20)
 
 Decisions: Pro $6.99 one time; tips only for Pro owners at $1.99 / $4.99 / $9.99; lead with deep focus and privacy (no
 medical claims); EU stays out for 1.0. Character limits checked.
@@ -71,7 +71,7 @@ Pop In reads the iPhone's calendars (read only) and sets meeting alarms with Ala
 
 Sizes: iPhone 6.9" (1320 × 2868) and iPad 13" (2064 × 2752).
 
-## 1.1 draft (Opus, revised 2026-11-20; Fable reviews, then Graham reads it before the ship go. Nothing changes in App Store Connect until then)
+## 1.1 (live 2026-11-20, build 1059; Grok checked the live page on 2026-11-28 and it matches this section)
 
 **What's New (4000):**
 A missed alarm now keeps ringing.
@@ -94,17 +94,11 @@ A missed alarm now keeps ringing.
 • Add under FREE: "A missed alarm keeps ringing until you answer it or the meeting ends"
 • Add under FREE: "Two meetings at once? Pick the one that rings"
 
-**Accessibility (new on the store page, 8.22):** declare Larger Text, Reduce Motion and Sufficient Contrast (backed by the walk, the code and the contrast tests; the widget words were fixed in #101 for the second test build). Declare VoiceOver only after a hands-on VoiceOver pass of the common tasks on the phone. Grok sets these in App Store Connect at the ship.
+**Accessibility (new on the store page, 8.22):** Larger Text, Reduced Motion (Apple's name for the label) and Sufficient Contrast, published for iPhone and iPad on 2026-11-28 (backed by the walk, the code and the contrast tests; the widget words were fixed in #101 for the second test build). Declare VoiceOver only after a hands-on VoiceOver pass of the common tasks on the phone. Grok published them after Release.
 
 **Review notes, lines to add:**
 A missed alarm keeps ringing until it is dismissed, its meeting ends, or the next meeting is about to ring. Dismiss on the Lock Screen ends the repeats. When two meetings start at the same minute, Home offers "Pick one"; the other meeting gets no alarm and stays on Home with Join. All of this is planned on the device; there is still no network use and no data collection.
 
-**Screenshots:** retake all six from 1.1's screenshot run (iPhone 6.9" and iPad 13"; iPad upright, 7.5). The pictures change because Home, the alarm screen and Settings changed. Captions:
-1. Home, growing bubble: "Lose track of time, not calls" (unchanged)
-2. Locked alarm, full screen: "Missed it? It rings again" (was "A real alarm, even on silent")
-3. Pop mid-burst: "Pop it. You're in." (unchanged)
-4. Two meetings at the same time, Pick one open (9-clash): "Double-booked? Pick one" (replaces Running late)
-5. Theme grid: "New themes all year (Pro)" (was "Twelve themes, more all year (Pro)", six words; no count to go stale)
-6. Settings, per calendar: "Pick which calendars ring" (was "Smart alarms. Nothing leaves your iPhone"; the privacy line stays in the promotional text)
+**Screenshots (live):** 8 for iPhone 6.9" and 8 for iPad 13", from the screenshot run 44756541803 (branch `appstore-screenshots`), with no caption text on the pictures. The 4th iPhone picture is the clash screen with Pick one open (9-clash), in place of Running late. The captions planned here earlier ("Double-booked? Pick one" and the rest) were not used; adding captions would be a later listing change.
 
 **Unchanged:** name, subtitle, keywords, price, age rating, privacy label (Data Not Collected), URLs.
