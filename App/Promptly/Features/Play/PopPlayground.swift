@@ -5,6 +5,8 @@ import SwiftUI
 /// scores, and it changes every 5 seconds), and the Waiting room (pop until the next meeting, then pop its bubble
 /// to join). Golden bubbles are worth 5; quick pops in a row build a combo.
 struct PopPlayground: View {
+    /// Home's "Pop while you wait" skips the chooser and starts the waiting room.
+    var startInWaitingRoom = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
@@ -68,6 +70,7 @@ struct PopPlayground: View {
                 area = size
                 meeting = model.upcoming(at: .now).first { $0.start > .now && $0.start.timeIntervalSinceNow <= PopGame.waitingRoomReach }
                 if bubbles.isEmpty { bubbles = (0..<count).map { _ in PlayBubble.random(in: size, entering: false) } }
+                if startInWaitingRoom, meeting != nil, choosing { start(.waitingRoom) }
             }
             .onChange(of: size) { _, s in area = s }
         }

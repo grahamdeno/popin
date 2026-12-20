@@ -7,6 +7,8 @@ struct HomeView: View {
     @Environment(\.openURL) private var openURL
     @State private var addingReminder = false
     @State private var playing = false
+    /// True when Home opened Pop for fun straight into the waiting room.
+    @State private var playWaitingRoom = false
     @State private var showGallery = false
     @State private var showCalendars = ScreenshotMode.scene.map { [ScreenshotScene.settings, .pro, .manycals].contains($0) } ?? false
 
@@ -112,9 +114,12 @@ struct HomeView: View {
                     ProView().environment(model)
                 }
         }
-        .fullScreenCover(isPresented: $playing) { PopPlayground().environment(model) }
+        .fullScreenCover(isPresented: $playing) {
+            PopPlayground(startInWaitingRoom: playWaitingRoom).environment(model)
+        }
         // If a meeting's alarm arrived while Pop for fun was up, show its screen once the game steps aside.
         .onChange(of: playing) { _, open in
+            if !open { playWaitingRoom = false }
             guard !open, let m = model.arrived else { return }
             model.arrived = nil
             Task { @MainActor in
@@ -157,7 +162,10 @@ struct HomeView: View {
             maxSize: maxSize,
             onPop: next.map { meeting -> () -> Void in
                 { if let url = model.join(meeting), !ScreenshotMode.isOn { openURL(url) } }
-            } ?? (model.calendarAuthorized && model.alarmsAuthorized ? { playing = true } : nil)
+            } ?? (model.calendarAuthorized && model.alarmsAuthorized ? {
+                playWaitingRoom = false
+                playing = true
+            } : nil)
         )
         .environment(\.fortuneText, words)
     }
@@ -316,7 +324,10 @@ struct HomeView: View {
             .accessibilityShowsLargeContentViewer()
             Menu {
                 Button("Add a reminder", systemImage: "plus") { addingReminder = true }
-                Button("Pop for fun", systemImage: "circle.hexagongrid") { playing = true }
+                Button("Pop for fun", systemImage: "circle.hexagongrid") {
+                    playWaitingRoom = false
+                    playing = true
+                }
                 Button("Theme", systemImage: "paintpalette") { showGallery = true }
                 if let until = model.pausedUntil, until > .now {
                     Button("Resume alerts", systemImage: "bell") { model.resume() }
@@ -418,6 +429,22 @@ struct HomeView: View {
             }
             footer(meeting, now: now, demo: demo)
                 .padding(.top, 18)
+            if PopGame.showsHomeWaitingRoom(start: meeting.start, now: now, demo: demo) {
+                Button {
+                    playWaitingRoom = true
+                    playing = true
+                } label: {
+                    Text("Pop while you wait")
+                        .font(.system(.callout, design: .rounded).weight(.medium))
+                        .foregroundStyle(Brand.ink)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(Capsule().fill(Brand.quietFill))
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 10)
+                .accessibilityLabel("Pop while you wait")
+                .accessibilityHint("Opens the waiting room until this meeting starts")
+            }
             if let then {
                 Divider().overlay(Brand.hairline).padding(.top, 16)
                 thenRow(then, now: now).padding(.top, 12)
