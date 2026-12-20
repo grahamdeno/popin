@@ -130,10 +130,10 @@ final class Journeys: XCTestCase {
         a.shot("hello")
         a.accessibility("hello")
         a.labels("hello")
-        a.check("hello says what Pop In does", a.text(containing: "rings before each meeting").exists, severity: 2)
+        a.check("hello says what Pop In does", a.text(containing: "real alarm before every call").exists, severity: 2)
         // 8.14: hello and the calendar reason are one screen, so first run takes one tap fewer (4: calendars,
         // alarms, Done, Done).
-        a.check("hello says why Pop In needs the calendar", a.text(containing: "never changes them").exists, severity: 2)
+        a.check("hello says the calendar stays on this iPhone", a.text(containing: "Stays on this iPhone").exists, severity: 2)
         a.check("hello has no separate Get started step", !a.app.buttons["Get started"].exists, severity: 3)
         let allow = a.app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Allow calendar")).firstMatch
         let title = a.text(containing: "Never miss the start")
@@ -270,8 +270,8 @@ final class Journeys: XCTestCase {
         a.launch("home")
         let near = countdown(a)
         a.expect("the countdown is named (7 minutes)", near, severity: 3)
-        let hint = a.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Pop the bubble to join")).firstMatch
-        a.check("the hint is showing in the near scene", hint.exists, severity: 3)
+        let hint = a.app.buttons["Join Zoom"].firstMatch
+        a.check("Join Zoom is showing in the near scene", hint.exists, severity: 3)
         a.check("the countdown keeps its size when the hint appears", abs(farHeight - near.frame.height) < 1, severity: 3,
                 detail: "a day away \(farHeight) pt; 7 minutes with the hint \(near.frame.height) pt")
         // 8.9: on a regular-width iPad the countdown starts at 110 pt (a line about 131 pt tall; iPhone's 88 pt is about
@@ -396,7 +396,7 @@ final class Journeys: XCTestCase {
         a.pause(0.8)
         a.shot("sound")
         a.accessibility("sound")
-        a.check("Pro sounds are marked", a.any(containing: "Pro").exists, severity: 2)
+        a.check("Pro sounds are grouped", a.any(containing: "Pop In Pro").exists, severity: 2)
         a.back()
         a.pause(0.6)
         let popSound = a.app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Pop sound")).firstMatch
@@ -509,11 +509,11 @@ final class Journeys: XCTestCase {
         a.shot("empty")
         a.accessibility("empty")
         a.labels("empty")
-        a.expect("says nothing is coming up", a.any(containing: "Nothing coming up"), severity: 3)
-        let tryPop = a.app.buttons["Try a pop"]
-        a.check("Try a pop is at least 44 pt", tryPop.exists && tryPop.frame.height >= 43.5, severity: 2,
+        a.expect("says the next two days are clear", a.any(containing: "Clear skies"), severity: 3)
+        let tryPop = a.app.buttons["Pop for fun"]
+        a.check("Pop for fun is at least 44 pt", tryPop.exists && tryPop.frame.height >= 43.5, severity: 2,
                 detail: "height \(tryPop.frame.height)")
-        a.tap("Try a pop", tryPop, severity: 3)
+        a.tap("Pop for fun", tryPop, severity: 3)
         a.pause(1.5)
         a.shot("demo")
         a.labels("demo")
@@ -648,35 +648,29 @@ final class Journeys: XCTestCase {
         // 8.13: a reminder offers Skip; Not going stays for meetings.
         a.expect("the reminder offers Skip", a.app.buttons["Skip"], timeout: 2, severity: 2)
         a.check("the reminder doesn't say Not going", !a.app.buttons["Not going"].exists, severity: 2)
-        // 8.10: with a reminder saved, the sheet's list has an Edit button of at least 44 pt.
-        if a.tap("More", a.app.buttons[Journeys.more], severity: 2),
-           a.tap("Add a reminder", a.app.buttons["Add a reminder"], severity: 2, timeout: 2) {
+        // 8.10: with a reminder saved, each row has a Delete button of at least 44 pt. Home's + opens the sheet.
+        if a.tap("Add a reminder", a.app.buttons["home-plus"], severity: 2) {
             a.pause(1)
-            let editButton = a.app.buttons["Edit"].firstMatch
-            if a.expect("Edit on your reminders", editButton, timeout: 2, severity: 2) {
-                a.check("Edit is at least 44 pt", editButton.frame.height >= 44, severity: 2,
-                        detail: "height \(editButton.frame.height)")
+            let deleteButton = a.app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Delete ")).firstMatch
+            if deleteButton.waitForExistence(timeout: 2) {
+                a.check("Delete on a reminder is at least 44 pt", deleteButton.frame.height >= 44, severity: 2,
+                        detail: "height \(deleteButton.frame.height)")
             }
+            a.check("the reminder sheet has no Edit button", !a.app.buttons["Edit"].exists, severity: 2)
             a.tap("Cancel", a.app.buttons["Cancel"].firstMatch, severity: 1)
             a.pause(0.6)
         }
         // 1.1: two meetings at the same minute: Home says so and offers a pick; picking leaves a quiet line.
         a.launch("clash")
         a.shot("clash-pick", note: "Two meetings at the same minute: Pick one")
-        let pick = a.app.buttons["clash-pick"].firstMatch
+        let pick = a.app.descendants(matching: .any).matching(identifier: "clash-pick").firstMatch
         if a.expect("Home offers a pick for the clash", pick, timeout: 3, severity: 3) {
             a.revealOnScreen(pick)
-            a.check("Pick one is at least 44 pt", pick.frame.height >= 44, severity: 2, detail: "height \(pick.frame.height)")
-            if a.tap("Pick one", pick, severity: 2), settled(a, 0.8),
-               a.tap("Design review", onScreen(a, a.app.buttons.matching(NSPredicate(format: "label == %@", "Design review"))),
+            a.check("the clash card is at least 44 pt", pick.frame.height >= 44, severity: 2, detail: "height \(pick.frame.height)")
+            a.expect("Ring for both is offered", a.app.buttons["Ring for both"], severity: 2)
+            if a.tap("Design review", onScreen(a, a.app.buttons.matching(NSPredicate(format: "label == %@", "Design review"))),
                      severity: 2, timeout: 2) {
                 a.pause(1)
-                // On the small phone the first tap can land while the menu is still settling; try once more.
-                let item = onScreen(a, a.app.buttons.matching(NSPredicate(format: "label == %@", "Design review")))
-                if !a.text(containing: "Not ringing").exists, item.exists, item.isHittable {
-                    a.check("the pick took on the first tap", false, severity: 1)
-                    item.tap(); a.pause(1)
-                }
                 a.shot("clash-picked", note: "Client call drops to a Not ringing line with Join")
                 a.expect("the other meeting shows as Not ringing", a.text(containing: "Not ringing"), severity: 3)
             }
@@ -687,18 +681,22 @@ final class Journeys: XCTestCase {
         // Every tap goes through the recorder, so a control that can't be tapped is a failed check, not a stop.
         if a.tap("More", a.app.buttons[Journeys.more]) {
             a.pause(0.8)
-            a.shot("more-menu", note: "Add a reminder, Pop for fun, Pause alerts")
-            if a.tap("Add a reminder", a.app.buttons["Add a reminder"], timeout: 2) {
-                a.pause(1)
-                a.shot("add-reminder-sheet")
-                a.accessibility("add-reminder")
-                // 8.10: quick times, and Add waits for a title.
-                a.expect("the quick time In 15 min", a.app.buttons["In 15 min"], timeout: 2, severity: 2)
-                a.expect("Pick a time", a.app.buttons["Pick a time"], timeout: 2, severity: 2)
-                let add = a.app.buttons["Add"].firstMatch
-                a.check("Add is disabled until there's a title", add.exists && !add.isEnabled, severity: 2)
-                a.check("the footer says this device", a.any(containing: "this device").exists, severity: 1)
-            }
+            a.shot("more-menu", note: "Pop for fun, Theme, Pause alerts")
+            a.check("More does not repeat Add a reminder", !a.app.buttons["Add a reminder"].exists, severity: 2)
+            a.tapAt(0.5, 0.2)
+            a.pause(0.4)
+        }
+        if a.tap("Add a reminder", a.app.buttons["home-plus"], timeout: 2) {
+            a.pause(1)
+            a.shot("add-reminder-sheet")
+            a.accessibility("add-reminder")
+            // 8.10: quick times, and Add waits for a title.
+            a.expect("the quick time 15 min", a.app.buttons["15 min"], timeout: 2, severity: 2)
+            a.expect("Custom", a.app.buttons["Custom"], timeout: 2, severity: 2)
+            let add = a.app.buttons["Add"].firstMatch
+            a.check("Add is disabled until there's a title", add.exists && !add.isEnabled, severity: 2)
+            a.check("the footer says this iPhone", a.any(containing: "this iPhone").exists, severity: 1)
+            a.check("Cancel is on the reminder sheet", a.app.buttons["Cancel"].exists, severity: 2)
         }
         // 8.15: Theme in the ⋯ menu opens the gallery; picking a theme takes 3 taps from Home.
         a.launch("home")

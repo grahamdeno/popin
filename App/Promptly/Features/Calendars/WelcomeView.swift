@@ -20,34 +20,58 @@ struct WelcomeView: View {
             CalendarsView(onDone: { step = .covered })
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
-                .background(Color.white.ignoresSafeArea())
+                .background(Brand.canvas.ignoresSafeArea())
+                .followingAppearance()
         default:
             ZStack {
-                Color.white.ignoresSafeArea()
+                Brand.canvas.ignoresSafeArea()
                 // The words scroll if they're large (big text sizes); the button always stays on screen.
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Wordmark().padding(.top, 8)
                         VStack(alignment: .leading, spacing: 12) {
                             Text(title)
-                                .font(.system(size: titleSize, weight: .semibold))
-                                .tracking(-0.9)
+                                .font(Brand.display(titleSize))
+                                .tracking(-0.4)
                                 .foregroundStyle(Brand.ink)
                                 .fixedSize(horizontal: false, vertical: true)
                             Text(message)
                                 .font(.system(size: bodySize))
                                 .foregroundStyle(Brand.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
+                            if step == .hello {
+                                Text("Read-only · Stays on this iPhone")
+                                    .font(.footnote.weight(.medium))
+                                    .foregroundStyle(Brand.secondary)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 6)
+                                    .background(Capsule().fill(Brand.quietFill))
+                            }
                             if step == .alarms { AlarmLooksPreview().padding(.top, 6) }
                         }
                         .glassCard()
                         .padding(.top, 12)
-                        // Story 8.14: the card sits in the top third and the whole bubble shows above the buttons.
-                        GumBall()
-                            .frame(width: ballSide, height: ballSide)
+                        // Practice pop on the first screen; Step 2 hides the bubble so the alarm sketches stay the hero.
+                        if step != .alarms {
+                            Button {
+                                PopHaptics.pop()
+                                PopSound.play()
+                            } label: {
+                                GumBall()
+                                    .frame(width: ballSide, height: ballSide)
+                            }
+                            .buttonStyle(.plain)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
+                            .accessibilityLabel("Try it — pop the bubble")
                             .animation(reduceMotion ? nil : .timingCurve(0.2, 0.7, 0.3, 1, duration: 0.9), value: step)
+                            if step == .hello {
+                                Text("Try it — pop the bubble")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(Brand.accentText)
+                                    .frame(maxWidth: .infinity)
+                            }
+                        }
                     }
                     .padding(.horizontal, 24)
                     // Story 8.9: on a wide iPad the column is at most 640 pt, centred.
@@ -76,7 +100,7 @@ struct WelcomeView: View {
                     .padding(.bottom, 16)
                     .padding(.top, 8)
                     // 8.18 (GR-9): a solid backing to the bottom edge, so large words don't show behind the button.
-                    .background(Color.white.ignoresSafeArea(edges: .bottom))
+                    .background(Brand.canvas.ignoresSafeArea(edges: .bottom))
                 }
             }
         }
@@ -94,7 +118,7 @@ struct WelcomeView: View {
     private var title: String {
         switch step {
         case .hello: "Never miss the start of a meeting"
-        case .alarms: "Then, permission to ring"
+        case .alarms: "Let Pop In ring through Silent"
         default: model.upcoming(at: .now).first.map { _ in "You're covered" } ?? "You're all set"
         }
     }
@@ -102,9 +126,9 @@ struct WelcomeView: View {
     private var message: String {
         switch step {
         case .hello:
-            return "Pop In rings before each meeting on your calendar. Pop the bubble to join the call. It reads the calendars on this device, including Google and Outlook accounts added in Settings, never changes them, and nothing leaves this device."
+            return "A real alarm before every call—even in Silent and Focus. Pop the bubble to jump right in."
         case .alarms:
-            return "Meetings with a video link ring like an alarm, even in Silent and Focus. Other events get a quiet notification. iPhone decides how the alarm looks:"
+            return "Meetings with a video link ring like an alarm, even in Silent and Focus. Here is how it looks:"
         default:
             if let next = model.upcoming(at: .now).first {
                 return "Next up: \(next.title), \(Countdown.time(next.start)). Pop In will ring \(model.leadMinutes) min before."

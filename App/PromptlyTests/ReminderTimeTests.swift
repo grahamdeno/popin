@@ -13,7 +13,7 @@ final class ReminderTimeTests: XCTestCase {
     }
 
     func testChipWords() {
-        XCTAssertEqual(ReminderTime.allCases.map(\.label), ["In 15 min", "30 min", "1 hour", "Pick a time"])
+        XCTAssertEqual(ReminderTime.allCases.map(\.label), ["15 min", "30 min", "1 hr", "Custom"])
     }
 
     func testAddNeedsATitle() {

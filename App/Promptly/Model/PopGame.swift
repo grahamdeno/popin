@@ -21,8 +21,17 @@ struct PopGame {
     static let goldenChance = 0.06
     /// Waiting room: the meeting's bubble takes over for the last 10 seconds.
     static let finaleLead: TimeInterval = 10
-    /// Waiting room is offered for a meeting starting within 15 minutes.
+    /// Waiting room is offered inside Pop for fun for a meeting starting within 15 minutes.
     static let waitingRoomReach: TimeInterval = 15 * 60
+    /// Home shows "Pop while you wait" only in the last 5 minutes before a real meeting.
+    static let homeWaitingRoomReach: TimeInterval = 5 * 60
+
+    /// Home's waiting-room button: a real meeting that has not started, within `homeWaitingRoomReach`.
+    static func showsHomeWaitingRoom(start: Date, now: Date, demo: Bool) -> Bool {
+        guard !demo else { return false }
+        let left = start.timeIntervalSince(now)
+        return left > 0 && left <= homeWaitingRoomReach
+    }
 
     let mode: Mode
     let started: Date

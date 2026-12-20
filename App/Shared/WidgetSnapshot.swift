@@ -82,7 +82,7 @@ enum WidgetTimeline {
     }
 }
 
-/// The count as the app writes it: "8" "min", "2 h" "05", "3" "days", "Now". Shared by Home and the widgets (9.1).
+/// The count as the app writes it: "8" "min", "1h" "03m", "3" "days", "Now". Shared by Home and the widgets (9.1).
 enum CountText {
     static func parts(now: Date, start: Date) -> (big: String, unit: String) {
         let seconds = Int(start.timeIntervalSince(now).rounded(.up))
@@ -90,9 +90,19 @@ enum CountText {
         let minutes = Int((Double(seconds) / 60).rounded(.up))
         if minutes < 60 { return ("\(minutes)", "min") }
         let hours = minutes / 60
-        if hours < 24 { return ("\(hours) h", String(format: "%02d", minutes % 60)) }
+        if hours < 24 { return ("\(hours)h", String(format: "%02dm", minutes % 60)) }
         let days = hours / 24
         return ("\(days)", days == 1 ? "day" : "days")
+    }
+
+    /// "Started 1 min ago" once the meeting has begun; otherwise nil.
+    static func lateLabel(now: Date, start: Date) -> String? {
+        let late = now.timeIntervalSince(start)
+        guard late > 0 else { return nil }
+        let minutes = max(1, Int((late / 60).rounded(.down)))
+        if minutes < 60 { return minutes == 1 ? "Started 1 min ago" : "Started \(minutes) min ago" }
+        let hours = minutes / 60
+        return hours == 1 ? "Started 1 h ago" : "Started \(hours) h ago"
     }
 
     /// The short form for the Dynamic Island: "8m", "2h", "3d", "Now".

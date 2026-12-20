@@ -35,9 +35,9 @@ struct WorkHoursPage: View {
                 } label: {
                     Text(cal.veryShortWeekdaySymbols[day - 1])
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(on ? .white : Brand.ink)
+                        .foregroundStyle(on ? Brand.onInk : Brand.ink)
                         .frame(maxWidth: .infinity, minHeight: 40)
-                        .background(Circle().fill(on ? GumColors.dark : Color.black.opacity(0.06)))
+                        .background(Circle().fill(on ? Brand.ink : Brand.quietFill))
                         // The circle looks the same; the tap area is at least 44 pt (story 8.8).
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())

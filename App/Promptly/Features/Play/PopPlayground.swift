@@ -5,6 +5,8 @@ import SwiftUI
 /// scores, and it changes every 5 seconds), and the Waiting room (pop until the next meeting, then pop its bubble
 /// to join). Golden bubbles are worth 5; quick pops in a row build a combo.
 struct PopPlayground: View {
+    /// Home's "Pop while you wait" skips the chooser and starts the waiting room.
+    var startInWaitingRoom = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
@@ -30,7 +32,7 @@ struct PopPlayground: View {
         GeometryReader { geo in
             let size = geo.size
             ZStack {
-                Color.white.ignoresSafeArea()
+                Brand.canvas.ignoresSafeArea()
                 TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { tl in
                     let t = tl.date
                     ZStack {
@@ -68,6 +70,7 @@ struct PopPlayground: View {
                 area = size
                 meeting = model.upcoming(at: .now).first { $0.start > .now && $0.start.timeIntervalSinceNow <= PopGame.waitingRoomReach }
                 if bubbles.isEmpty { bubbles = (0..<count).map { _ in PlayBubble.random(in: size, entering: false) } }
+                if startInWaitingRoom, meeting != nil, choosing { start(.waitingRoom) }
             }
             .onChange(of: size) { _, s in area = s }
         }
@@ -75,6 +78,7 @@ struct PopPlayground: View {
         .task { await tick() }
         // Pop In's own alarm screen is the real meeting bubble: step aside for it.
         .onChange(of: model.arrived) { _, m in if m != nil { dismiss() } }
+        .followingAppearance()
     }
 
     // MARK: Pieces
@@ -101,7 +105,7 @@ struct PopPlayground: View {
                 .foregroundStyle(Brand.ink)
                 .padding(.horizontal, 14)
                 .frame(minHeight: 36)
-                .background(Color.white.opacity(Brand.plateOpacity), in: .capsule)
+                .background(Brand.card.opacity(Brand.plateOpacity), in: .capsule)
                 .glassEffect(.regular, in: .capsule)
                 .accessibilityAddTraits(.updatesFrequently)
             if let game, game.combo >= PopGame.comboFrom, !over {
@@ -110,7 +114,7 @@ struct PopPlayground: View {
                     .foregroundStyle(Brand.accentText)
                     .padding(.horizontal, 12)
                     .frame(minHeight: 36)
-                    .background(Color.white.opacity(Brand.plateOpacity), in: .capsule)
+                    .background(Brand.card.opacity(Brand.plateOpacity), in: .capsule)
                     .glassEffect(.regular, in: .capsule)
                     .accessibilityLabel("Combo \(game.combo)")
             }
@@ -121,7 +125,7 @@ struct PopPlayground: View {
                     .foregroundStyle(Brand.ink)
                     .frame(width: 44, height: 44)
             }
-            .background(Color.white.opacity(Brand.plateOpacity), in: .circle)
+            .background(Brand.card.opacity(Brand.plateOpacity), in: .circle)
             .glassEffect(.regular, in: .circle)
             .accessibilityLabel("Done")
         }
@@ -149,7 +153,7 @@ struct PopPlayground: View {
         }
         .padding(.horizontal, 16)
         .frame(minHeight: 48)
-        .background(Color.white.opacity(Brand.plateOpacity), in: .capsule)
+        .background(Brand.card.opacity(Brand.plateOpacity), in: .capsule)
         .glassEffect(.regular, in: .capsule)
         .id(target)
         .transition(.scale.combined(with: .opacity))
@@ -172,7 +176,7 @@ struct PopPlayground: View {
         }
         .padding(18)
         .frame(maxWidth: 420)
-        .background(Color.white.opacity(Brand.plateOpacity), in: .rect(cornerRadius: 28))
+        .background(Brand.card.opacity(Brand.plateOpacity), in: .rect(cornerRadius: 28))
         .glassEffect(.regular, in: .rect(cornerRadius: 28))
         .padding(.horizontal, 16)
     }
@@ -186,8 +190,8 @@ struct PopPlayground: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16).padding(.vertical, 10)
             .frame(minHeight: 56)
-            .foregroundStyle(primary ? Color.white : Brand.ink)
-            .background(RoundedRectangle(cornerRadius: 18).fill(primary ? Brand.ink : Color.white))
+            .foregroundStyle(primary ? Brand.onInk : Brand.ink)
+            .background(RoundedRectangle(cornerRadius: 18).fill(primary ? Brand.ink : Brand.card))
         }
         .buttonStyle(.plain)
     }
@@ -204,7 +208,7 @@ struct PopPlayground: View {
         }
         .padding(18)
         .frame(maxWidth: 420)
-        .background(Color.white.opacity(Brand.plateOpacity), in: .rect(cornerRadius: 28))
+        .background(Brand.card.opacity(Brand.plateOpacity), in: .rect(cornerRadius: 28))
         .glassEffect(.regular, in: .rect(cornerRadius: 28))
         .padding(.horizontal, 16)
     }

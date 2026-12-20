@@ -12,7 +12,7 @@ struct SettingsView: View {
             SettingsPage {
                 proRow
 
-                SettingsGroup("Meetings", note: "Meetings with a video link ring full screen. Other events get a quiet notification.") {
+                SettingsGroup("Meetings", note: "Smart rings full screen for video calls and quietly for everything else.") {
                     SettingsLink("Calendars", value: CalendarGroups.summary(model.calendars, disabled: model.disabledCalendarIDs)) {
                         CalendarsPage()
                     }
@@ -30,25 +30,12 @@ struct SettingsView: View {
                     SettingsLink("Work hours", value: model.workHours.summary()) {
                         WorkHoursPage()
                     }
-                    SettingsLink("Pause alerts", value: (model.pausedUntil ?? .distantPast) > .now ? "Until \(model.pausedUntil!.formatted(date: .omitted, time: .shortened))" : "Off") {
-                        ChoicePage(title: "Pause alerts", note: "No alarms or notifications until then. You can also pause from the menu on Home.",
-                                   options: [0, 1, 2, 99], selected: (model.pausedUntil ?? .distantPast) > .now ? 1 : 0,
-                                   label: { [0: "Off", 1: "1 hour", 2: "2 hours", 99: "Rest of today"][$0] ?? "" }) { v in
-                            switch v {
-                            case 0: model.resume()
-                            case 99: model.pause(until: PauseRule.endOfDay(from: .now))
-                            default: model.pause(until: .now.addingTimeInterval(Double(v) * 3600))
-                            }
-                        }
-                    }
                     SettingsToggle("Apple Reminders", detail: model.appleReminders
                                    ? "Reminders with a time ring like a meeting"
-                                   : "Ring for reminders with a time, like ones you ask Siri for",
+                                   : "Ring for reminders with a time",
                                    isOn: Binding(get: { model.appleReminders }, set: { on in
                                        if on { Task { await model.enableAppleReminders() } } else { model.appleReminders = false }
                                    }))
-                    SettingsToggle("Accepted meetings only", detail: "Skip meetings you haven't accepted yet",
-                                   isOn: Binding(get: { model.acceptedOnly }, set: { model.acceptedOnly = $0 }))
                 }
 
                 SettingsGroup("Alarm", note: model.testMessage) {
@@ -71,13 +58,7 @@ struct SettingsView: View {
                     }
                     .buttonStyle(.plain)
                     SettingsLink("Sound", value: model.alarmSound.label) {
-                        ChoicePage(title: "Alarm sound",
-                                   note: "Tap one to hear it. It rings at one steady volume. Apple plays Apple's alarm beep here and while Pop In is open, and Apple's default alarm on the Lock Screen.",
-                                   options: AlarmSoundChoice.available, selected: model.alarmSound, label: \.label,
-                                   locked: { $0.isPro && !model.store.isPro }) { choice in
-                            model.alarmSound = choice
-                            AlarmLoop.preview(choice)
-                        }
+                        SoundChoicePage()
                     }
                     SettingsToggle("Lock Screen countdown", detail: "The bubble on your Lock Screen before it rings",
                                    isOn: Binding(get: { model.countdownCard }, set: { model.countdownCard = $0 }))
@@ -85,7 +66,8 @@ struct SettingsView: View {
                                    isOn: Binding(get: { model.nudges }, set: { model.nudges = $0 }))
                 }
 
-                SettingsGroup("Bubble") {
+                SettingsGroup("Look") {
+                    appearanceRow
                     SettingsLink("Theme", value: model.surprise ? "Surprise me" : model.gumColor.label) {
                         ThemeGalleryPage()
                     }
@@ -177,9 +159,52 @@ struct SettingsView: View {
         .sheet(isPresented: Binding(get: { model.showPro }, set: { model.showPro = $0 })) {
             ProView().environment(model)
         }
+        .followingAppearance()
     }
 
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// System, Light, and Dark. The segmented control is one tap; large text gets a stacked list so the words stay whole.
+    private var appearanceRow: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Appearance")
+                .font(.body)
+                .foregroundStyle(Brand.ink)
+            if typeSize.isAccessibilitySize {
+                ForEach(AppearanceMode.allCases) { mode in
+                    Button {
+                        model.appearance = mode
+                    } label: {
+                        HStack {
+                            Text(mode.label)
+                                .font(.body)
+                                .foregroundStyle(Brand.ink)
+                            Spacer(minLength: 8)
+                            if model.appearance == mode {
+                                Image(systemName: "checkmark")
+                                    .font(.body.weight(.semibold))
+                                    .foregroundStyle(Brand.accentText)
+                            }
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(model.appearance == mode ? .isSelected : [])
+                }
+            } else {
+                Picker("Appearance", selection: Binding(get: { model.appearance }, set: { model.appearance = $0 })) {
+                    ForEach(AppearanceMode.allCases) { mode in
+                        Text(mode.label).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .accessibilityLabel("Appearance")
+            }
+        }
+        .padding(.vertical, 10)
+    }
 
     /// Story 8.1 (M3): three theme balls, two lines, and a black capsule with the App Store price (never written into
     /// the app). Once Pro is owned the capsule goes.
@@ -201,7 +226,7 @@ struct SettingsView: View {
             .padding(.horizontal, 18)
             .padding(.vertical, 10)
             .frame(minHeight: 68)
-            .background(RoundedRectangle(cornerRadius: 20).fill(.white))
+            .background(RoundedRectangle(cornerRadius: 20).fill(Brand.card))
         }
         .buttonStyle(.plain)
         .modifier(TestingProMenu(store: model.store))
@@ -220,7 +245,7 @@ struct SettingsView: View {
     private var priceCapsule: some View {
         Text(model.store.price)
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.white)
+            .foregroundStyle(Brand.onInk)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .background(Capsule().fill(Brand.ink))
@@ -272,7 +297,7 @@ struct SettingsPage<Content: View>: View {
                 .padding(.top, 8)
                 .padding(.bottom, 40)
         }
-        .background(Color(white: 0.965).ignoresSafeArea())
+        .background(Brand.grouped.ignoresSafeArea())
     }
 }
 
@@ -306,7 +331,7 @@ struct SettingsGroup<Content: View>: View {
                 }
             }
             .padding(.horizontal, 18)
-            .background(RoundedRectangle(cornerRadius: 20).fill(.white))
+            .background(RoundedRectangle(cornerRadius: 20).fill(Brand.card))
             if let note {
                 Text(note)
                     .font(.footnote)
@@ -398,7 +423,7 @@ struct SettingsToggle: View {
                 Text(detail).font(.footnote).foregroundStyle(Brand.secondary).fixedSize(horizontal: false, vertical: true)
             }
         }
-        .tint(Brand.coralDark)
+        .tint(Brand.coral)
         .padding(.vertical, 10)
         .frame(minHeight: 52)
     }
@@ -478,6 +503,62 @@ struct ChoicePage<T: Hashable>: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { AlarmLoop.stop() }
+    }
+}
+
+/// Alarm sounds, grouped into Included and Pop In Pro so the list isn't a wall of Pro pills.
+struct SoundChoicePage: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let included = AlarmSoundChoice.available.filter { !$0.isPro }
+        let pro = AlarmSoundChoice.available.filter(\.isPro)
+        SettingsPage {
+            SettingsGroup("Included") {
+                ForEach(included, id: \.self) { soundRow($0) }
+            }
+            SettingsGroup("Pop In Pro", note: model.store.isPro ? nil : "Unlock · \(model.store.price)") {
+                ForEach(pro, id: \.self) { soundRow($0) }
+            }
+            Text("Tap any sound to preview. 'System Default' uses your iPhone's built-in alarm tone on the Lock Screen.")
+                .font(.footnote)
+                .foregroundStyle(Brand.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 18)
+        }
+        .navigationTitle("Alarm sound")
+        .navigationBarTitleDisplayMode(.inline)
+        .onDisappear { AlarmLoop.stop() }
+    }
+
+    private func soundRow(_ option: AlarmSoundChoice) -> some View {
+        let locked = option.isPro && !model.store.isPro
+        let selected = model.alarmSound == option
+        return Button {
+            if locked { model.showPro = true } else {
+                model.alarmSound = option
+                AlarmLoop.preview(option)
+            }
+        } label: {
+            HStack {
+                Image(systemName: "play.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Brand.accentText)
+                    .frame(width: 28, height: 28)
+                    .background(Circle().fill(Brand.coralLight.opacity(0.45)))
+                    .accessibilityHidden(true)
+                Text(option.label).font(.body).foregroundStyle(Brand.ink)
+                Spacer()
+                if selected {
+                    Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(Brand.accentText)
+                }
+            }
+            .frame(minHeight: 52)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(locked ? "\(option.label), Pro" : option.label)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 

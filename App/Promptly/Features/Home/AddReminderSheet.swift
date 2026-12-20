@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A quick reminder made in Pop In: a few words and a time. It rings like a meeting, with the bubble.
-/// Story 8.10: quick time chips, Add only once there's a title, an Edit button to delete, and "this device".
+/// Story 8.10: quick time chips, Add only once there's a title, delete from the list, and "this device".
 struct AddReminderSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -21,54 +21,82 @@ struct AddReminderSheet: View {
                     if choice == .pick {
                         DatePicker("Time", selection: $picked, in: Date.now..., displayedComponents: [.date, .hourAndMinute])
                     }
+                    if let rings = ringsHint {
+                        Text(rings)
+                            .font(.footnote)
+                            .foregroundStyle(Brand.secondary)
+                    }
                 }
-                Section {
-                    ForEach(model.ownReminders) { r in
-                        HStack {
-                            Text(r.title)
-                            Spacer()
-                            Text(r.date.formatted(date: .abbreviated, time: .shortened)).foregroundStyle(Brand.secondary)
+                if !model.ownReminders.isEmpty {
+                    Section {
+                        ForEach(model.ownReminders) { r in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(r.title).foregroundStyle(Brand.ink)
+                                    Text(r.date.formatted(date: .abbreviated, time: .shortened))
+                                        .font(.footnote)
+                                        .foregroundStyle(Brand.secondary)
+                                }
+                                Spacer()
+                                Button {
+                                    model.deleteReminder(r.id)
+                                } label: {
+                                    Image(systemName: "trash")
+                                        .foregroundStyle(Brand.accentText)
+                                        .frame(width: 44, height: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Delete \(r.title)")
+                            }
                         }
-                    }
-                    .onDelete { offsets in
-                        for i in offsets { model.deleteReminder(model.ownReminders[i].id) }
-                    }
-                } header: {
-                    if !model.ownReminders.isEmpty {
-                        HStack {
-                            Text("Your reminders")
-                            Spacer()
-                            EditButton()
-                                .font(.subheadline.weight(.semibold))
-                                .textCase(nil)
-                                .frame(minWidth: 44, minHeight: 44)
-                                .contentShape(.rect)
+                        .onDelete { offsets in
+                            for i in offsets { model.deleteReminder(model.ownReminders[i].id) }
                         }
+                    } header: {
+                        Text("Your reminders")
+                    } footer: {
+                        Text("Tap the trash or swipe left to delete. Reminders stay on this iPhone and ring just like your meetings.")
                     }
-                } footer: {
-                    Text(model.ownReminders.isEmpty
-                         ? "Reminders stay on this device and ring like a meeting."
-                         : "Reminders stay on this device and ring like a meeting. Tap Edit to delete one.")
+                } else {
+                    Section {
+                        EmptyView()
+                    } footer: {
+                        Text("Reminders stay on this iPhone and ring just like your meetings.")
+                    }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.grouped)
             .navigationTitle("New reminder")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Add") {
                         model.addReminder(title: title, at: choice.date(from: .now) ?? picked)
                         dismiss()
                     }
+                    .fontWeight(.semibold)
                     .disabled(!ReminderTime.canAdd(title: title))
                 }
             }
             .onAppear { focused = true }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        .followingAppearance()
     }
 
-    /// In 15 min · 30 min · 1 hour · Pick a time: one row if it fits, else two rows of two, else one per row.
+    private var ringsHint: String? {
+        let date = choice.date(from: .now) ?? (choice == .pick ? picked : nil)
+        guard let date else { return nil }
+        return "Rings at \(date.formatted(date: .omitted, time: .shortened))"
+    }
+
+    /// 15 min · 30 min · 1 hr · Custom: one row if it fits, else two rows of two, else one per row.
     private var chips: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 8) { ForEach(ReminderTime.allCases) { chip($0) } }
@@ -85,11 +113,11 @@ struct AddReminderSheet: View {
         return Button { choice = option } label: {
             Text(option.label)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(on ? .white : Brand.ink)
+                .foregroundStyle(on ? Brand.onInk : Brand.ink)
                 .fixedSize()
                 .padding(.horizontal, 12)
                 .frame(minHeight: 44)
-                .background(Capsule().fill(on ? Brand.ink : Brand.ink.opacity(0.06)))
+                .background(Capsule().fill(on ? Brand.ink : Brand.quietFill))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

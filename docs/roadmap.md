@@ -43,6 +43,7 @@ Newest first. Refined decisions only.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-20 | Adaptive Dark Mode, the two-voice type system, Accessibility XXXL layout, live StoreKit prices, and the approved Home, Pro, Settings, iPad, widget and onboarding redesign ship together as the next TestFlight candidate | Approved from the design critique and the Before/After mockups |
 | 2026-11-19 | The seven findings first proposed for later (GR-16, GR-20, GR-21, GR-22, D-15, D-18, D-20) are in 1.1 as stories 8.13 to 8.17 | Graham: handle them in 1.1 |
 | 2026-11-19 | A missed alarm goes quiet for up to 15 minutes before the next meeting's alarm rather than risk silencing it | Graham chose the quiet gap (option A): the meeting he can still make always rings |
 | 2026-11-19 | Answering a shared alarm keeps its same-minute neighbour on Home as "Not ringing" with Join | Graham approved: one tap never loses a meeting (story 1.3) |

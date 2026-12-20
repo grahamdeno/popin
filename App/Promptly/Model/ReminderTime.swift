@@ -9,10 +9,10 @@ enum ReminderTime: String, CaseIterable, Identifiable {
     /// What the chip says.
     var label: String {
         switch self {
-        case .in15: "In 15 min"
+        case .in15: "15 min"
         case .in30: "30 min"
-        case .in60: "1 hour"
-        case .pick: "Pick a time"
+        case .in60: "1 hr"
+        case .pick: "Custom"
         }
     }
 

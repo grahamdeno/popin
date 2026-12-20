@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The bubble's color choices. Stored in the shared App Group so the widgets follow the app.
 enum GumPalette: String, CaseIterable, Sendable {
@@ -76,6 +77,18 @@ enum GumPalette: String, CaseIterable, Sendable {
     var isHeld: Bool { !isReleased(at: .now) }
     /// The themes offered in Settings.
     static var available: [GumPalette] { allCases.filter { seasonsReady || !$0.isHeld } }
+
+    /// Twelve cohesive editions shown in the Theme Gallery (classic free, then Pro). Other palettes stay in the
+    /// app so a saved choice still draws; they appear in the gallery only while they are the current theme.
+    static let classicEditions: [GumPalette] = [.bubblegum, .coral]
+    static let proEditions: [GumPalette] = [
+        .unicorn, .fortune, .moon, .disco, .soap, .lavaLamp, .zen, .planet, .snowball, .ornament,
+    ]
+    static var galleryEditions: [GumPalette] {
+        (classicEditions + proEditions).filter { seasonsReady || !$0.isHeld }
+    }
+    /// Retired from the gallery for tone: still drawable if already chosen.
+    static let retiredFromGallery: Set<GumPalette> = [.grenade, .eyeball]
 
     /// Themes released in the month before `now`, newest first: what the monthly "New this month" card shows.
     static func recentlyReleased(at now: Date, within days: Double = 30) -> [GumPalette] {
@@ -457,6 +470,28 @@ enum GumPalette: String, CaseIterable, Sendable {
         }
     }
 
+    /// Small words on the dark card: light enough to read at 4.5:1.
+    var accentOnDark: Color {
+        switch self {
+        case .fortune: Self.rgb(0xDDD0FB)
+        case .moon: Self.rgb(0xC7D2FE)
+        case .grenade: Self.rgb(0xC5D48A)
+        case .snowball: Self.rgb(0xA8D8F0)
+        case .ornament: Self.rgb(0xFF8A8A)
+        case .pumpkin: Self.rgb(0xFFC27A)
+        case .disco: Self.rgb(0xD4C4FF)
+        case .soap: Self.rgb(0xD4CCF5)
+        case .planet: Self.rgb(0xFBE3BE)
+        case .lavaLamp: Self.rgb(0xFF8A4C)
+        case .zen: Self.rgb(0xD0D0CA)
+        case .hockey: Self.rgb(0xC5D0DC)
+        case .atom, .fireworks: Self.rgb(0xC5D0FF)
+        case .bowling: Self.rgb(0xD4C4FF)
+        case .coral: Self.rgb(0xFFB8A0)
+        default: Self.rgb(0xFFB3D0)
+        }
+    }
+
     static let key = "gumColor"
 
     static var current: GumPalette {
@@ -471,8 +506,14 @@ enum GumColors {
     static var light: Color { GumPalette.current.light }
     static var dark: Color { GumPalette.current.dark }
     static var accent: Color { GumPalette.current.accent }
-    /// Small words in the theme's color on white: tested at 4.5:1 or better for every theme.
-    static var accentText: Color { GumPalette.current.accentText }
+    /// Small words in the theme's color: dark on the light card, light on the dark card. Tested at 4.5:1.
+    static var accentText: Color {
+        Color(uiColor: UIColor { t in
+            t.userInterfaceStyle == .dark
+                ? UIColor(GumPalette.current.accentOnDark)
+                : UIColor(GumPalette.current.accentText)
+        })
+    }
 }
 
 /// A still gum ball with its gloss, for small places (Lock Screen card, Dynamic Island).

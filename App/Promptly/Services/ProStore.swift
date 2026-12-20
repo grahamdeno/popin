@@ -11,7 +11,8 @@ final class ProStore {
     static let packIDs: [String] = ThemeGroup.allCases.compactMap(\.packID)
     /// Tip jar: consumable tips, shown only to Pro owners. Tips unlock nothing.
     static let tipIDs = ["com.grahamdeno.promptly.tip.small", "com.grahamdeno.promptly.tip.medium", "com.grahamdeno.promptly.tip.large"]
-    static let tipFallbackPrices = ["$1.99", "$4.99", "$9.99"]
+    /// Shown only while StoreKit is still loading. Never a dollar figure that could contradict the App Store.
+    static let pricePlaceholder = "—"
 
     /// True when Pro is unlocked: bought, or a TestFlight / development build (beta access).
     var isPro: Bool { (purchased && !previewFree) || betaAccess }
@@ -66,11 +67,11 @@ final class ProStore {
     }
 
     func packPrice(_ group: ThemeGroup) -> String {
-        group.packID.flatMap { packProducts[$0]?.displayPrice } ?? "$1.99"
+        group.packID.flatMap { packProducts[$0]?.displayPrice } ?? Self.pricePlaceholder
     }
 
-    /// The displayed price, from the App Store, in the buyer's currency.
-    var price: String { product?.displayPrice ?? "$6.99" }
+    /// The displayed price, from the App Store, in the buyer's currency. A placeholder until StoreKit answers.
+    var price: String { product?.displayPrice ?? Self.pricePlaceholder }
 
     /// Debug builds start unlocked; TestFlight, App Review and the App Store start locked.
     private static var receiptLooksLikeBeta: Bool {
@@ -129,7 +130,7 @@ final class ProStore {
     }
 
     func tipPrice(_ i: Int) -> String {
-        tipProducts[Self.tipIDs[i]]?.displayPrice ?? Self.tipFallbackPrices[i]
+        tipProducts[Self.tipIDs[i]]?.displayPrice ?? Self.pricePlaceholder
     }
 
     /// Leaves a tip. Consumable: it can be given again any time and unlocks nothing.

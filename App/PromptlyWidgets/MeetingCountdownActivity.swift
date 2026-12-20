@@ -19,7 +19,7 @@ struct MeetingCountdownActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: AlarmAttributes<MeetingAlarmMetadata>.self) { context in
             LockScreenCard(state: context.state, meta: context.attributes.metadata)
-                .activityBackgroundTint(Color.white.opacity(0.92))
+                .activityBackgroundTint(Tokens.card.opacity(0.92))
                 .activitySystemActionForegroundColor(GumColors.accent)
                 .widgetURL(context.attributes.metadata?.openURL)
         } dynamicIsland: { context in
@@ -183,8 +183,5 @@ private struct CountdownLabel: View {
 
 private func subtitle(_ meta: MeetingAlarmMetadata?) -> String {
     guard let meta else { return "" }
-    let f = DateFormatter()
-    f.timeStyle = .short
-    f.dateStyle = .none
-    return [f.string(from: meta.start), meta.service.isEmpty ? nil : meta.service].compactMap { $0 }.joined(separator: " · ")
+    return [meta.start.formatted(date: .omitted, time: .shortened), meta.service.isEmpty ? nil : meta.service].compactMap { $0 }.joined(separator: " · ")
 }

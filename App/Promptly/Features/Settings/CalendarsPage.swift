@@ -40,7 +40,7 @@ struct CalendarsList: View {
                 }
                 .padding(.horizontal, 14)
                 .frame(minHeight: 44)
-                .background(RoundedRectangle(cornerRadius: 14).fill(.white))
+                .background(RoundedRectangle(cornerRadius: 14).fill(Brand.card))
             }
             if !query.isEmpty && groups.isEmpty {
                 Text("No calendar called \"\(query)\".").font(.body).foregroundStyle(Brand.secondary).padding(.horizontal, 18)
@@ -48,7 +48,11 @@ struct CalendarsList: View {
             ForEach(groups) { group in
                 accountGroup(group, open: !query.isEmpty || expanded.contains(group.source))
             }
-            Text("Smart rings full screen for meetings with a video link and sends a quiet notification for the rest. Pick Always rings or Quiet for a whole calendar.")
+            SettingsToggle("Accepted meetings only", detail: "Skip meetings you haven't accepted yet",
+                           isOn: Binding(get: { model.acceptedOnly }, set: { model.acceptedOnly = $0 }))
+                .padding(.horizontal, 18)
+                .background(RoundedRectangle(cornerRadius: 20).fill(Brand.card))
+            Text("Smart rings full screen for video calls and quietly for everything else.")
                 .font(.footnote).foregroundStyle(Brand.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 18)
@@ -115,7 +119,7 @@ struct CalendarsList: View {
             }
         }
         .padding(.horizontal, 18)
-        .background(RoundedRectangle(cornerRadius: 20).fill(.white))
+        .background(RoundedRectangle(cornerRadius: 20).fill(Brand.card))
     }
 
     private func calendarRow(_ calendar: CalendarInfo) -> some View {
@@ -167,7 +171,7 @@ struct CalendarsList: View {
                 }
             }
             Spacer()
-            Toggle("", isOn: isOn).labelsHidden().tint(Brand.ink)
+            Toggle("", isOn: isOn).labelsHidden().tint(Brand.coral)
                 .accessibilityLabel(calendar.title)
         }
         .frame(minHeight: 60)

@@ -1,9 +1,8 @@
 import SwiftUI
 
-/// Settings › Theme: every bubble theme, grouped (Classic, Pro favorites, Sports and games, Treats, Nature and space,
-/// Fun objects, Seasons and holidays). Tapping a tile picks it and plays that theme's pop, and Settings stays open so
-/// other pops can be tried (owner, 2026-11-14); the pick lands when Settings closes or on "See it on Home". Pro themes
-/// open Pop In Pro for free users. "Surprise me" picks a different theme each day.
+/// Settings › Theme: twelve cohesive editions. Tapping a tile picks it and plays that theme's pop, and Settings stays
+/// open so other pops can be tried; the pick lands when Settings closes or on "See it on Home". Pro themes open
+/// Pop In Pro for free users. "Surprise me" picks a different theme each day.
 struct ThemeGalleryPage: View {
     @Environment(\.dynamicTypeSize) private var galleryTypeSize
     @Environment(AppModel.self) private var model
@@ -19,41 +18,17 @@ struct ThemeGalleryPage: View {
                     .padding(.horizontal, 18)
             }
             iconGroup
-            SettingsGroup(nil, note: "A different theme each day, picked from the ones you have.") {
-                SettingsToggle("Surprise me", detail: "Changes once a day when you open Pop In",
+            SettingsGroup(nil) {
+                SettingsToggle("Surprise me", detail: "Fresh theme each morning",
                                pro: !model.store.isPro && model.store.ownedPacks.isEmpty,
                                isOn: Binding(get: { model.surprise }, set: { on in
                                    if on && !model.store.isPro && model.store.ownedPacks.isEmpty { model.showPro = true } else { model.surprise = on }
                                }))
             }
-            ForEach(ThemeGroup.allCases, id: \.self) { group in
-                let themes = GumPalette.available.filter { $0.group == group }
-                if !themes.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text(group.title)
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(Brand.secondary)
-                                .accessibilityAddTraits(.isHeader)
-                            Spacer()
-                            // Packs: buy one group without all of Pro.
-                            if group.packID != nil && !model.store.owns(group) {
-                                Button("Get the pack · \(model.store.packPrice(group))") {
-                                    Task { await model.store.buy(pack: group) }
-                                }
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(Brand.accentText)
-                                .frame(minHeight: 44)
-                            }
-                        }
-                        .padding(.horizontal, 18)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: galleryTypeSize.isAccessibilitySize ? 2 : 3), spacing: 14) {
-                            ForEach(themes, id: \.self) { tile($0) }
-                        }
-                        .padding(12)
-                        .background(RoundedRectangle(cornerRadius: 20).fill(.white))
-                    }
-                }
+            editionGroup("Classic · Free", themes: GumPalette.classicEditions.filter { GumPalette.seasonsReady || !$0.isHeld })
+            editionGroup("Pro editions", themes: proThemes)
+            if let extra = currentOutsideGallery {
+                editionGroup("Your theme", themes: [extra])
             }
         }
         .confirmationDialog(offer.map { "Try \($0.label)" } ?? "", isPresented: Binding(get: { offer != nil }, set: { if !$0 { offer = nil } }),
@@ -69,7 +44,6 @@ struct ThemeGalleryPage: View {
                 Text(message).font(.footnote).foregroundStyle(Brand.ink).padding(12)
                     .glassEffect(.regular, in: .capsule).padding(.bottom, 8)
             } else if let picked = model.pendingTheme {
-                // The pick waits until Settings closes; this says so and offers the quick way home.
                 HStack(spacing: 12) {
                     Text("\(picked.label) picked. Tap others to hear them.")
                         .font(.footnote).foregroundStyle(Brand.ink)
@@ -80,7 +54,7 @@ struct ThemeGalleryPage: View {
                         model.closeSettings = true
                     }
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Brand.onInk)
                     .padding(.horizontal, 14).frame(minHeight: 44)
                     .background(Capsule().fill(Brand.ink))
                 }
@@ -90,9 +64,36 @@ struct ThemeGalleryPage: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .followingAppearance()
     }
 
-    /// App icon: what the Home Screen shows now, and a button to match the theme if it doesn't (or iOS said no).
+    private var proThemes: [GumPalette] {
+        GumPalette.proEditions.filter { GumPalette.seasonsReady || !$0.isHeld }
+    }
+
+    /// If the saved theme isn't one of the twelve editions, keep it reachable so nobody is stuck.
+    private var currentOutsideGallery: GumPalette? {
+        let shown = Set(GumPalette.classicEditions + GumPalette.proEditions)
+        let current = model.pendingTheme ?? model.gumColor
+        return shown.contains(current) ? nil : current
+    }
+
+    private func editionGroup(_ title: String, themes: [GumPalette]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Brand.secondary)
+                .padding(.horizontal, 18)
+                .accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: galleryTypeSize.isAccessibilitySize ? 2 : 3), spacing: 14) {
+                ForEach(themes, id: \.self) { tile($0) }
+            }
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 20).fill(Brand.card))
+        }
+    }
+
+    /// App icon: stacks at accessibility sizes so "Home Screen" never breaks mid-word.
     private var iconGroup: some View {
         let showing = AppModel.theme(forIcon: model.currentIcon)
         let wanted = AppModel.theme(forIcon: model.wantedIcon)
@@ -100,13 +101,24 @@ struct ThemeGalleryPage: View {
         let note: String = model.iconError.map { "iOS didn't change the icon: \($0)" }
             ?? (model.surprise ? "Surprise me keeps the icon as it is, so iOS doesn't ask every morning." : "The icon follows your theme. iOS shows a short notice each time it changes.")
         return SettingsGroup("App icon", note: note) {
-            HStack(spacing: 12) {
-                Text("Home Screen").font(.body).foregroundStyle(Brand.ink)
-                Spacer()
-                Text(showing.label).font(.body).foregroundStyle(Brand.secondary)
+            Group {
+                if galleryTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Home Screen").font(.body).foregroundStyle(Brand.ink)
+                        Text(showing.label).font(.body).foregroundStyle(Brand.secondary)
+                    }
+                } else {
+                    HStack(spacing: 12) {
+                        Text("Home Screen").font(.body).foregroundStyle(Brand.ink)
+                        Spacer()
+                        Text(showing.label).font(.body).foregroundStyle(Brand.secondary)
+                    }
+                }
             }
             .frame(minHeight: 44)
             .padding(.horizontal, 18)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Home Screen icon, \(showing.label)")
             if !matches && !model.surprise {
                 Button("Use the \(wanted.label) icon") { model.setIconNow() }
                     .font(.body.weight(.semibold))
@@ -135,20 +147,35 @@ struct ThemeGalleryPage: View {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { if bounced == palette { bounced = nil } }
             }
         } label: {
-            // Story 8.3 (M6): a 64 pt ball with no box; the chosen one wears a 2 pt ink ring. Names wrap, never shrink.
             VStack(spacing: 6) {
                 SwatchBall(palette: palette)
                     .frame(width: 64, height: 64)
                     .padding(4)
-                    .overlay(Circle().stroke(Brand.ink, lineWidth: 2).opacity(selected ? 1 : 0))
+                    .overlay(
+                        Circle().stroke(Brand.coral, lineWidth: 2.5).opacity(selected ? 1 : 0)
+                    )
+                    .overlay(alignment: .bottomTrailing) {
+                        if selected {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(Brand.coralDark)
+                                .background(Circle().fill(Brand.card))
+                                .accessibilityHidden(true)
+                        }
+                    }
                     .scaleEffect(bounced == palette ? 1.12 : 1)
                     .padding(.top, 6)
                 Text(palette.label)
                     .font(.footnote.weight(selected ? .semibold : .regular))
-                    .foregroundStyle(Brand.ink)
+                    .foregroundStyle(selected ? Brand.accentText : Brand.ink)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                if locked { ProPill() }
+                if locked {
+                    Image(systemName: "lock.fill")
+                        .font(.caption2)
+                        .foregroundStyle(Brand.secondary)
+                        .accessibilityHidden(true)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .top)
             .padding(.bottom, 6)
@@ -156,6 +183,7 @@ struct ThemeGalleryPage: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(locked ? "\(palette.label), Pro" : palette.label)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
+        .accessibilityValue(selected ? "Selected" : "")
     }
 }

@@ -7,12 +7,14 @@ struct HomeView: View {
     @Environment(\.openURL) private var openURL
     @State private var addingReminder = false
     @State private var playing = false
+    /// True when Home opened Pop for fun straight into the waiting room.
+    @State private var playWaitingRoom = false
     @State private var showGallery = false
     @State private var showCalendars = ScreenshotMode.scene.map { [ScreenshotScene.settings, .pro, .manycals].contains($0) } ?? false
 
     @Environment(\.horizontalSizeClass) private var sizeClass
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 32
-    /// "Nothing coming up": 22 pt at the default size, growing with text size (story 8.7).
+    /// "Clear skies": 22 pt at the default size, growing with text size (story 8.7).
     @ScaledMetric(relativeTo: .title2) private var emptyTitleSize: CGFloat = 22
     /// "Pop In can't see your calendar" grows with text size (story 8.8).
     @ScaledMetric(relativeTo: .title) private var noticeTitleSize: CGFloat = 30
@@ -32,7 +34,9 @@ struct HomeView: View {
     /// by the small-phone big-text picture and Apple's textClipped audit.
     private static let countdownCap: CGFloat = 112
     /// On iPhone the column's bottom stops at this share of the screen height; the bottom quarter stays for the bubble.
+    /// At accessibility sizes the card may use more of the screen and scroll, with a Join bar kept for the bubble.
     private static let columnReach: CGFloat = 0.75
+    private static let accessibilityReach: CGFloat = 0.88
 
     @State private var lastTouch = Date()
     @Environment(\.scenePhase) private var scenePhase
@@ -49,29 +53,28 @@ struct HomeView: View {
 
             Group {
             if sizeClass == .regular {
-                // iPad: the header and the scrolling column on the left, the bubble on the right.
+                // iPad: the header spans the full width; the agenda on the left, the bubble centred on the right.
                 ZStack {
-                    Color.white.ignoresSafeArea()
-                    HStack(spacing: 0) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            header
+                    Brand.canvas.ignoresSafeArea()
+                    VStack(spacing: 0) {
+                        header
+                        HStack(spacing: 0) {
                             scrollColumn(now: now, upcoming: upcoming, next: next, onPhone: false)
+                                .frame(maxWidth: 480, alignment: .leading)
+                                .padding(.horizontal, 32)
+                            bubble(next: next, progress: progress, overdue: overdue, maxSize: 760)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
-                        .frame(maxWidth: 480, alignment: .leading)
-                        .padding(.horizontal, 32)
-                        bubble(next: next, progress: progress, overdue: overdue, maxSize: 760)
-                            .frame(maxWidth: .infinity)
-                            .ignoresSafeArea()
                     }
                 }
             } else {
-                // iPhone: the bubble keeps its size underneath. The header is fixed on white; the column scrolls
-                // over the bubble and its bottom stops at three quarters of the screen height.
+                // iPhone: the bubble keeps its size underneath. The header is fixed; the column scrolls over the bubble.
                 GeometryReader { geo in
                     let full = geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
-                    let columnHeight = max(0, full * Self.columnReach - geo.safeAreaInsets.top)
+                    let reach = typeSize.isAccessibilitySize ? Self.accessibilityReach : Self.columnReach
+                    let columnHeight = max(0, full * reach - geo.safeAreaInsets.top)
                     ZStack(alignment: .top) {
-                        Color.white.ignoresSafeArea()
+                        Brand.canvas.ignoresSafeArea()
                         bubble(next: next, progress: progress, overdue: overdue, maxSize: 880)
                             .ignoresSafeArea()
                         VStack(spacing: 0) {
@@ -79,6 +82,9 @@ struct HomeView: View {
                             scrollColumn(now: now, upcoming: upcoming, next: next, onPhone: true)
                         }
                         .frame(height: columnHeight, alignment: .top)
+                        if typeSize.isAccessibilitySize, let next {
+                            accessibilityJoinBar(next)
+                        }
                     }
                 }
             }
@@ -108,9 +114,12 @@ struct HomeView: View {
                     ProView().environment(model)
                 }
         }
-        .fullScreenCover(isPresented: $playing) { PopPlayground().environment(model) }
+        .fullScreenCover(isPresented: $playing) {
+            PopPlayground(startInWaitingRoom: playWaitingRoom).environment(model)
+        }
         // If a meeting's alarm arrived while Pop for fun was up, show its screen once the game steps aside.
         .onChange(of: playing) { _, open in
+            if !open { playWaitingRoom = false }
             guard !open, let m = model.arrived else { return }
             model.arrived = nil
             Task { @MainActor in
@@ -149,11 +158,14 @@ struct HomeView: View {
             popCount: model.popCount,
             skipCount: model.skipCount,
             accessibilityTitle: next.map { ($0.joinURL == nil ? "Pop the bubble to clear " : "Pop the bubble to join ") + $0.title
-                + (words.map { ". Fortune: " + $0 } ?? "") } ?? "",
+                + (words.map { ". Fortune: " + $0 } ?? "") } ?? (model.calendarAuthorized ? "Pop for fun" : ""),
             maxSize: maxSize,
             onPop: next.map { meeting -> () -> Void in
                 { if let url = model.join(meeting), !ScreenshotMode.isOn { openURL(url) } }
-            }
+            } ?? (model.calendarAuthorized && model.alarmsAuthorized ? {
+                playWaitingRoom = false
+                playing = true
+            } : nil)
         )
         .environment(\.fortuneText, words)
     }
@@ -168,15 +180,14 @@ struct HomeView: View {
                     .padding(.vertical, 12)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { columnContentHeight = $0 }
                     // 8.9: on iPad the card sits centred beside the bubble; a taller column scrolls from the top.
-                    .frame(minHeight: onPhone ? 0 : geo.size.height, alignment: .center)
+                    .frame(minHeight: onPhone ? 0 : geo.size.height, alignment: onPhone ? .top : .center)
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .frame(maxHeight: onPhone ? columnContentHeight : .infinity)
+        .frame(maxHeight: onPhone ? (typeSize.isAccessibilitySize ? .infinity : columnContentHeight) : .infinity)
     }
 
-    /// Everything the column holds, top to bottom: the paused line, the card, the "Then" strip, the new themes card.
-    /// Each sits on the white plate, so words read over any bubble.
+    /// Everything the column holds, top to bottom: the paused line, the card, the clash card, the new themes card.
     private func textColumn(now: Date, upcoming: [Meeting], next: Meeting?, showThen: Bool, later: [Meeting]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             if let until = model.pausedUntil, until > now { pausedLine(until) }
@@ -184,35 +195,43 @@ struct HomeView: View {
                 if !model.calendarAuthorized || !model.alarmsAuthorized {
                     permissionNotice.glassCard()
                 } else if let next {
-                    meetingBlock(next, now: now)
+                    meetingBlock(next, now: now, then: showThen ? upcoming.dropFirst().first : nil)
                 } else {
                     emptyBlock.glassCard()
                 }
             }
-            // Story 1.1: two or more ringing meetings at the same minute: say so and offer a pick.
-            if let next, let group = model.clash(for: next, now: now) { clashRow(group, now: now) }
             if model.calendarAuthorized && model.alarmsAuthorized {
-                quietStrip(then: next != nil && showThen ? upcoming.dropFirst().first : nil,
+                quietStrip(then: nil,
                            skipped: model.skippedLines(at: now), dropped: model.droppedLines(at: now), now: now)
             }
             whatsNewCard
-            if next != nil, !later.isEmpty { todayList(later) }
+            if next != nil, !later.isEmpty { todayList(later, now: now) }
         }
     }
 
-    /// "Paused until 3:00 PM · Resume": the first row of the column, at least 44 pt.
+    /// "Paused until 3:00 PM · Resume": the first row of the column, at least 44 pt. The card does not repeat it.
     private func pausedLine(_ until: Date) -> some View {
         Button { model.resume() } label: {
-            Label("Paused until \(until.formatted(date: .omitted, time: .shortened)) · Resume", systemImage: "pause.fill")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Brand.accentText)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .padding(.horizontal, 16)
-                .contentShape(Rectangle())
+            HStack {
+                Label("Paused until \(until.formatted(date: .omitted, time: .shortened))", systemImage: "pause.fill")
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Brand.accentText)
+                Spacer(minLength: 8)
+                Text("Resume")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 32)
+                    .background(Capsule().fill(Brand.quietFill))
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .padding(.horizontal, 16)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .plate(cornerRadius: 22)
+        .accessibilityLabel("Paused until \(until.formatted(date: .omitted, time: .shortened)), Resume")
     }
 
     /// At most once a month: the themes that just arrived. Opening it or waving it away both count as seen.
@@ -248,44 +267,66 @@ struct HomeView: View {
         }
     }
 
-    private func todayList(_ items: [Meeting]) -> some View {
+    private func todayList(_ items: [Meeting], now: Date) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             if !items.isEmpty {
-                Text("Later")
-                    .font(.subheadline.weight(.medium))
+                Text("LATER TODAY")
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(Brand.secondary)
-                    .padding(.top, 40)
+                    .padding(.top, 24)
+                    .accessibilityAddTraits(.isHeader)
             }
             ForEach(items) { item in
                 HStack(alignment: .firstTextBaseline, spacing: 14) {
-                    Text(Countdown.time(item.start))
+                    Text(Countdown.time(item.start, now: now))
                         .lineLimit(1)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Brand.accentText)
                         .fixedSize()
                         .frame(minWidth: 72, alignment: .leading)
-                    Text(item.title)
-                        .font(.body)
-                        .foregroundStyle(Brand.ink)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.title)
+                            .font(.body)
+                            .foregroundStyle(Brand.ink)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let service = item.service {
+                            Text(service.rawValue).font(.caption).foregroundStyle(Brand.secondary)
+                        }
+                    }
+                    Spacer(minLength: 4)
+                    Text(model.ringsFully(item) ? "Rings" : "Quiet")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Brand.secondary)
                 }
             }
         }
     }
 
-    /// Fixed at the top on white, at its normal size at every text size. ⋯ holds the actions; the gear opens Settings.
-    /// A long press on either shows its name large (the large content viewer).
+    /// Fixed at the top, with a dedicated + for a quick reminder. ⋯ holds the other actions; the gear opens Settings.
     private var header: some View {
         HStack(spacing: 8) {
             Wordmark()
             Spacer()
-            // D-6: ⋯ and the gear as two matching glass circles, at least 44 pt.
             GlassEffectContainer(spacing: 8) {
             HStack(spacing: 8) {
+            Button { addingReminder = true } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(GumPalette.current.accentText))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Add a reminder")
+            .accessibilityIdentifier("home-plus")
+            .accessibilityShowsLargeContentViewer()
             Menu {
-                Button("Add a reminder", systemImage: "plus") { addingReminder = true }
-                Button("Pop for fun", systemImage: "circle.hexagongrid") { playing = true }
+                Button("Pop for fun", systemImage: "circle.hexagongrid") {
+                    playWaitingRoom = false
+                    playing = true
+                }
                 Button("Theme", systemImage: "paintpalette") { showGallery = true }
                 if let until = model.pausedUntil, until > .now {
                     Button("Resume alerts", systemImage: "bell") { model.resume() }
@@ -322,65 +363,105 @@ struct HomeView: View {
             }
             }
         }
-        .dynamicTypeSize(.large)
         .padding(.horizontal, 24)
         .padding(.top, 8)
         .padding(.bottom, 4)
-        .background(Color.white, ignoresSafeAreaEdges: .top)
+        .background(Brand.canvas, ignoresSafeAreaEdges: .top)
+        .overlay(alignment: .bottomTrailing) {
+            if sizeClass == .regular {
+                Button {
+                    if !model.store.isPro { model.showPro = true } else { model.keepAwake.toggle() }
+                } label: {
+                    Label("Desk mode", systemImage: "moon")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(Brand.secondary)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 36)
+                        .background(Capsule().fill(Brand.card))
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing, 24)
+                .offset(y: 36)
+                .accessibilityLabel(model.keepAwake ? "Desk mode on" : "Desk mode")
+            }
+        }
     }
 
-    /// One card holds the meeting and its countdown (mockup M1): the meta row, the title, the countdown, the time
-    /// span, then the hint and Not going. What comes after is a quiet line below it.
-    private func meetingBlock(_ meeting: Meeting, now: Date) -> some View {
+    /// One card holds the meeting and its countdown: the meta row, the title, the countdown, the time
+    /// span, Join and Not going, the clash card, then the Then row docked in the footer.
+    private func meetingBlock(_ meeting: Meeting, now: Date, then: Meeting?) -> some View {
         let parts = Countdown.parts(now: now, start: meeting.start)
         let started = meeting.start <= now
         let demo = isDemo(meeting)
         let nextWord = model.gumColor == .moon ? "Next transmission" : "Next"
         let label = demo ? "Practice" : meeting.calendarID == OwnReminder.calendarID || meeting.calendarID == CalendarService.remindersCalendarID ? "Reminder" : [started ? "Happening now" : nextWord, meeting.service?.rawValue].compactMap { $0 }.joined(separator: " · ")
-        // How Pop In will alert, so a quiet one is never a surprise.
         let paused = model.isPaused(meeting, now: now)
         let rings = model.ringsFully(meeting) && !paused
-        let how: String = paused ? "Paused until \(model.pausedUntil.map { $0.formatted(date: .omitted, time: .shortened) } ?? "later")"
+        let how: String = paused ? (meeting.service?.rawValue ?? "")
             : rings ? (model.earlyMinutes > model.leadMinutes ? "Rings \(model.earlyMinutes) and \(model.leadMinutes) min before" : "Rings \(model.leadMinutes) min before")
             : model.workHours.contains(meeting.start) ? "Quiet notification only" : "Outside work hours, quiet notification"
-        return VStack(alignment: .leading, spacing: 14) {
+        return VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 0) {
-                    metaRow(label: label, how: how, rings: rings, showsHow: !demo && !started)
-                    Text(meeting.title)
-                        .font(.system(size: titleSize, weight: .semibold))
-                        .tracking(-0.8)
-                        .foregroundStyle(Brand.ink)
-                        .lineLimit(4)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 10)
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityAction(named: meeting.joinURL == nil ? "Clear" : "Join") {
-                    if let url = model.join(meeting) { openURL(url) }
-                }
-                .accessibilityAction(named: Text(SkipRule.skipWord(reminder: SkipRule.isReminder(meeting)))) { model.clear(meeting) }
-                if !demo { countdown(parts) }
-                Text(demo ? "Practice: pop the bubble below." : Countdown.span(meeting, now: now))
-                    .font(.callout)
-                    .foregroundStyle(Brand.secondary)
+                metaRow(label: label, how: how, rings: rings, showsHow: !demo && !started && !paused)
+                Text(meeting.title)
+                    .font(Brand.display(titleSize))
+                    .tracking(-0.4)
+                    .foregroundStyle(Brand.ink)
+                    .lineLimit(4)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, demo ? 12 : 4)
-                footer(meeting, now: now, demo: demo)
-                    .padding(.top, 18)
+                    .padding(.top, 10)
             }
-            .glassCard()
+            .accessibilityElement(children: .combine)
+            .accessibilityAction(named: meeting.joinURL == nil ? "Clear" : "Join") {
+                if let url = model.join(meeting) { openURL(url) }
+            }
+            .accessibilityAction(named: Text(SkipRule.skipWord(reminder: SkipRule.isReminder(meeting)))) { model.clear(meeting) }
+            if !demo { countdown(parts) }
+            Text(demo ? "Practice: pop the bubble below." : Countdown.span(meeting, now: now))
+                .font(.callout)
+                .foregroundStyle(Brand.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, demo ? 12 : 4)
+            if let group = model.clash(for: meeting, now: now) {
+                clashCard(group, now: now)
+                    .padding(.top, 14)
+            }
+            footer(meeting, now: now, demo: demo)
+                .padding(.top, 18)
+            if PopGame.showsHomeWaitingRoom(start: meeting.start, now: now, demo: demo) {
+                Button {
+                    playWaitingRoom = true
+                    playing = true
+                } label: {
+                    Text("Pop while you wait")
+                        .font(.system(.callout, design: .rounded).weight(.medium))
+                        .foregroundStyle(Brand.ink)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(Capsule().fill(Brand.quietFill))
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 10)
+                .accessibilityLabel("Pop while you wait")
+                .accessibilityHint("Opens the waiting room until this meeting starts")
+            }
+            if let then {
+                Divider().overlay(Brand.hairline).padding(.top, 16)
+                thenRow(then, now: now).padding(.top, 12)
+            }
         }
+        .glassCard()
     }
 
     /// "Next · service" on the leading side and "Rings…" on the trailing side. At accessibility sizes they stack.
     @ViewBuilder
     private func metaRow(label: String, how: String, rings: Bool, showsHow: Bool) -> some View {
-        let left = Text(label)
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(Brand.secondary)
-            .fixedSize(horizontal: false, vertical: true)
-        // 8.16: when the alarm is set, the bell wiggles once (not with Reduce Motion).
+        let left = HStack(spacing: 6) {
+            Circle().fill(Brand.coral).frame(width: 8, height: 8).accessibilityHidden(true)
+            Text(label)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Brand.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
         let right = Label {
             Text(how)
         } icon: {
@@ -400,7 +481,7 @@ struct HomeView: View {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 left
                 Spacer(minLength: 8)
-                if showsHow { right.multilineTextAlignment(.trailing) }
+                if showsHow && !how.isEmpty { right.multilineTextAlignment(.trailing) }
             }
         }
     }
@@ -408,68 +489,137 @@ struct HomeView: View {
     /// The big countdown. It never shrinks to fit (no `minimumScaleFactor`), so it keeps its size when the hint
     /// line appears; the title wraps instead.
     private func countdown(_ parts: (big: String, unit: String)) -> some View {
-        HStack(alignment: .lastTextBaseline, spacing: 8) {
-            Text(parts.big)
-                .font(.system(size: min(sizeClass == .regular ? padCountSize : countSize, Self.countdownCap), weight: .medium))
-                .tracking(-2.5)
-                .monospacedDigit()
-                .contentTransition(reduceMotion ? .identity : .numericText())
-                .lineLimit(1)
-            if !parts.unit.isEmpty {
-                Text(parts.unit)
-                    .font(.system(size: unitSize, weight: .medium))
-                    .foregroundStyle(Brand.secondary)
-                    .lineLimit(1)
-            }
-        }
-        .foregroundStyle(Brand.ink)
-        .padding(.top, 14)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("countdown")
+        CountdownFace(parts: parts,
+                      bigSize: min(sizeClass == .regular ? padCountSize : countSize, Self.countdownCap),
+                      unitSize: unitSize,
+                      reduceMotion: reduceMotion)
+            .padding(.top, 14)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("countdown")
     }
 
-    /// The hint and a Not going button at least 44 pt. At accessibility sizes the hint goes first and Not going
-    /// follows, full width.
+    /// Join (or Pop) and Not going, each at least 44 pt. At accessibility sizes they stack, full width.
     @ViewBuilder
     private func footer(_ meeting: Meeting, now: Date, demo: Bool) -> some View {
-        let hint = hintText(meeting, now: now, demo: demo)
+        let join = Button { joinMeeting(meeting) } label: {
+            Label(joinTitle(meeting, demo: demo), systemImage: meeting.joinURL == nil ? "circle.fill" : "video.fill")
+        }
+        .buttonStyle(AccentButtonStyle(height: 44))
+        .accessibilityLabel(joinTitle(meeting, demo: demo))
         let notGoing = Button { model.clear(meeting) } label: {
             Text(demo ? "Skip" : SkipRule.skipWord(reminder: SkipRule.isReminder(meeting)))
         }
         .buttonStyle(SecondaryButtonStyle(height: 44, fill: typeSize.isAccessibilitySize))
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 12) {
-                if let hint { hintLabel(hint) }
+                join
                 notGoing
             }
         } else {
             HStack(alignment: .center, spacing: 12) {
-                if let hint { hintLabel(hint) }
-                Spacer(minLength: 8)
+                join
                 notGoing
             }
         }
     }
 
-    /// The line that teaches the bubble: before the first pop, how to pop; after it, a reminder in the last ten
-    /// minutes of a meeting with a link.
-    private func hintText(_ meeting: Meeting, now: Date, demo: Bool) -> (words: String, accent: Bool)? {
-        if !model.taughtPop { return ("Tap the bubble to pop it and join.", false) }
-        if !demo, meeting.joinURL != nil, meeting.start.timeIntervalSince(now) < 10 * 60 {
-            return ("Pop the bubble to join", true)
+    private func joinTitle(_ meeting: Meeting, demo: Bool) -> String {
+        if demo { return "Pop" }
+        if SkipRule.isReminder(meeting) || meeting.joinURL == nil { return "Pop" }
+        if let service = meeting.service { return "Join \(service.rawValue)" }
+        return "Join"
+    }
+
+    private func joinMeeting(_ meeting: Meeting) {
+        if let url = model.join(meeting), !ScreenshotMode.isOn { openURL(url) }
+    }
+
+    /// A Join bar kept on screen at accessibility sizes, so the meeting can still be joined when the card scrolls.
+    private func accessibilityJoinBar(_ meeting: Meeting) -> some View {
+        VStack {
+            Spacer()
+            Button { joinMeeting(meeting) } label: {
+                Text(joinTitle(meeting, demo: isDemo(meeting)))
+            }
+            .buttonStyle(AccentButtonStyle(height: 50))
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
         }
-        return nil
+        .allowsHitTesting(true)
     }
 
-    private func hintLabel(_ hint: (words: String, accent: Bool)) -> some View {
-        Label(hint.words, systemImage: "hand.tap")
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(hint.accent ? Brand.accentText : Brand.ink)
-            .fixedSize(horizontal: false, vertical: true)
+    /// "Then 10:30 AM · Title", docked in the card footer so the bubble never peeks between two plates.
+    private func thenRow(_ then: Meeting, now: Date) -> some View {
+        let time = Countdown.time(then.start, now: now)
+        return Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Then \(time)").fixedSize(horizontal: false, vertical: true)
+                    Text(then.title).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text("Then \(time) ·").foregroundStyle(Brand.secondary).fixedSize()
+                    Text(then.title).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .font(.subheadline.weight(.medium))
+        .foregroundStyle(Brand.ink)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
-    /// The quiet strip under the card, on the plate: "Then 10:30 AM · Title", and a line for each skipped meeting that
-    /// can still come back ("Not going: 3:00 PM Design review · Undo", item 7.2). Hidden when it has nothing to say.
+    /// Same-minute meetings: pick one to ring, or keep both.
+    private func clashCard(_ group: [Meeting], now: Date) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Double-booked · \(Countdown.time(group[0].start, now: now))")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.accentText)
+                Spacer()
+                Text("Ring only for")
+                    .font(.caption)
+                    .foregroundStyle(Brand.secondary)
+            }
+            ForEach(group) { m in
+                Button {
+                    Feedback.pick()
+                    model.pick(m, from: group)
+                } label: {
+                    HStack(spacing: 10) {
+                        Circle().fill(Brand.coral).frame(width: 8, height: 8).accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(m.title).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ink)
+                            Text([m.service?.rawValue, Countdown.span(m, now: now)].compactMap { $0 }.joined(separator: " · "))
+                                .font(.caption).foregroundStyle(Brand.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "circle")
+                            .foregroundStyle(Brand.secondary)
+                    }
+                    .padding(12)
+                    .frame(minHeight: 44)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Brand.quietFill))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(m.title)
+                .accessibilityHint("Ring only for this meeting")
+            }
+            Button("Ring for both") {
+                Feedback.pick()
+                model.ringForBoth(group)
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Brand.accentText)
+            .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clash-pick")
+    }
+
+    /// The quiet strip under the card: skipped and dropped meetings that can still come back.
     @ViewBuilder
     private func quietStrip(then: Meeting?, skipped: [Meeting], dropped: [Meeting] = [], now: Date) -> some View {
         if then != nil || !skipped.isEmpty || !dropped.isEmpty {
@@ -482,53 +632,6 @@ struct HomeView: View {
             .padding(.horizontal, 16)
             .plate(cornerRadius: 18)
         }
-    }
-
-    /// "Then 10:30 AM · Title". At accessibility sizes the title goes under the time, two lines at most. The time is
-    /// never split.
-    private func thenRow(_ then: Meeting, now: Date) -> some View {
-        let time = Countdown.time(then.start, now: now)
-        return Group {
-            if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Then \(time)").fixedSize(horizontal: false, vertical: true)
-                    Text(then.title).lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                }
-            } else {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("Then \(time) ·").fixedSize()
-                    Text(then.title).lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                }
-            }
-        }
-        .font(.subheadline.weight(.medium))
-        .foregroundStyle(Brand.ink)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// Story 1.1: "2 meetings at 1:00 PM · Pick one", a menu of at least 44 pt listing each meeting.
-    private func clashRow(_ group: [Meeting], now: Date) -> some View {
-        Menu {
-            Section("Ring only for") {
-                ForEach(group) { m in
-                    Button(m.title) { Feedback.pick(); model.pick(m, from: group) }
-                }
-            }
-        } label: {
-            Label(ClashRule.line(count: group.count, time: Countdown.time(group[0].start, now: now)),
-                  systemImage: "exclamationmark.2")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Brand.ink)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .padding(.horizontal, 16)
-                .contentShape(.rect)
-        }
-        .plate(cornerRadius: 18)
-        .accessibilityIdentifier("clash-pick")
-        .accessibilityHint("Pick the one meeting that should ring")
     }
 
     /// Story 1.1: "Not ringing: 1:00 PM Design review · Join · Undo" for a meeting dropped by a pick. Stacks at
@@ -551,7 +654,6 @@ struct HomeView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Join \(meeting.title)")
             }
-            // Until it starts, a pick can be undone, as Not going can (7.2).
             if meeting.start > now {
                 Button { Feedback.undo(); model.unpick(meeting) } label: {
                     Text("Undo")
@@ -605,34 +707,53 @@ struct HomeView: View {
     /// The "Try a pop" practice meeting: no countdown to wait for, just pop it.
     private func isDemo(_ meeting: Meeting) -> Bool { meeting.eventID == "demo" }
 
-    /// Story 8.7: a calm, centred empty state on the plate. The resting bubble below stays as it is (not tappable).
+    /// A calm empty state: Clear skies, a practice pop, and a quick reminder.
     private var emptyBlock: some View {
         VStack(spacing: 8) {
-            Text("Nothing coming up")
-                .font(.system(size: emptyTitleSize, weight: .semibold))
+            Text("Next 48 hours")
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Brand.secondary)
+            Text("Clear skies")
+                .font(Brand.display(emptyTitleSize))
                 .foregroundStyle(Brand.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Your next two days are clear on the calendars Pop In watches.")
+            Text("No meetings in the next 48 hours.")
                 .font(.callout)
                 .foregroundStyle(Brand.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Button { model.startDemo() } label: {
-                Text("Try a pop")
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(Brand.accentText)
-                    .padding(.horizontal, 12)
-                    .frame(minHeight: 44)
-                    .contentShape(.rect)
+            HStack(spacing: 10) {
+                Button { model.startDemo() } label: {
+                    Text("Pop for fun")
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(Brand.accentText)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Pop for fun")
+                Button { addingReminder = true } label: {
+                    Text("Add a reminder")
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(Brand.ink)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 44)
+                        .background(Capsule().fill(Brand.quietFill))
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
+            Text("Your bubble rises again before the next one.")
+                .font(.footnote)
+                .foregroundStyle(Brand.secondary)
+                .padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
     }
 
-    /// Five seconds to take back a pop or a "Not going", on the plate, low on the screen. At accessibility sizes the
-    /// words wrap (three lines at most) and Undo takes its own row. After a skip, the quiet line takes over.
+    /// Five seconds to take back a pop or a "Not going", on the plate, low on the screen.
     @ViewBuilder
     private var undoToast: some View {
         if let last = model.lastCleared {
@@ -641,7 +762,6 @@ struct HomeView: View {
                 .foregroundStyle(Brand.ink)
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
-            // The tappable area is the full 44 pt height, not just the word (the iPad audit's taps missed it).
             let undo = Button { Feedback.undo(); model.undoClear() } label: {
                 Text("Undo")
                     .font(.subheadline.weight(.semibold))
@@ -685,9 +805,5 @@ struct HomeView: View {
             }
             .buttonStyle(SecondaryButtonStyle())
         }
-    }
-
-    private func subtitle(_ meeting: Meeting, now: Date) -> String {
-        [Countdown.span(meeting, now: now), meeting.service?.rawValue].compactMap { $0 }.joined(separator: " · ")
     }
 }
