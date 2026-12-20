@@ -1,4 +1,8 @@
-# App Store listing: Pop In: Meeting Alarms (1.0 owner decisions 2026-11-14; 1.1 live 2026-11-20)
+# App Store listing: Pop In: Meeting Alarms (1.1 live 2026-11-20, build 1059)
+
+1.1 (build 1059) is the live US App Store listing, released 2026-11-20. The text below is the 1.0 listing (owner
+decisions 2026-11-14), kept as history. Where 1.1 changed it, the 1.1 section says so. Name, subtitle, promotional
+text, keywords and price are unchanged and still live.
 
 Decisions: Pro $6.99 one time; tips only for Pro owners at $1.99 / $4.99 / $9.99; lead with deep focus and privacy (no
 medical claims); EU stays out for 1.0. Character limits checked.
@@ -61,7 +65,7 @@ Pop In reads the iPhone's calendars (read only) and sets meeting alarms with Ala
 **Privacy nutrition label:** Data Not Collected
 **Copyright:** 2026 Graham DeNoyer
 
-## Screenshot captions (rerun after the owner's go)
+## Screenshot captions (1.0 history; rerun after the owner's go)
 1. Home, growing bubble: "Lose track of time, not calls"
 2. Locked alarm, full screen: "A real alarm, even on silent"
 3. Pop mid-burst: "Pop it. You're in."
@@ -87,18 +91,40 @@ A missed alarm now keeps ringing.
 
 **Promotional text (170):** unchanged.
 
-**Description, lines to change:**
+**Description, changed from 1.0 (live):**
 • "Alarms for meetings with a video link, gentle notifications for the rest" → "Smart rings for meetings with a video link and sends a quiet notification for the rest"
 • "Per calendar: always ring, link or not, or keep it quiet" → "Per calendar: Always rings or Quiet"
 • "When your phone is locked, the alarm fills the screen." → "When your phone is locked, the alarm fills the screen with Join and Dismiss."
 • Add under FREE: "A missed alarm keeps ringing until you answer it or the meeting ends"
 • Add under FREE: "Two meetings at once? Pick the one that rings"
 
-**Accessibility (new on the store page, 8.22):** Larger Text, Reduced Motion (Apple's name for the label) and Sufficient Contrast, published for iPhone and iPad on 2026-11-28 (backed by the walk, the code and the contrast tests; the widget words were fixed in #101 for the second test build). Declare VoiceOver only after a hands-on VoiceOver pass of the common tasks on the phone. Grok published them after Release.
+**Accessibility (published 2026-11-28, iPhone and iPad):** Larger Text, Sufficient Contrast, Reduced Motion. No
+VoiceOver. Backed by the walk, the code and the contrast tests; the widget words were fixed in #101 for the second
+test build. VoiceOver stays unpublished until a hands-on pass of the common tasks on the phone. Grok published the
+three labels after Release.
 
-**Review notes, lines to add:**
+**Review notes, added:**
 A missed alarm keeps ringing until it is dismissed, its meeting ends, or the next meeting is about to ring. Dismiss on the Lock Screen ends the repeats. When two meetings start at the same minute, Home offers "Pick one"; the other meeting gets no alarm and stays on Home with Join. All of this is planned on the device; there is still no network use and no data collection.
 
-**Screenshots (live):** 8 for iPhone 6.9" and 8 for iPad 13", from the screenshot run 44756541803 (branch `appstore-screenshots`), with no caption text on the pictures. The 4th iPhone picture is the clash screen with Pick one open (9-clash), in place of Running late. The captions planned here earlier ("Double-booked? Pick one" and the rest) were not used; adding captions would be a later listing change.
+**Screenshots (live):** 8 iPhone (Dynamic Island size) and 8 iPad 13", from screenshot run 44756541803 (branch
+`appstore-screenshots`). iPhone Duo has 0. The shipped pictures have no burned-in captions. Same order on both; iPad
+files use the `iPad-` prefix (iPhone files use `iPhone-`):
+1. 1-home
+2. 2-now
+3. 6-pop
+4. 9-clash (the "Pick one" clash screen)
+5. 4-unicorn
+6. 8-fortune
+7. 7-pro
+8. 5-settings
+
+**Caption notes (planned, not on the pictures):** The 1.1 draft planned six captions, including "Double-booked? Pick
+one". They were not used, and this list is not the shipped order above.
+1. Home, growing bubble: "Lose track of time, not calls" (unchanged)
+2. Locked alarm, full screen: "Missed it? It rings again" (was "A real alarm, even on silent")
+3. Pop mid-burst: "Pop it. You're in." (unchanged)
+4. Two meetings at the same time, Pick one open (9-clash): "Double-booked? Pick one" (replaces Running late)
+5. Theme grid: "New themes all year (Pro)" (was "Twelve themes, more all year (Pro)", six words; no count to go stale)
+6. Settings, per calendar: "Pick which calendars ring" (was "Smart alarms. Nothing leaves your iPhone"; the privacy line stays in the promotional text)
 
 **Unchanged:** name, subtitle, keywords, price, age rating, privacy label (Data Not Collected), URLs.
