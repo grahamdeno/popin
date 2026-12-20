@@ -133,6 +133,13 @@ extension View {
     func pressedLook(_ isPressed: Bool) -> some View { PressedLookView(isPressed: isPressed, content: self) }
 }
 
+/// Taps you can feel (story 8.6). They follow the iPhone's own System Haptics setting; the alarm's buzz is separate.
+enum Feedback {
+    @MainActor static func undo() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+    @MainActor static func pick() { UISelectionFeedbackGenerator().selectionChanged() }
+    @MainActor static func unlocked() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+}
+
 /// Black (or light, in Dark Mode) pill, the main action.
 struct PrimaryButtonStyle: ButtonStyle {
     var height: CGFloat = 50
