@@ -201,7 +201,7 @@ struct SettingsView: View {
     private var priceCapsule: some View {
         Text(model.store.price)
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.white)
+            .foregroundStyle(Brand.onInk)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .background(Capsule().fill(Brand.ink))

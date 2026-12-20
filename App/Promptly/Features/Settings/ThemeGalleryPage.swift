@@ -54,7 +54,7 @@ struct ThemeGalleryPage: View {
                         model.closeSettings = true
                     }
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Brand.onInk)
                     .padding(.horizontal, 14).frame(minHeight: 44)
                     .background(Capsule().fill(Brand.ink))
                 }

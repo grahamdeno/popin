@@ -186,7 +186,7 @@ struct PopPlayground: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16).padding(.vertical, 10)
             .frame(minHeight: 56)
-            .foregroundStyle(primary ? Color.white : Brand.ink)
+            .foregroundStyle(primary ? Brand.onInk : Brand.ink)
             .background(RoundedRectangle(cornerRadius: 18).fill(primary ? Brand.ink : Brand.card))
         }
         .buttonStyle(.plain)

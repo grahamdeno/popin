@@ -84,8 +84,8 @@ struct AddReminderSheet: View {
                     .disabled(!ReminderTime.canAdd(title: title))
                     .padding(.horizontal, 10)
                     .frame(minHeight: 44)
-                    .background(Capsule().fill(ReminderTime.canAdd(title: title) ? Brand.coralDark : Brand.quietFill))
-                    .foregroundStyle(ReminderTime.canAdd(title: title) ? .white : Brand.secondary)
+                    .background(Capsule().fill(ReminderTime.canAdd(title: title) ? Brand.ink : Brand.quietFill))
+                    .foregroundStyle(ReminderTime.canAdd(title: title) ? Brand.onInk : Brand.secondary)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     EditButton()
@@ -121,7 +121,7 @@ struct AddReminderSheet: View {
         return Button { choice = option } label: {
             Text(option.label)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(on ? .white : Brand.ink)
+                .foregroundStyle(on ? Brand.onInk : Brand.ink)
                 .fixedSize()
                 .padding(.horizontal, 12)
                 .frame(minHeight: 44)

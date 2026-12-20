@@ -16,6 +16,8 @@ enum Brand {
     static let card = Tokens.card
     static let grouped = Tokens.grouped
     static let quietFill = Tokens.quietFill
+    /// Words on a `Brand.ink` fill. Canvas flips with ink, so this stays dark-on-light in Dark Mode.
+    static let onInk = Tokens.canvas
 
     /// SF Pro Rounded: wordmark, titles, countdowns, pills.
     static func display(_ size: CGFloat, _ weight: Font.Weight = .semibold) -> Font {
@@ -146,7 +148,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.callout, design: .rounded).weight(.semibold))
-            .foregroundStyle(Brand.canvas)
+            .foregroundStyle(Brand.onInk)
             .multilineTextAlignment(.center)
             .padding(.horizontal, 22)
             .padding(.vertical, 10)
