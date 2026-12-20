@@ -1,0 +1,115 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "4",
+      "screen" : "moon-home",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "moon-home",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "grenade-home",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "4",
+      "screen" : "grenade-home",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    }
+  ],
+  "config" : "ipad",
+  "finished" : true,
+  "journey" : "J11-moon-grenade",
+  "pictures" : 4,
+  "seconds" : 56,
+  "steps" : [
+    {
+      "dt" : 10.42,
+      "file" : "01-moon-home.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "moon-home",
+      "note" : "",
+      "t" : 10.4
+    },
+    {
+      "detail" : "Attributes: Button, 0x103d80490, {{605.0, 582.9}, {709.1, 774.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x103d80490, {{605.0, 582.9}, {709.1, 774.1}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x103cbccd0, {{603.3, 576.4}, {712.3, 780.6}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x103cbccd0, {{603.3, 576.4}, {712.3, 780.6}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 15.859999999999999,
+      "file" : "02-moon-pop.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "moon-pop",
+      "note" : "",
+      "t" : 26.300000000000001
+    },
+    {
+      "dt" : 9.9800000000000004,
+      "file" : "03-grenade-home.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "grenade-home",
+      "note" : "",
+      "t" : 36.299999999999997
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a1c7ce0, {{760.9, 774.9}, {398.8, 438.6}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11a1c7ce0, {{760.9, 774.9}, {398.8, 438.6}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a189cb0, {{762.4, 781.1}, {395.7, 432.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11a189cb0, {{762.4, 781.1}, {395.7, 432.4}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 10.32,
+      "file" : "04-grenade-pop.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "grenade-pop",
+      "note" : "",
+      "t" : 46.600000000000001
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "Moon says Next transmission",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}

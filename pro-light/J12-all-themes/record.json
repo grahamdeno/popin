@@ -1,0 +1,3624 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:45 AM to 1:15 AM",
+      "screen" : "home-snowball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-snowball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-snowball",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-snowball",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-ornament",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-ornament",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-ornament",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:46 AM to 1:16 AM",
+      "screen" : "home-pumpkin",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-pumpkin",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-pumpkin",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-pumpkin",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-disco",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-disco",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-soap",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-soap",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-soap",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:47 AM to 1:17 AM",
+      "screen" : "home-planet",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-planet",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-planet",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-planet",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-planet",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-basketball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-basketball",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-basketball",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-donut",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-donut",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-donut",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-waterBalloon",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-waterBalloon",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-waterBalloon",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:49 AM to 1:19 AM",
+      "screen" : "home-eyeball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-eyeball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-eyeball",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-eyeball",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "🐠",
+      "screen" : "home-fishbowl",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:50 AM to 1:20 AM",
+      "screen" : "home-fishbowl",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-fishbowl",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-fishbowl",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-fishbowl",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-moodRing",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-moodRing",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-moodRing",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-lavaLamp",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-lavaLamp",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-lavaLamp",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:51 AM to 1:21 AM",
+      "screen" : "home-soccer",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-soccer",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-soccer",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-soccer",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:51 AM to 1:21 AM",
+      "screen" : "home-hockey",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-hockey",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-hockey",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-hockey",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-tennis",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-tennis",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-tennis",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:52 AM to 1:22 AM",
+      "screen" : "home-golf",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-golf",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-golf",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-golf",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-baseball",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-baseball",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:53 AM to 1:23 AM",
+      "screen" : "home-baseball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-baseball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:53 AM to 1:23 AM",
+      "screen" : "home-bowling",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-bowling",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-bowling",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-bowling",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-pixel",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-pixel",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-pixel",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-gumball",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-gumball",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-gumball",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-cherry",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-cherry",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:54 AM to 1:24 AM",
+      "screen" : "home-cherry",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-cherry",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:55 AM to 1:25 AM",
+      "screen" : "home-orange",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-orange",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-orange",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-orange",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-macaron",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-macaron",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-macaron",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-cakePop",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-cakePop",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-cakePop",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-earth",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-earth",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-earth",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-sun",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-sun",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Pop the bubble to join",
+      "screen" : "home-sun",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-sun",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-dandelion",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-dandelion",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-dandelion",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-atom",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-atom",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:57 AM to 1:27 AM",
+      "screen" : "home-atom",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-atom",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-geode",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-geode",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:57 AM to 1:27 AM",
+      "screen" : "home-geode",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-geode",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-yarn",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-yarn",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-yarn",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:58 AM to 1:28 AM",
+      "screen" : "home-arcadeButton",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-arcadeButton",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-arcadeButton",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-arcadeButton",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-clock",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-clock",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-clock",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-marble",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-marble",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-marble",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-marble",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-duck",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-duck",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "12:59 AM to 1:29 AM",
+      "screen" : "home-duck",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-duck",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-easterEgg",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-easterEgg",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-easterEgg",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-valentine",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-valentine",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Not going",
+      "screen" : "home-valentine",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-fireworks",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-fireworks",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-fireworks",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-beachBall",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-beachBall",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-beachBall",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "home-zen",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "8",
+      "screen" : "home-zen",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home-zen",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    }
+  ],
+  "config" : "pro-light",
+  "finished" : true,
+  "journey" : "J12-all-themes",
+  "pictures" : 80,
+  "seconds" : 1013,
+  "steps" : [
+    {
+      "dt" : 7.8200000000000003,
+      "file" : "01-snowball.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "snowball",
+      "note" : "",
+      "t" : 7.7999999999999998
+    },
+    {
+      "detail" : "snowball",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x104451ed0, {{-191.5, 371.1}, {785.0, 858.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x104451ed0, {{-191.5, 371.1}, {785.0, 858.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x10434a880, {{-188.3, 383.7}, {778.7, 845.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x10434a880, {{-188.3, 383.7}, {778.7, 845.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.6399999999999997,
+      "file" : "02-snowball-pop.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "snowball-pop",
+      "note" : "",
+      "t" : 15.5
+    },
+    {
+      "detail" : "Attributes: Button, 0x119cbb090, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x119cbb090, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x119ce0540, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x119ce0540, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for snowball (Snowball); Settings says \"Theme, Snowball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 19.07,
+      "file" : "03-ornament.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "ornament",
+      "note" : "",
+      "t" : 34.5
+    },
+    {
+      "detail" : "ornament",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x119c531c0, {{-191.3, 371.7}, {784.7, 857.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x119c531c0, {{-191.3, 371.7}, {784.7, 857.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x109ab62e0, {{-190.7, 374.3}, {783.4, 855.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x109ab62e0, {{-190.7, 374.3}, {783.4, 855.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.4500000000000002,
+      "file" : "04-ornament-pop.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "ornament-pop",
+      "note" : "",
+      "t" : 41
+    },
+    {
+      "detail" : "Attributes: Button, 0x1043d08f0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1043d08f0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x109a367a0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x109a367a0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for ornament (Ornament); Settings says \"Theme, Ornament\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.359999999999999,
+      "file" : "05-pumpkin.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "pumpkin",
+      "note" : "",
+      "t" : 58.299999999999997
+    },
+    {
+      "detail" : "pumpkin",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x119e09360, {{-192.5, 366.9}, {787.1, 862.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x119e09360, {{-192.5, 366.9}, {787.1, 862.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c0467b0, {{-188.3, 383.6}, {778.7, 845.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11c0467b0, {{-188.3, 383.6}, {778.7, 845.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.3499999999999996,
+      "file" : "06-pumpkin-pop.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "pumpkin-pop",
+      "note" : "",
+      "t" : 65.700000000000003
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c0acf40, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x11c0acf40, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x109b15af0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x109b15af0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for pumpkin (Pumpkin spice); Settings says \"Theme, Pumpkin spice\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 19.09,
+      "file" : "07-disco.png",
+      "kind" : "shot",
+      "n" : 7,
+      "name" : "disco",
+      "note" : "",
+      "t" : 84.799999999999997
+    },
+    {
+      "detail" : "disco",
+      "kind" : "check",
+      "n" : 7,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c0f0d50, {{-188.7, 382.3}, {779.3, 847.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11c0f0d50, {{-188.7, 382.3}, {779.3, 847.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 7,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x109ba6d00, {{-192.8, 366.0}, {787.5, 863.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x109ba6d00, {{-192.8, 366.0}, {787.5, 863.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 7,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.5999999999999996,
+      "file" : "08-disco-pop.png",
+      "kind" : "shot",
+      "n" : 8,
+      "name" : "disco-pop",
+      "note" : "",
+      "t" : 92.400000000000006
+    },
+    {
+      "detail" : "Attributes: Button, 0x119d178a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x119d178a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 8,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1154af480, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1154af480, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 8,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for disco (Disco); Settings says \"Theme, Disco\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 8,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.989999999999998,
+      "file" : "09-soap.png",
+      "kind" : "shot",
+      "n" : 9,
+      "name" : "soap",
+      "note" : "",
+      "t" : 110.3
+    },
+    {
+      "detail" : "soap",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x119d77900, {{-192.9, 365.6}, {787.7, 863.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x119d77900, {{-192.9, 365.6}, {787.7, 863.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a099550, {{-190.3, 376.0}, {782.5, 853.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11a099550, {{-190.3, 376.0}, {782.5, 853.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 18.98,
+      "file" : "10-soap-pop.png",
+      "kind" : "shot",
+      "n" : 10,
+      "name" : "soap-pop",
+      "note" : "",
+      "t" : 129.30000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x119d8d510, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x119d8d510, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 10,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x11c2dea00, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x11c2dea00, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 10,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for soap (Soap bubble); Settings says \"Theme, Soap bubble\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 10,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 18.050000000000001,
+      "file" : "11-planet.png",
+      "kind" : "shot",
+      "n" : 11,
+      "name" : "planet",
+      "note" : "",
+      "t" : 147.40000000000001
+    },
+    {
+      "detail" : "planet",
+      "kind" : "check",
+      "n" : 11,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c2c0f20, {{-188.7, 382.3}, {779.3, 847.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11c2c0f20, {{-188.7, 382.3}, {779.3, 847.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 11,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c782230, {{-192.0, 369.0}, {786.0, 860.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11c782230, {{-192.0, 369.0}, {786.0, 860.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 11,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.2000000000000002,
+      "file" : "12-planet-pop.png",
+      "kind" : "shot",
+      "n" : 12,
+      "name" : "planet-pop",
+      "note" : "",
+      "t" : 154.59999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c7e36a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x11c7e36a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 12,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x115c16610, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x115c16610, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 12,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for planet (Planet); Settings says \"Theme, Planet\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 12,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.899999999999999,
+      "file" : "13-basketball.png",
+      "kind" : "shot",
+      "n" : 13,
+      "name" : "basketball",
+      "note" : "",
+      "t" : 172.5
+    },
+    {
+      "detail" : "basketball",
+      "kind" : "check",
+      "n" : 13,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x115c3c490, {{-188.5, 383.0}, {779.0, 846.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x115c3c490, {{-188.5, 383.0}, {779.0, 846.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 13,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x115d74ad0, {{-192.9, 365.5}, {787.8, 863.9}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x115d74ad0, {{-192.9, 365.5}, {787.8, 863.9}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 13,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.3200000000000003,
+      "file" : "14-basketball-pop.png",
+      "kind" : "shot",
+      "n" : 14,
+      "name" : "basketball-pop",
+      "note" : "",
+      "t" : 178.80000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x1160922e0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1160922e0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 14,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1160b8ee0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1160b8ee0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 14,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for basketball (Basketball); Settings says \"Theme, Basketball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 14,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.969999999999999,
+      "file" : "15-donut.png",
+      "kind" : "shot",
+      "n" : 15,
+      "name" : "donut",
+      "note" : "",
+      "t" : 196.80000000000001
+    },
+    {
+      "detail" : "donut",
+      "kind" : "check",
+      "n" : 15,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11630b7f0, {{-190.6, 374.8}, {783.1, 854.5}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11630b7f0, {{-190.6, 374.8}, {783.1, 854.5}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 15,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1161a4be0, {{-190.7, 374.3}, {783.4, 855.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1161a4be0, {{-190.7, 374.3}, {783.4, 855.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 15,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 10.24,
+      "file" : "16-donut-pop.png",
+      "kind" : "shot",
+      "n" : 16,
+      "name" : "donut-pop",
+      "note" : "",
+      "t" : 207
+    },
+    {
+      "detail" : "Attributes: Button, 0x1163950b0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1163950b0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 16,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1162471b0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1162471b0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 16,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for donut (Donut); Settings says \"Theme, Donut\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 16,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.899999999999999,
+      "file" : "17-waterBalloon.png",
+      "kind" : "shot",
+      "n" : 17,
+      "name" : "waterBalloon",
+      "note" : "",
+      "t" : 224.90000000000001
+    },
+    {
+      "detail" : "waterBalloon",
+      "kind" : "check",
+      "n" : 17,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x116561950, {{-189.0, 381.0}, {780.0, 848.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x116561950, {{-189.0, 381.0}, {780.0, 848.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 17,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11664aee0, {{-189.3, 379.9}, {780.6, 849.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11664aee0, {{-189.3, 379.9}, {780.6, 849.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 17,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 9.9299999999999997,
+      "file" : "18-waterBalloon-pop.png",
+      "kind" : "shot",
+      "n" : 18,
+      "name" : "waterBalloon-pop",
+      "note" : "",
+      "t" : 234.80000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x11648b330, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x11648b330, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 18,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x116a4eca0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x116a4eca0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 18,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for waterBalloon (Water balloon); Settings says \"Theme, Water balloon\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 18,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 18.309999999999999,
+      "file" : "19-eyeball.png",
+      "kind" : "shot",
+      "n" : 19,
+      "name" : "eyeball",
+      "note" : "",
+      "t" : 253.09999999999999
+    },
+    {
+      "detail" : "eyeball",
+      "kind" : "check",
+      "n" : 19,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x116684f40, {{-189.5, 378.9}, {781.1, 850.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x116684f40, {{-189.5, 378.9}, {781.1, 850.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 19,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1169b8320, {{-192.4, 367.3}, {786.9, 862.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1169b8320, {{-192.4, 367.3}, {786.9, 862.1}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 19,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.6399999999999997,
+      "file" : "20-eyeball-pop.png",
+      "kind" : "shot",
+      "n" : 20,
+      "name" : "eyeball-pop",
+      "note" : "",
+      "t" : 259.80000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x116f4ab00, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x116f4ab00, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 20,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x116ea0de0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x116ea0de0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 20,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for eyeball (Eyeball); Settings says \"Theme, Eyeball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 20,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.210000000000001,
+      "file" : "21-fishbowl.png",
+      "kind" : "shot",
+      "n" : 21,
+      "name" : "fishbowl",
+      "note" : "",
+      "t" : 277
+    },
+    {
+      "detail" : "fishbowl",
+      "kind" : "check",
+      "n" : 21,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x116ee4880, {{-192.9, 365.4}, {787.8, 863.9}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x116ee4880, {{-192.9, 365.4}, {787.8, 863.9}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 21,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1174042a0, {{-188.3, 383.6}, {778.7, 845.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1174042a0, {{-188.3, 383.6}, {778.7, 845.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 21,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.8499999999999996,
+      "file" : "22-fishbowl-pop.png",
+      "kind" : "shot",
+      "n" : 22,
+      "name" : "fishbowl-pop",
+      "note" : "",
+      "t" : 283.80000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x11728c0d0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x11728c0d0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 22,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1172b1b60, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1172b1b60, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 22,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for fishbowl (Fishbowl); Settings says \"Theme, Fishbowl\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 22,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.670000000000002,
+      "file" : "23-moodRing.png",
+      "kind" : "shot",
+      "n" : 23,
+      "name" : "moodRing",
+      "note" : "",
+      "t" : 301.5
+    },
+    {
+      "detail" : "moodRing",
+      "kind" : "check",
+      "n" : 23,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11724c210, {{-188.7, 382.0}, {779.5, 847.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11724c210, {{-188.7, 382.0}, {779.5, 847.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 23,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x119943690, {{-191.8, 369.7}, {785.7, 859.6}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x119943690, {{-191.8, 369.7}, {785.7, 859.6}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 23,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.79,
+      "file" : "24-moodRing-pop.png",
+      "kind" : "shot",
+      "n" : 24,
+      "name" : "moodRing-pop",
+      "note" : "",
+      "t" : 308.30000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x1198865a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1198865a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 24,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1198e9ce0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1198e9ce0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 24,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for moodRing (Mood ring); Settings says \"Theme, Mood ring\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 24,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 18.66,
+      "file" : "25-lavaLamp.png",
+      "kind" : "shot",
+      "n" : 25,
+      "name" : "lavaLamp",
+      "note" : "",
+      "t" : 327
+    },
+    {
+      "detail" : "lavaLamp",
+      "kind" : "check",
+      "n" : 25,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1199f55d0, {{-188.5, 383.1}, {778.9, 846.2}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1199f55d0, {{-188.5, 383.1}, {778.9, 846.2}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 25,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x119b92fc0, {{-189.7, 378.3}, {781.4, 851.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x119b92fc0, {{-189.7, 378.3}, {781.4, 851.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 25,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 15.51,
+      "file" : "26-lavaLamp-pop.png",
+      "kind" : "shot",
+      "n" : 26,
+      "name" : "lavaLamp-pop",
+      "note" : "",
+      "t" : 342.5
+    },
+    {
+      "detail" : "Attributes: Button, 0x119b337d0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x119b337d0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 26,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x119fe08b0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x119fe08b0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 26,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for lavaLamp (Lava lamp); Settings says \"Theme, Lava lamp\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 26,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 20.68,
+      "file" : "27-soccer.png",
+      "kind" : "shot",
+      "n" : 27,
+      "name" : "soccer",
+      "note" : "",
+      "t" : 363.19999999999999
+    },
+    {
+      "detail" : "soccer",
+      "kind" : "check",
+      "n" : 27,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c30b850, {{-189.3, 379.9}, {780.6, 849.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11c30b850, {{-189.3, 379.9}, {780.6, 849.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 27,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a7c3880, {{-190.6, 374.5}, {783.3, 854.8}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11a7c3880, {{-190.6, 374.5}, {783.3, 854.8}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 27,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.3600000000000003,
+      "file" : "28-soccer-pop.png",
+      "kind" : "shot",
+      "n" : 28,
+      "name" : "soccer-pop",
+      "note" : "",
+      "t" : 370.5
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c1d0120, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x11c1d0120, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 28,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x11c3dc360, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x11c3dc360, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 28,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for soccer (Soccer); Settings says \"Theme, Soccer\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 28,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.210000000000001,
+      "file" : "29-hockey.png",
+      "kind" : "shot",
+      "n" : 29,
+      "name" : "hockey",
+      "note" : "",
+      "t" : 387.69999999999999
+    },
+    {
+      "detail" : "hockey",
+      "kind" : "check",
+      "n" : 29,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11db6a3f0, {{-189.6, 378.7}, {781.2, 850.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11db6a3f0, {{-189.6, 378.7}, {781.2, 850.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 29,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11dbc8d60, {{-192.1, 368.6}, {786.2, 860.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11dbc8d60, {{-192.1, 368.6}, {786.2, 860.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 29,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.4800000000000004,
+      "file" : "30-hockey-pop.png",
+      "kind" : "shot",
+      "n" : 30,
+      "name" : "hockey-pop",
+      "note" : "",
+      "t" : 394.19999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x11df67fc0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x11df67fc0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 30,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x11f847c40, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x11f847c40, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 30,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for hockey (Hockey puck); Settings says \"Theme, Hockey puck\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 30,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.550000000000001,
+      "file" : "31-tennis.png",
+      "kind" : "shot",
+      "n" : 31,
+      "name" : "tennis",
+      "note" : "",
+      "t" : 411.80000000000001
+    },
+    {
+      "detail" : "tennis",
+      "kind" : "check",
+      "n" : 31,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c138ce0, {{-193.0, 365.2}, {787.9, 864.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11c138ce0, {{-193.0, 365.2}, {787.9, 864.1}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 31,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11f9770d0, {{-188.8, 382.0}, {779.5, 847.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11f9770d0, {{-188.8, 382.0}, {779.5, 847.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 31,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.9500000000000002,
+      "file" : "32-tennis-pop.png",
+      "kind" : "shot",
+      "n" : 32,
+      "name" : "tennis-pop",
+      "note" : "",
+      "t" : 418.69999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x11fc1e9e0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x11fc1e9e0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 32,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x11fc21740, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x11fc21740, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 32,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for tennis (Tennis ball); Settings says \"Theme, Tennis ball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 32,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.940000000000001,
+      "file" : "33-golf.png",
+      "kind" : "shot",
+      "n" : 33,
+      "name" : "golf",
+      "note" : "",
+      "t" : 436.69999999999999
+    },
+    {
+      "detail" : "golf",
+      "kind" : "check",
+      "n" : 33,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x120208890, {{-192.3, 367.9}, {786.6, 861.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x120208890, {{-192.3, 367.9}, {786.6, 861.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 33,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11fedd440, {{-189.0, 381.0}, {780.0, 848.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x11fedd440, {{-189.0, 381.0}, {780.0, 848.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 33,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.5099999999999998,
+      "file" : "34-golf-pop.png",
+      "kind" : "shot",
+      "n" : 34,
+      "name" : "golf-pop",
+      "note" : "",
+      "t" : 443.19999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x120316d60, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x120316d60, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 34,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12040e080, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12040e080, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 34,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for golf (Golf ball); Settings says \"Theme, Golf ball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 34,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.969999999999999,
+      "file" : "35-baseball.png",
+      "kind" : "shot",
+      "n" : 35,
+      "name" : "baseball",
+      "note" : "",
+      "t" : 460.10000000000002
+    },
+    {
+      "detail" : "baseball",
+      "kind" : "check",
+      "n" : 35,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12038a810, {{-190.3, 376.0}, {782.5, 853.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12038a810, {{-190.3, 376.0}, {782.5, 853.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 35,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1204ab360, {{-192.3, 367.8}, {786.6, 861.5}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1204ab360, {{-192.3, 367.8}, {786.6, 861.5}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 35,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.0499999999999998,
+      "file" : "36-baseball-pop.png",
+      "kind" : "shot",
+      "n" : 36,
+      "name" : "baseball-pop",
+      "note" : "",
+      "t" : 467.19999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x123908930, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x123908930, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 36,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x123a04f20, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x123a04f20, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 36,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for baseball (Baseball); Settings says \"Theme, Baseball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 36,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.379999999999999,
+      "file" : "37-bowling.png",
+      "kind" : "shot",
+      "n" : 37,
+      "name" : "bowling",
+      "note" : "",
+      "t" : 484.60000000000002
+    },
+    {
+      "detail" : "bowling",
+      "kind" : "check",
+      "n" : 37,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1203f3cf0, {{-193.0, 365.2}, {787.9, 864.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1203f3cf0, {{-193.0, 365.2}, {787.9, 864.1}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 37,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x123a80990, {{-188.3, 383.6}, {778.7, 845.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x123a80990, {{-188.3, 383.6}, {778.7, 845.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 37,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.5899999999999999,
+      "file" : "38-bowling-pop.png",
+      "kind" : "shot",
+      "n" : 38,
+      "name" : "bowling-pop",
+      "note" : "",
+      "t" : 491.19999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x123990870, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x123990870, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 38,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x123daa490, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x123daa490, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 38,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for bowling (Bowling ball); Settings says \"Theme, Bowling ball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 38,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.190000000000001,
+      "file" : "39-pixel.png",
+      "kind" : "shot",
+      "n" : 39,
+      "name" : "pixel",
+      "note" : "",
+      "t" : 508.30000000000001
+    },
+    {
+      "detail" : "pixel",
+      "kind" : "check",
+      "n" : 39,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x123f5e3a0, {{-189.1, 380.8}, {780.1, 848.6}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x123f5e3a0, {{-189.1, 380.8}, {780.1, 848.6}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 39,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x123ef4e50, {{-193.0, 365.1}, {788.0, 864.2}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x123ef4e50, {{-193.0, 365.1}, {788.0, 864.2}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 39,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.6200000000000001,
+      "file" : "40-pixel-pop.png",
+      "kind" : "shot",
+      "n" : 40,
+      "name" : "pixel-pop",
+      "note" : "",
+      "t" : 515
+    },
+    {
+      "detail" : "Attributes: Button, 0x12442f8f0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x12442f8f0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 40,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1243a6380, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1243a6380, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 40,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for pixel (8-bit); Settings says \"Theme, 8-bit\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 40,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.629999999999999,
+      "file" : "41-gumball.png",
+      "kind" : "shot",
+      "n" : 41,
+      "name" : "gumball",
+      "note" : "",
+      "t" : 532.60000000000002
+    },
+    {
+      "detail" : "gumball",
+      "kind" : "check",
+      "n" : 41,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1243df4d0, {{-192.7, 366.2}, {787.5, 863.2}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1243df4d0, {{-192.7, 366.2}, {787.5, 863.2}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 41,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12466bba0, {{-189.0, 380.9}, {780.0, 848.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12466bba0, {{-189.0, 380.9}, {780.0, 848.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 41,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.46,
+      "file" : "42-gumball-pop.png",
+      "kind" : "shot",
+      "n" : 42,
+      "name" : "gumball-pop",
+      "note" : "",
+      "t" : 539.10000000000002
+    },
+    {
+      "detail" : "Attributes: Button, 0x1248ae3f0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1248ae3f0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 42,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x124b0c820, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x124b0c820, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 42,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for gumball (Gumball machine); Settings says \"Theme, Gumball machine\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 42,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.710000000000001,
+      "file" : "43-cherry.png",
+      "kind" : "shot",
+      "n" : 43,
+      "name" : "cherry",
+      "note" : "",
+      "t" : 555.79999999999995
+    },
+    {
+      "detail" : "cherry",
+      "kind" : "check",
+      "n" : 43,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x124b43380, {{-188.9, 381.5}, {779.7, 847.8}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x124b43380, {{-188.9, 381.5}, {779.7, 847.8}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 43,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x124ba4fd0, {{-192.7, 366.4}, {787.3, 863.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x124ba4fd0, {{-192.7, 366.4}, {787.3, 863.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 43,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.4400000000000004,
+      "file" : "44-cherry-pop.png",
+      "kind" : "shot",
+      "n" : 44,
+      "name" : "cherry-pop",
+      "note" : "",
+      "t" : 562.20000000000005
+    },
+    {
+      "detail" : "Attributes: Button, 0x124fd9fc0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x124fd9fc0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 44,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1251166d0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1251166d0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 44,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for cherry (Cherry); Settings says \"Theme, Cherry\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 44,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.739999999999998,
+      "file" : "45-orange.png",
+      "kind" : "shot",
+      "n" : 45,
+      "name" : "orange",
+      "note" : "",
+      "t" : 579.89999999999998
+    },
+    {
+      "detail" : "orange",
+      "kind" : "check",
+      "n" : 45,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12511fb60, {{-189.7, 378.2}, {781.4, 851.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12511fb60, {{-189.7, 378.2}, {781.4, 851.1}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 45,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x125165c80, {{-191.9, 369.3}, {785.9, 860.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x125165c80, {{-191.9, 369.3}, {785.9, 860.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 45,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.21,
+      "file" : "46-orange-pop.png",
+      "kind" : "shot",
+      "n" : 46,
+      "name" : "orange-pop",
+      "note" : "",
+      "t" : 587.10000000000002
+    },
+    {
+      "detail" : "Attributes: Button, 0x125721b20, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x125721b20, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 46,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12564aa40, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12564aa40, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 46,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for orange (Orange); Settings says \"Theme, Orange\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 46,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.77,
+      "file" : "47-macaron.png",
+      "kind" : "shot",
+      "n" : 47,
+      "name" : "macaron",
+      "note" : "",
+      "t" : 603.89999999999998
+    },
+    {
+      "detail" : "macaron",
+      "kind" : "check",
+      "n" : 47,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12590e250, {{-188.7, 382.2}, {779.4, 847.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12590e250, {{-188.7, 382.2}, {779.4, 847.1}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 47,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1257b1330, {{-191.7, 370.1}, {785.5, 859.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1257b1330, {{-191.7, 370.1}, {785.5, 859.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 47,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.25,
+      "file" : "48-macaron-pop.png",
+      "kind" : "shot",
+      "n" : 48,
+      "name" : "macaron-pop",
+      "note" : "",
+      "t" : 611.20000000000005
+    },
+    {
+      "detail" : "Attributes: Button, 0x125c35930, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x125c35930, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 48,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x125c5f270, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x125c5f270, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 48,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for macaron (Macaron); Settings says \"Theme, Macaron\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 48,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.16,
+      "file" : "49-cakePop.png",
+      "kind" : "shot",
+      "n" : 49,
+      "name" : "cakePop",
+      "note" : "",
+      "t" : 628.29999999999995
+    },
+    {
+      "detail" : "cakePop",
+      "kind" : "check",
+      "n" : 49,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x125b4a4e0, {{-191.1, 372.6}, {784.2, 856.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x125b4a4e0, {{-191.1, 372.6}, {784.2, 856.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 49,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x125ce9820, {{-190.5, 375.1}, {783.0, 854.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x125ce9820, {{-190.5, 375.1}, {783.0, 854.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 49,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.1900000000000004,
+      "file" : "50-cakePop-pop.png",
+      "kind" : "shot",
+      "n" : 50,
+      "name" : "cakePop-pop",
+      "note" : "",
+      "t" : 634.5
+    },
+    {
+      "detail" : "Attributes: Button, 0x126b602a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x126b602a0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 50,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x126aafab0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x126aafab0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 50,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for cakePop (Cake pop); Settings says \"Theme, Cake pop\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 50,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.039999999999999,
+      "file" : "51-earth.png",
+      "kind" : "shot",
+      "n" : 51,
+      "name" : "earth",
+      "note" : "",
+      "t" : 651.60000000000002
+    },
+    {
+      "detail" : "earth",
+      "kind" : "check",
+      "n" : 51,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x126c5cb00, {{-191.7, 370.4}, {785.4, 859.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x126c5cb00, {{-191.7, 370.4}, {785.4, 859.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 51,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x126be01c0, {{-188.6, 382.6}, {779.2, 846.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x126be01c0, {{-188.6, 382.6}, {779.2, 846.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 51,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 8.9199999999999999,
+      "file" : "52-earth-pop.png",
+      "kind" : "shot",
+      "n" : 52,
+      "name" : "earth-pop",
+      "note" : "",
+      "t" : 660.5
+    },
+    {
+      "detail" : "Attributes: Button, 0x126cc6e30, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x126cc6e30, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 52,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1281509a0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1281509a0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 52,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for earth (Earth); Settings says \"Theme, Earth\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 52,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.670000000000002,
+      "file" : "53-sun.png",
+      "kind" : "shot",
+      "n" : 53,
+      "name" : "sun",
+      "note" : "",
+      "t" : 678.10000000000002
+    },
+    {
+      "detail" : "sun",
+      "kind" : "check",
+      "n" : 53,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x128052460, {{-190.8, 373.7}, {783.7, 855.6}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x128052460, {{-190.8, 373.7}, {783.7, 855.6}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 53,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x128663a40, {{-190.6, 374.8}, {783.1, 854.5}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x128663a40, {{-190.6, 374.8}, {783.1, 854.5}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 53,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.7999999999999998,
+      "file" : "54-sun-pop.png",
+      "kind" : "shot",
+      "n" : 54,
+      "name" : "sun-pop",
+      "note" : "",
+      "t" : 684.89999999999998
+    },
+    {
+      "detail" : "Attributes: Button, 0x1285c75b0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1285c75b0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 54,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1285d8960, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1285d8960, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 54,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for sun (Sun); Settings says \"Theme, Sun\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 54,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.280000000000001,
+      "file" : "55-dandelion.png",
+      "kind" : "shot",
+      "n" : 55,
+      "name" : "dandelion",
+      "note" : "",
+      "t" : 702.20000000000005
+    },
+    {
+      "detail" : "dandelion",
+      "kind" : "check",
+      "n" : 55,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x128927350, {{-191.7, 370.3}, {785.4, 859.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x128927350, {{-191.7, 370.3}, {785.4, 859.1}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 55,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x128815680, {{-188.7, 382.1}, {779.5, 847.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x128815680, {{-188.7, 382.1}, {779.5, 847.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 55,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.1900000000000004,
+      "file" : "56-dandelion-pop.png",
+      "kind" : "shot",
+      "n" : 56,
+      "name" : "dandelion-pop",
+      "note" : "",
+      "t" : 709.39999999999998
+    },
+    {
+      "detail" : "Attributes: Button, 0x1289e6280, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1289e6280, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 56,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x128cb3d50, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x128cb3d50, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 56,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for dandelion (Dandelion); Settings says \"Theme, Dandelion\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 56,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.879999999999999,
+      "file" : "57-atom.png",
+      "kind" : "shot",
+      "n" : 57,
+      "name" : "atom",
+      "note" : "",
+      "t" : 726.29999999999995
+    },
+    {
+      "detail" : "atom",
+      "kind" : "check",
+      "n" : 57,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x128947630, {{-189.0, 380.9}, {780.0, 848.4}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x128947630, {{-189.0, 380.9}, {780.0, 848.4}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 57,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x128ed1fb0, {{-192.5, 367.1}, {787.0, 862.2}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x128ed1fb0, {{-192.5, 367.1}, {787.0, 862.2}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 57,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.7300000000000004,
+      "file" : "58-atom-pop.png",
+      "kind" : "shot",
+      "n" : 58,
+      "name" : "atom-pop",
+      "note" : "",
+      "t" : 733
+    },
+    {
+      "detail" : "Attributes: Button, 0x129c156b0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x129c156b0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 58,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x129b3c3f0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x129b3c3f0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 58,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for atom (Atom); Settings says \"Theme, Atom\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 58,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.52,
+      "file" : "59-geode.png",
+      "kind" : "shot",
+      "n" : 59,
+      "name" : "geode",
+      "note" : "",
+      "t" : 749.5
+    },
+    {
+      "detail" : "geode",
+      "kind" : "check",
+      "n" : 59,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x129c64890, {{-189.1, 380.6}, {780.2, 848.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x129c64890, {{-189.1, 380.6}, {780.2, 848.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 59,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x129bf5640, {{-192.1, 368.6}, {786.2, 860.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x129bf5640, {{-192.1, 368.6}, {786.2, 860.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 59,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.4699999999999998,
+      "file" : "60-geode-pop.png",
+      "kind" : "shot",
+      "n" : 60,
+      "name" : "geode-pop",
+      "note" : "",
+      "t" : 756
+    },
+    {
+      "detail" : "Attributes: Button, 0x129ee6d60, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x129ee6d60, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 60,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12b3705d0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12b3705d0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 60,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for geode (Geode); Settings says \"Theme, Geode\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 60,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.989999999999998,
+      "file" : "61-yarn.png",
+      "kind" : "shot",
+      "n" : 61,
+      "name" : "yarn",
+      "note" : "",
+      "t" : 773
+    },
+    {
+      "detail" : "yarn",
+      "kind" : "check",
+      "n" : 61,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12b391180, {{-192.7, 366.5}, {787.3, 862.9}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12b391180, {{-192.7, 366.5}, {787.3, 862.9}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 61,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12b80c750, {{-188.5, 383.0}, {779.0, 846.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12b80c750, {{-188.5, 383.0}, {779.0, 846.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 61,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.3300000000000001,
+      "file" : "62-yarn-pop.png",
+      "kind" : "shot",
+      "n" : 62,
+      "name" : "yarn-pop",
+      "note" : "",
+      "t" : 779.29999999999995
+    },
+    {
+      "detail" : "Attributes: Button, 0x12b876ed0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x12b876ed0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 62,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12b939fe0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12b939fe0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 62,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for yarn (Ball of yarn); Settings says \"Theme, Ball of yarn\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 62,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.920000000000002,
+      "file" : "63-arcadeButton.png",
+      "kind" : "shot",
+      "n" : 63,
+      "name" : "arcadeButton",
+      "note" : "",
+      "t" : 796.29999999999995
+    },
+    {
+      "detail" : "arcadeButton",
+      "kind" : "check",
+      "n" : 63,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12b983b50, {{-189.7, 378.3}, {781.3, 851.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12b983b50, {{-189.7, 378.3}, {781.3, 851.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 63,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12bc62b70, {{-192.6, 366.5}, {787.3, 862.8}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12bc62b70, {{-192.6, 366.5}, {787.3, 862.8}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 63,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.96,
+      "file" : "64-arcadeButton-pop.png",
+      "kind" : "shot",
+      "n" : 64,
+      "name" : "arcadeButton-pop",
+      "note" : "",
+      "t" : 803.20000000000005
+    },
+    {
+      "detail" : "Attributes: Button, 0x12bd76a00, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x12bd76a00, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 64,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12bcea8a0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12bcea8a0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 64,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for arcadeButton (Big red button); Settings says \"Theme, Big red button\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 64,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.84,
+      "file" : "65-clock.png",
+      "kind" : "shot",
+      "n" : 65,
+      "name" : "clock",
+      "note" : "",
+      "t" : 820.10000000000002
+    },
+    {
+      "detail" : "clock",
+      "kind" : "check",
+      "n" : 65,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12d21e5c0, {{-189.4, 379.5}, {780.7, 849.8}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12d21e5c0, {{-189.4, 379.5}, {780.7, 849.8}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 65,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12bff9350, {{-191.7, 370.1}, {785.5, 859.2}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12bff9350, {{-191.7, 370.1}, {785.5, 859.2}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 65,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.0800000000000001,
+      "file" : "66-clock-pop.png",
+      "kind" : "shot",
+      "n" : 66,
+      "name" : "clock-pop",
+      "note" : "",
+      "t" : 826.10000000000002
+    },
+    {
+      "detail" : "Attributes: Button, 0x12d08ed80, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x12d08ed80, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 66,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12d498640, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12d498640, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 66,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for clock (Clock); Settings says \"Theme, Clock\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 66,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.739999999999998,
+      "file" : "67-marble.png",
+      "kind" : "shot",
+      "n" : 67,
+      "name" : "marble",
+      "note" : "",
+      "t" : 842.89999999999998
+    },
+    {
+      "detail" : "marble",
+      "kind" : "check",
+      "n" : 67,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12d4baef0, {{-192.3, 368.0}, {786.5, 861.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12d4baef0, {{-192.3, 368.0}, {786.5, 861.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 67,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12e23b400, {{-188.9, 381.4}, {779.8, 847.9}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12e23b400, {{-188.9, 381.4}, {779.8, 847.9}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 67,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.3300000000000001,
+      "file" : "68-marble-pop.png",
+      "kind" : "shot",
+      "n" : 68,
+      "name" : "marble-pop",
+      "note" : "",
+      "t" : 849.20000000000005
+    },
+    {
+      "detail" : "Attributes: Button, 0x12e30f530, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x12e30f530, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 68,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12e2d6190, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12e2d6190, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 68,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for marble (Marble); Settings says \"Theme, Marble\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 68,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.210000000000001,
+      "file" : "69-duck.png",
+      "kind" : "shot",
+      "n" : 69,
+      "name" : "duck",
+      "note" : "",
+      "t" : 866.39999999999998
+    },
+    {
+      "detail" : "duck",
+      "kind" : "check",
+      "n" : 69,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12e619dc0, {{-192.6, 366.6}, {787.2, 862.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12e619dc0, {{-192.6, 366.6}, {787.2, 862.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 69,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12e65e900, {{-188.4, 383.4}, {778.8, 846.0}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12e65e900, {{-188.4, 383.4}, {778.8, 846.0}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 69,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 13.800000000000001,
+      "file" : "70-duck-pop.png",
+      "kind" : "shot",
+      "n" : 70,
+      "name" : "duck-pop",
+      "note" : "",
+      "t" : 880.20000000000005
+    },
+    {
+      "detail" : "Attributes: Button, 0x12e69f3d0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x12e69f3d0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 70,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12e971de0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12e971de0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 70,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for duck (Rubber duck); Settings says \"Theme, Rubber duck\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 70,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 20.68,
+      "file" : "71-easterEgg.png",
+      "kind" : "shot",
+      "n" : 71,
+      "name" : "easterEgg",
+      "note" : "",
+      "t" : 900.89999999999998
+    },
+    {
+      "detail" : "easterEgg",
+      "kind" : "check",
+      "n" : 71,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12e6a0330, {{-192.1, 368.5}, {786.3, 860.8}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12e6a0330, {{-192.1, 368.5}, {786.3, 860.8}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 71,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12ead94d0, {{-188.6, 382.6}, {779.2, 846.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12ead94d0, {{-188.6, 382.6}, {779.2, 846.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 71,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.4699999999999998,
+      "file" : "72-easterEgg-pop.png",
+      "kind" : "shot",
+      "n" : 72,
+      "name" : "easterEgg-pop",
+      "note" : "",
+      "t" : 908.39999999999998
+    },
+    {
+      "detail" : "Attributes: Button, 0x12eadf560, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x12eadf560, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 72,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x12ef7e330, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x12ef7e330, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 72,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for easterEgg (Easter egg); Settings says \"Theme, Easter egg\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 72,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.050000000000001,
+      "file" : "73-valentine.png",
+      "kind" : "shot",
+      "n" : 73,
+      "name" : "valentine",
+      "note" : "",
+      "t" : 925.39999999999998
+    },
+    {
+      "detail" : "valentine",
+      "kind" : "check",
+      "n" : 73,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x12ef5ebe0, {{-188.4, 383.6}, {778.7, 845.8}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x12ef5ebe0, {{-188.4, 383.6}, {778.7, 845.8}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 73,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x130884bd0, {{-193.0, 365.3}, {787.9, 864.1}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x130884bd0, {{-193.0, 365.3}, {787.9, 864.1}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 73,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.9100000000000001,
+      "file" : "74-valentine-pop.png",
+      "kind" : "shot",
+      "n" : 74,
+      "name" : "valentine-pop",
+      "note" : "",
+      "t" : 932.29999999999995
+    },
+    {
+      "detail" : "Attributes: Button, 0x130ca0b90, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x130ca0b90, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 74,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x130db8d70, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x130db8d70, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 74,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for valentine (Valentine); Settings says \"Theme, Valentine\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 74,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.940000000000001,
+      "file" : "75-fireworks.png",
+      "kind" : "shot",
+      "n" : 75,
+      "name" : "fireworks",
+      "note" : "",
+      "t" : 949.29999999999995
+    },
+    {
+      "detail" : "fireworks",
+      "kind" : "check",
+      "n" : 75,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x130e94ba0, {{-193.0, 365.1}, {788.0, 864.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x130e94ba0, {{-193.0, 365.1}, {788.0, 864.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 75,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x13131fb80, {{-188.6, 382.7}, {779.2, 846.7}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x13131fb80, {{-188.6, 382.7}, {779.2, 846.7}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 75,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.1799999999999997,
+      "file" : "76-fireworks-pop.png",
+      "kind" : "shot",
+      "n" : 76,
+      "name" : "fireworks-pop",
+      "note" : "",
+      "t" : 956.39999999999998
+    },
+    {
+      "detail" : "Attributes: Button, 0x131162420, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x131162420, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 76,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x1312d9e50, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x1312d9e50, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 76,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for fireworks (Fireworks); Settings says \"Theme, Fireworks\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 76,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.07,
+      "file" : "77-beachBall.png",
+      "kind" : "shot",
+      "n" : 77,
+      "name" : "beachBall",
+      "note" : "",
+      "t" : 973.5
+    },
+    {
+      "detail" : "beachBall",
+      "kind" : "check",
+      "n" : 77,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1316096e0, {{-188.5, 382.9}, {779.1, 846.5}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1316096e0, {{-188.5, 382.9}, {779.1, 846.5}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 77,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1315821d0, {{-192.8, 365.7}, {787.7, 863.6}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1315821d0, {{-192.8, 365.7}, {787.7, 863.6}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 77,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.9199999999999999,
+      "file" : "78-beachBall-pop.png",
+      "kind" : "shot",
+      "n" : 78,
+      "name" : "beachBall-pop",
+      "note" : "",
+      "t" : 979.39999999999998
+    },
+    {
+      "detail" : "Attributes: Button, 0x1315df660, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1315df660, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 78,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x13230d640, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x13230d640, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 78,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for beachBall (Beach ball); Settings says \"Theme, Beach ball\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 78,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.98,
+      "file" : "79-zen.png",
+      "kind" : "shot",
+      "n" : 79,
+      "name" : "zen",
+      "note" : "",
+      "t" : 996.39999999999998
+    },
+    {
+      "detail" : "zen",
+      "kind" : "check",
+      "n" : 79,
+      "name" : "the card shows no fortune (only Fortune does)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x132509fa0, {{-189.8, 378.0}, {781.5, 851.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x132509fa0, {{-189.8, 378.0}, {781.5, 851.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 79,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1322a8f80, {{-191.5, 371.0}, {785.0, 858.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1322a8f80, {{-191.5, 371.0}, {785.0, 858.3}}, label: 'Pop",
+      "kind" : "check",
+      "n" : 79,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.1200000000000001,
+      "file" : "80-zen-pop.png",
+      "kind" : "shot",
+      "n" : 80,
+      "name" : "zen-pop",
+      "note" : "",
+      "t" : 1002.5
+    },
+    {
+      "detail" : "Attributes: Button, 0x1323efe50, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1323efe50, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 80,
+      "name" : "can tap Settings (gear)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: NavigationBar, 0x133a14ae0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\nElement subtree:\n →NavigationBar, 0x133a14ae0, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Settings'\n    O",
+      "kind" : "check",
+      "n" : 80,
+      "name" : "Settings opens",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "asked for zen (Zen stone); Settings says \"Theme, Zen stone\" (same launch as the pictures)",
+      "kind" : "check",
+      "n" : 80,
+      "name" : "the theme shown is the one asked for",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "missed",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "missed",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "2",
+      "screen" : "missed",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "Add",
+      "screen" : "add-reminder",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.",
+      "element" : "When",
+      "screen" : "add-reminder",
+      "summary" : "Contrast nearly passed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.",
+      "element" : "Reminders stay on this device and ring like a meeting.",
+      "screen" : "add-reminder",
+      "summary" : "Contrast nearly passed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Add",
+      "screen" : "add-reminder",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Reminders stay on this device and ring like a meeting.",
+      "screen" : "add-reminder",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "Cancel",
+      "screen" : "add-reminder",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.",
+      "element" : "Cancel",
+      "screen" : "add-reminder",
+      "summary" : "Text clipped",
+      "type" : "textClipped"
+    },
+    {
+      "detail" : "Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.",
+      "element" : "Reminders stay on this device and ring like a meeting.",
+      "screen" : "add-reminder",
+      "summary" : "Text clipped",
+      "type" : "textClipped"
+    },
+    {
+      "detail" : "Text of this UITextField may be clipped at larger Dynamic Type sizes.",
+      "element" : "",
+      "screen" : "add-reminder",
+      "summary" : "Text clipped",
+      "type" : "textClipped"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "🐠",
+      "screen" : "playground",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "🐠",
+      "screen" : "playground",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.",
+      "element" : "Pop until Design review",
+      "screen" : "playground",
+      "summary" : "Text clipped",
+      "type" : "textClipped"
+    },
+    {
+      "detail" : "Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.",
+      "element" : "🐠",
+      "screen" : "playground",
+      "summary" : "Text clipped",
+      "type" : "textClipped"
+    }
+  ],
+  "config" : "pro-light",
+  "finished" : true,
+  "journey" : "J13-edge-cases",
+  "pictures" : 14,
+  "seconds" : 161,
+  "steps" : [
+    {
+      "dt" : 7.3499999999999996,
+      "file" : "01-missed-under-new-alarm.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "missed-under-new-alarm",
+      "note" : "New alarm up; the unpopped earlier meeting shows as Also missed with Join",
+      "t" : 7.2999999999999998
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x1046577f0, {{33.0, 345.9}, {242.7, 15.7}}, label: 'Also missed: 12:30 AM Weekly sync'\nElement subtree:\n →StaticText, 0x1046577f0, {{33.0, 345.9}, {242.7, 15.7}}, label: 'Also",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the missed line says Also missed",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x119c8ace0, {{315.3, 332.0}, {54.7, 44.0}}, label: 'Join Weekly sync'\nElement subtree:\n →Button, 0x119c8ace0, {{315.3, 332.0}, {54.7, 44.0}}, label: 'Join Weekly sync'\nPath to ele",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the missed meeting has its own Join",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "height 44.0",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the missed meeting's Join is at least 44 pt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 14.380000000000001,
+      "file" : "02-paused-home.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "paused-home",
+      "note" : "Paused until is the first row of the column; card says Paused until",
+      "t" : 21.699999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x104393770, {{16.0, 130.0}, {370.0, 44.0}}, label: 'Paused until 1:55 AM · Resume'\nElement subtree:\n →Button, 0x104393770, {{16.0, 130.0}, {370.0, 44.0}}, label: 'Paused until 1:5",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the Paused line is a button",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "height 44.0",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the Paused line is at least 44 pt tall",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "paused 130.0, card 377.60299719278",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the Paused line is above the card",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 8.2699999999999996,
+      "file" : "03-outside-work-hours.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "outside-work-hours",
+      "note" : "Card says Outside work hours, quiet notification",
+      "t" : 30
+    },
+    {
+      "dt" : 6.8799999999999999,
+      "file" : "04-own-reminder-next.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "own-reminder-next",
+      "note" : "An own reminder is next: card label Reminder",
+      "t" : 36.899999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x119c4c720, {{289.3, 377.0}, {76.7, 44.0}}, label: 'Skip'\nElement subtree:\n →Button, 0x119c4c720, {{289.3, 377.0}, {76.7, 44.0}}, label: 'Skip'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "the reminder offers Skip",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "the reminder doesn't say Not going",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c4a9f10, {{282.0, 70.0}, {44.0, 44.0}}, identifier: 'home-more', label: 'More'\nElement subtree:\n →Button, 0x11c4a9f10, {{282.0, 70.0}, {44.0, 44.0}}, identifier: 'home-more', l",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap More",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c4343f0, {{76.0, 80.0}, {250.0, 42.0}}, identifier: 'plus', label: 'Add a reminder'\nElement subtree:\n →Button, 0x11c4343f0, {{76.0, 80.0}, {250.0, 42.0}}, identifier: 'plus', l",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap Add a reminder",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.promptly'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate '\"Edit\" IN identifiers'\n      ↪︎Find: First Match\nNo m",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "Edit on your reminders",
+      "ok" : false,
+      "severity" : 2
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c4816b0, {{20.0, 82.0}, {76.7, 36.0}}, label: 'Cancel'\nElement subtree:\n →Button, 0x11c4816b0, {{20.0, 82.0}, {76.7, 36.0}}, label: 'Cancel'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap Cancel",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 24.23,
+      "file" : "05-clash-pick.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "clash-pick",
+      "note" : "Two meetings at the same minute: Pick one",
+      "t" : 61.100000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x109e944b0, {{16.0, 455.0}, {370.0, 44.0}}, identifier: 'clash-pick', label: '2 meetings at 1:03 AM · Pick one'\nElement subtree:\n →Button, 0x109e944b0, {{16.0, 455.0}, {370.0, 44.",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "Home offers a pick for the clash",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "height 44.0",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "Pick one is at least 44 pt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a323c00, {{16.0, 455.0}, {370.0, 44.0}}, identifier: 'clash-pick', label: '2 meetings at 1:03 AM · Pick one'\nElement subtree:\n →Button, 0x11a323c00, {{16.0, 455.0}, {370.0, 44.",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "can tap Pick one",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a46a810, {{76.0, 447.0}, {250.0, 42.0}}, label: 'Design review'\nElement subtree:\n →Button, 0x11a46a810, {{76.0, 447.0}, {250.0, 42.0}}, label: 'Design review'\nPath to element:\n",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "can tap Design review",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 10.99,
+      "file" : "06-clash-picked.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "clash-picked",
+      "note" : "Client call drops to a Not ringing line with Join",
+      "t" : 72.099999999999994
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x109e37b40, {{32.0, 510.0}, {209.3, 18.0}}, label: 'Not ringing: 1:03 AM Client call'\nElement subtree:\n →StaticText, 0x109e37b40, {{32.0, 510.0}, {209.3, 18.0}}, label: 'Not r",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "the other meeting shows as Not ringing",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 8.3399999999999999,
+      "file" : "07-duplicate-merged.png",
+      "kind" : "shot",
+      "n" : 7,
+      "name" : "duplicate-merged",
+      "note" : "Design review and its FW copy show as one meeting",
+      "t" : 80.400000000000006
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a4d9370, {{282.0, 70.0}, {44.0, 44.0}}, identifier: 'home-more', label: 'More'\nElement subtree:\n →Button, 0x11a4d9370, {{282.0, 70.0}, {44.0, 44.0}}, identifier: 'home-more', l",
+      "kind" : "check",
+      "n" : 7,
+      "name" : "can tap More",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 10.92,
+      "file" : "08-more-menu.png",
+      "kind" : "shot",
+      "n" : 8,
+      "name" : "more-menu",
+      "note" : "Add a reminder, Pop for fun, Pause alerts",
+      "t" : 91.400000000000006
+    },
+    {
+      "detail" : "Attributes: Button, 0x11a4420e0, {{76.0, 80.0}, {250.0, 42.0}}, identifier: 'plus', label: 'Add a reminder'\nElement subtree:\n →Button, 0x11a4420e0, {{76.0, 80.0}, {250.0, 42.0}}, identifier: 'plus', l",
+      "kind" : "check",
+      "n" : 8,
+      "name" : "can tap Add a reminder",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.2199999999999998,
+      "file" : "09-add-reminder-sheet.png",
+      "kind" : "shot",
+      "n" : 9,
+      "name" : "add-reminder-sheet",
+      "note" : "",
+      "t" : 96.599999999999994
+    },
+    {
+      "detail" : "Attributes: Button, 0x10993fa90, {{38.7, 635.9}, {84.2, 42.2}}, label: 'In 15 min'\nElement subtree:\n →Button, 0x10993fa90, {{38.7, 635.9}, {84.2, 42.2}}, label: 'In 15 min'\nPath to element:\n →Applicat",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "the quick time In 15 min",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c079000, {{111.7, 685.8}, {97.9, 42.2}}, label: 'Pick a time'\nElement subtree:\n →Button, 0x11c079000, {{111.7, 685.8}, {97.9, 42.2}}, label: 'Pick a time'\nPath to element:\n →Ap",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "Pick a time",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "Add is disabled until there's a title",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "the footer says this device",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x109d59d50, {{282.0, 70.0}, {44.0, 44.0}}, identifier: 'home-more', label: 'More'\nElement subtree:\n →Button, 0x109d59d50, {{282.0, 70.0}, {44.0, 44.0}}, identifier: 'home-more', l",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "can tap More",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x109d17b00, {{76.0, 164.0}, {250.0, 42.0}}, identifier: 'paintpalette', label: 'Theme'\nElement subtree:\n →Button, 0x109d17b00, {{76.0, 164.0}, {250.0, 42.0}}, identifier: 'paintpa",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "can tap Theme",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 27.460000000000001,
+      "file" : "10-theme-from-menu.png",
+      "kind" : "shot",
+      "n" : 10,
+      "name" : "theme-from-menu",
+      "note" : "The theme gallery, opened from the ⋯ menu",
+      "t" : 124
+    },
+    {
+      "detail" : "Attributes: Button, 0x119ddd4c0, {{147.3, 436.7}, {107.3, 105.7}}, label: 'Coral'\nElement subtree:\n →Button, 0x119ddd4c0, {{147.3, 436.7}, {107.3, 105.7}}, label: 'Coral'\n    Other, 0x119ddd5e0, {{174",
+      "kind" : "check",
+      "n" : 10,
+      "name" : "can tap Coral",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 10,
+      "name" : "the gallery closes",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.7699999999999996,
+      "file" : "11-theme-applied.png",
+      "kind" : "shot",
+      "n" : 11,
+      "name" : "theme-applied",
+      "note" : "Home after picking Coral from the ⋯ menu: the bubble should be Coral",
+      "t" : 130.80000000000001
+    },
+    {
+      "kind" : "benchmark",
+      "n" : 11,
+      "name" : "Change the theme",
+      "ok" : true,
+      "seconds" : 16.5,
+      "taps" : 3
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 11,
+      "name" : "job done: Change the theme",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.96,
+      "file" : "12-pop-for-fun.png",
+      "kind" : "shot",
+      "n" : 12,
+      "name" : "pop-for-fun",
+      "note" : "",
+      "t" : 138.80000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x11545cd00, {{299.7, 617.7}, {69.7, 66.3}}, label: 'Macaron bubble'\nElement subtree:\n →Button, 0x11545cd00, {{299.7, 617.7}, {69.7, 66.3}}, label: 'Macaron bubble'\n    Other, 0x11",
+      "kind" : "check",
+      "n" : 12,
+      "name" : "can tap a playground bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.5300000000000002,
+      "file" : "13-pop-for-fun-popped.png",
+      "kind" : "shot",
+      "n" : 13,
+      "name" : "pop-for-fun-popped",
+      "note" : "",
+      "t" : 145.30000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x11c23ab70, {{34.0, 676.0}, {334.0, 58.0}}, label: 'Target round, 30 seconds. Pop only the theme shown.'\nElement subtree:\n →Button, 0x11c23ab70, {{34.0, 676.0}, {334.0, 58.0}}, la",
+      "kind" : "check",
+      "n" : 13,
+      "name" : "can tap Target round",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 13,
+      "name" : "the target is named",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.109999999999999,
+      "file" : "14-pop-for-fun-target.png",
+      "kind" : "shot",
+      "n" : 14,
+      "name" : "pop-for-fun-target",
+      "note" : "",
+      "t" : 161.40000000000001
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "missed",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+      "element" : "",
+      "screen" : "missed",
+      "summary" : "Contrast failed",
+      "type" : "contrast"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "2",
+      "screen" : "missed",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    }
+  ],
+  "config" : "small-phone",
+  "finished" : false,
+  "journey" : "J13-edge-cases",
+  "pictures" : 4,
+  "seconds" : 116,
+  "steps" : [
+    {
+      "dt" : 10.300000000000001,
+      "file" : "01-missed-under-new-alarm.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "missed-under-new-alarm",
+      "note" : "New alarm up; the unpopped earlier meeting shows as Also missed with Join",
+      "t" : 10.300000000000001
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x103949220, {{33.0, 330.9}, {234.7, 15.7}}, label: 'Also missed: 1:03 AM Weekly sync'\nElement subtree:\n →StaticText, 0x103949220, {{33.0, 330.9}, {234.7, 15.7}}, label: 'Also ",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the missed line says Also missed",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x103c99a30, {{303.3, 317.0}, {54.7, 44.0}}, label: 'Join Weekly sync'\nElement subtree:\n →Button, 0x103c99a30, {{303.3, 317.0}, {54.7, 44.0}}, label: 'Join Weekly sync'\nPath to ele",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the missed meeting has its own Join",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "height 44.0",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the missed meeting's Join is at least 44 pt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 27.649999999999999,
+      "file" : "02-paused-home.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "paused-home",
+      "note" : "Paused until is the first row of the column; card says Paused until",
+      "t" : 37.899999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x1192f4f30, {{16.0, 115.0}, {358.0, 44.0}}, label: 'Paused until 2:28 AM · Resume'\nElement subtree:\n →Button, 0x1192f4f30, {{16.0, 115.0}, {358.0, 44.0}}, label: 'Paused until 2:2",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the Paused line is a button",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "height 44.0",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the Paused line is at least 44 pt tall",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "paused 115.0, card 335.2915253059854",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the Paused line is above the card",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.449999999999999,
+      "file" : "03-outside-work-hours.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "outside-work-hours",
+      "note" : "Card says Outside work hours, quiet notification",
+      "t" : 54.399999999999999
+    },
+    {
+      "dt" : 8.1400000000000006,
+      "file" : "04-own-reminder-next.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "own-reminder-next",
+      "note" : "An own reminder is next: card label Reminder",
+      "t" : 62.5
+    },
+    {
+      "detail" : "Attributes: Button, 0x119267e30, {{277.3, 362.0}, {76.7, 44.0}}, label: 'Skip'\nElement subtree:\n →Button, 0x119267e30, {{277.3, 362.0}, {76.7, 44.0}}, label: 'Skip'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "the reminder offers Skip",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "the reminder doesn't say Not going",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x11926ab90, {{270.0, 55.0}, {44.0, 44.0}}, identifier: 'home-more', label: 'More'\nElement subtree:\n →Button, 0x11926ab90, {{270.0, 55.0}, {44.0, 44.0}}, identifier: 'home-more', l",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap More",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x108d351c0, {{64.0, 65.0}, {250.0, 42.0}}, identifier: 'plus', label: 'Add a reminder'\nElement subtree:\n →Button, 0x108d351c0, {{64.0, 65.0}, {250.0, 42.0}}, identifier: 'plus', l",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "can tap Add a reminder",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}

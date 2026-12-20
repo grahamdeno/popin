@@ -1,0 +1,315 @@
+{
+  "accessibility" : [
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "pop in",
+      "screen" : "home",
+      "summary" : "Dynamic Type font sizes are unsupported",
+      "type" : "dynamicType"
+    },
+    {
+      "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+      "element" : "7",
+      "screen" : "home",
+      "summary" : "Dynamic Type font sizes are partially unsupported",
+      "type" : "dynamicType"
+    }
+  ],
+  "config" : "ipad",
+  "finished" : true,
+  "journey" : "J2-home-soon",
+  "pictures" : 4,
+  "seconds" : 102,
+  "steps" : [
+    {
+      "dt" : 28.719999999999999,
+      "file" : "01-home.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "home",
+      "note" : "",
+      "t" : 28.699999999999999
+    },
+    {
+      "buttons" : [
+        "More",
+        "Settings",
+        "Not going",
+        "Pop the bubble to join Design review"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "home",
+      "texts" : [
+        "pop in",
+        "Next · Zoom, Rings 2 min before, Design review",
+        "Next · Zoom",
+        "Rings 2 min before",
+        "Design review",
+        "7, min",
+        "7",
+        "min",
+        "12:51 AM to 1:21 AM",
+        "Pop the bubble to join",
+        "Later",
+        "1:46 AM",
+        "Team standup",
+        "3:51 AM",
+        "Lunch with Sam",
+        "Tomorrow 9:30 AM",
+        "Sprint planning"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x103c5d190, {{622.0, 604.7}, {676.4, 735.3}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x103c5d190, {{622.0, 604.7}, {676.4, 735.3}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the card names the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x103d711d0, {{68.0, 316.5}, {408.0, 66.6}}, label: 'Next · Zoom, Rings 2 min before, Design review'\nElement subtree:\n →StaticText, 0x103d711d0, {{68.0, 316.5}, {408.0, 66.6}},",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the card says how long",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: StaticText, 0x108dd6120, {{68.0, 316.5}, {408.0, 66.6}}, label: 'Next · Zoom, Rings 2 min before, Design review'\nElement subtree:\n →StaticText, 0x108dd6120, {{68.0, 316.5}, {408.0, 66.6}},",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the card says it will ring",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x103a75590, {{359.0, 570.0}, {117.0, 44.0}}, label: 'Not going'\nElement subtree:\n →Button, 0x103a75590, {{359.0, 570.0}, {117.0, 44.0}}, label: 'Not going'\nPath to element:\n →Appl",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "Not going is visible",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x103a5cc80, {{444.0, 40.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x103a5cc80, {{444.0, 40.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "Settings is reachable",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "More is on screen and hittable (column at the top)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the gear (Settings) is on screen and hittable (column at the top)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "label More",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "VoiceOver names the ⋯ button More (column at the top)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "label Settings",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "VoiceOver names the gear Settings (column at the top)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the bubble is hittable with the column at the top",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "the bubble is hittable with the column at the bottom",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 33.229999999999997,
+      "file" : "02-home-column-bottom.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "home-column-bottom",
+      "note" : "The column scrolled to its end; the header stays at the top",
+      "t" : 62
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "More is on screen and hittable (column at the bottom)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the gear (Settings) is on screen and hittable (column at the bottom)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "label More",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "VoiceOver names the ⋯ button More (column at the bottom)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "label Settings",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "VoiceOver names the gear Settings (column at the bottom)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x103ae92d0, {{359.0, 570.0}, {117.0, 44.0}}, label: 'Not going'\nElement subtree:\n →Button, 0x103ae92d0, {{359.0, 570.0}, {117.0, 44.0}}, label: 'Not going'\nPath to element:\n →Appl",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "Not going exists (Home)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "Not going is reachable by scrolling (Home)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "height 44.0",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "Not going is at least 44 pt tall (Home)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x108f89fa0, {{621.5, 602.5}, {677.5, 737.5}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x108f89fa0, {{621.5, 602.5}, {677.5, 737.5}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x108fceeb0, {{620.7, 599.5}, {679.0, 740.5}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x108fceeb0, {{620.7, 599.5}, {679.0, 740.5}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "kind" : "benchmark",
+      "n" : 2,
+      "name" : "Join the next meeting",
+      "ok" : true,
+      "seconds" : 5.9000000000000004,
+      "taps" : 1
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "job done: Join the next meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "Undo is offered after the pop",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x103ae7e30, {{748.5, 956.0}, {44.0, 44.0}}, label: 'Undo'\nElement subtree:\n →Button, 0x103ae7e30, {{748.5, 956.0}, {44.0, 44.0}}, label: 'Undo'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "can tap Undo",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 32.850000000000001,
+      "file" : "03-after-undo.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "after-undo",
+      "note" : "",
+      "t" : 94.799999999999997
+    },
+    {
+      "kind" : "benchmark",
+      "n" : 3,
+      "name" : "Undo a pop",
+      "ok" : true,
+      "seconds" : 4.7999999999999998,
+      "taps" : 1
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "job done: Undo a pop",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x114b9c790, {{622.5, 606.4}, {675.6, 733.6}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x114b9c790, {{622.5, 606.4}, {675.6, 733.6}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "the bubble is a button named for the meeting",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x1150138e0, {{620.9, 600.1}, {678.7, 739.9}}, label: 'Pop the bubble to join Design review'\nElement subtree:\n →Button, 0x1150138e0, {{620.9, 600.1}, {678.7, 739.9}}, label: 'Pop t",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap the bubble",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 7.1900000000000004,
+      "file" : "04-popping.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "popping",
+      "note" : "mid-pop",
+      "t" : 102
+    }
+  ]
+}
