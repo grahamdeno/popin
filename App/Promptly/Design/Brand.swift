@@ -204,6 +204,21 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
+/// Sheets and full-screen covers do not always inherit the root color scheme, so each presented screen applies it.
+private struct FollowingAppearance: ViewModifier {
+    @Environment(AppModel.self) private var model
+
+    func body(content: Content) -> some View {
+        content.preferredColorScheme(model.appearance.colorScheme)
+    }
+}
+
+extension View {
+    func followingAppearance() -> some View {
+        modifier(FollowingAppearance())
+    }
+}
+
 /// The big countdown: "8 min", or "1h 03m" with tabular numerals.
 struct CountdownFace: View {
     let parts: (big: String, unit: String)

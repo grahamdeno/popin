@@ -78,6 +78,7 @@ struct PopPlayground: View {
         .task { await tick() }
         // Pop In's own alarm screen is the real meeting bubble: step aside for it.
         .onChange(of: model.arrived) { _, m in if m != nil { dismiss() } }
+        .followingAppearance()
     }
 
     // MARK: Pieces

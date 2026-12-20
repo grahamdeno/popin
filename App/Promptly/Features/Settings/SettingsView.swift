@@ -67,6 +67,7 @@ struct SettingsView: View {
                 }
 
                 SettingsGroup("Look") {
+                    appearanceRow
                     SettingsLink("Theme", value: model.surprise ? "Surprise me" : model.gumColor.label) {
                         ThemeGalleryPage()
                     }
@@ -158,9 +159,52 @@ struct SettingsView: View {
         .sheet(isPresented: Binding(get: { model.showPro }, set: { model.showPro = $0 })) {
             ProView().environment(model)
         }
+        .followingAppearance()
     }
 
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// System, Light, and Dark. The segmented control is one tap; large text gets a stacked list so the words stay whole.
+    private var appearanceRow: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Appearance")
+                .font(.body)
+                .foregroundStyle(Brand.ink)
+            if typeSize.isAccessibilitySize {
+                ForEach(AppearanceMode.allCases) { mode in
+                    Button {
+                        model.appearance = mode
+                    } label: {
+                        HStack {
+                            Text(mode.label)
+                                .font(.body)
+                                .foregroundStyle(Brand.ink)
+                            Spacer(minLength: 8)
+                            if model.appearance == mode {
+                                Image(systemName: "checkmark")
+                                    .font(.body.weight(.semibold))
+                                    .foregroundStyle(Brand.accentText)
+                            }
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(model.appearance == mode ? .isSelected : [])
+                }
+            } else {
+                Picker("Appearance", selection: Binding(get: { model.appearance }, set: { model.appearance = $0 })) {
+                    ForEach(AppearanceMode.allCases) { mode in
+                        Text(mode.label).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .accessibilityLabel("Appearance")
+            }
+        }
+        .padding(.vertical, 10)
+    }
 
     /// Story 8.1 (M3): three theme balls, two lines, and a black capsule with the App Store price (never written into
     /// the app). Once Pro is owned the capsule goes.

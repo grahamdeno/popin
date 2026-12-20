@@ -64,6 +64,7 @@ struct ThemeGalleryPage: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .followingAppearance()
     }
 
     private var proThemes: [GumPalette] {

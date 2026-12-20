@@ -1,4 +1,39 @@
 import Foundation
+import SwiftUI
+import UIKit
+
+/// Light, Dark, or follow the iPhone. System is the default and leaves the color scheme unset.
+enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
+    case system, light, dark
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .system: "System"
+        case .light: "Light"
+        case .dark: "Dark"
+        }
+    }
+
+    /// `nil` follows the system. Light and Dark pin the app to that scheme.
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+
+    /// Window override that matches `colorScheme`, so a sheet already on screen switches with Settings.
+    var interfaceStyle: UIUserInterfaceStyle {
+        switch self {
+        case .system: .unspecified
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+}
 
 enum AlarmSoundChoice: String, CaseIterable, Sendable {
     /// "Popcorn", the default and free: the owner's own recorded pops, cleaned up, evened out and raised to full
@@ -335,6 +370,12 @@ final class Prefs: @unchecked Sendable {
     var gumColor: GumPalette {
         get { GumPalette(rawValue: defaults.string(forKey: GumPalette.key) ?? "") ?? .bubblegum }
         set { defaults.set(newValue.rawValue, forKey: GumPalette.key) }
+    }
+
+    /// System, Light, or Dark. Default System. An unknown saved value falls back to System.
+    var appearance: AppearanceMode {
+        get { AppearanceMode(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .system }
+        set { defaults.set(newValue.rawValue, forKey: "appearance") }
     }
 
     var alarmSound: AlarmSoundChoice {

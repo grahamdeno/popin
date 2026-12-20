@@ -293,6 +293,13 @@ final class AppModel {
     var keepAwake: Bool {
         didSet { prefs.keepAwake = keepAwake; applyKeepAwake() }
     }
+    /// System, Light, or Dark. Applies to every window so Settings, sheets, and the alarm screen switch together.
+    var appearance: AppearanceMode {
+        didSet {
+            prefs.appearance = appearance
+            applyAppearance()
+        }
+    }
     var nudges: Bool {
         didSet {
             prefs.nudges = nudges
@@ -332,6 +339,7 @@ final class AppModel {
         keepAwake = prefs.keepAwake
         fortunes = prefs.fortunes
         surprise = prefs.surprise
+        appearance = prefs.appearance
         alarmService.sound = prefs.alarmSound
         nudges = prefs.nudges
         cleared = prefs.clearedMeetingIDs
@@ -354,6 +362,7 @@ final class AppModel {
             if self.keepAwake { self.keepAwake = false }
         }
         PopHaptics.prepare()
+        applyAppearance()
         if let scene = ScreenshotMode.scene {
             // App Store screenshots: demo meetings, no alarms, everything unlocked. didSet doesn't run in init,
             // so none of this is saved or scheduled.
@@ -672,6 +681,16 @@ final class AppModel {
         UIApplication.shared.isIdleTimerDisabled = keepAwake && onboarded
     }
 
+    /// Pins every window to Light or Dark, or clears the pin so the iPhone's own setting shows through.
+    /// `preferredColorScheme(nil)` alone can leave a window on the last forced scheme.
+    func applyAppearance() {
+        let style = appearance.interfaceStyle
+        for scene in UIApplication.shared.connectedScenes {
+            guard let windows = (scene as? UIWindowScene)?.windows else { continue }
+            for window in windows { window.overrideUserInterfaceStyle = style }
+        }
+    }
+
     func becameActive() async {
         isForeground = true
         if ScreenshotMode.isOn { return }
@@ -681,6 +700,7 @@ final class AppModel {
         endTrialIfOver()
         matchIcon()
         applyKeepAwake()
+        applyAppearance()
         calendarAuthorized = calendarService.isAuthorized
         alarmsAuthorized = alarmService.isAuthorized
         await refresh()

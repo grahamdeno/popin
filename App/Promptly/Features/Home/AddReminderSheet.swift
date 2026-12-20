@@ -87,6 +87,7 @@ struct AddReminderSheet: View {
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .followingAppearance()
     }
 
     private var ringsHint: String? {

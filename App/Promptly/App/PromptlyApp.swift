@@ -40,10 +40,12 @@ struct RootView: View {
             }
         }
         .id(model.gumColor)
+        .followingAppearance()
         .fullScreenCover(item: $model.arrived) { meeting in
             NowView(meeting: meeting)
                 .environment(model)
         }
+        .onAppear { model.applyAppearance() }
         // Back from a call: after the third join, Apple's rating prompt (iOS decides whether it actually shows).
         .onChange(of: phase) { _, p in
             guard p == .active else { return }

@@ -26,6 +26,7 @@ final class DemoModeTests: XCTestCase {
         let demoName = "promptly.tests.demo.\(UUID().uuidString)"
         let demo = Prefs.demo(suiteName: demoName)
         demo.gumColor = .unicorn
+        demo.appearance = .dark
         demo.surprise = false
         demo.leadMinutes = 2
         demo.ballStyle = .bubble
@@ -36,6 +37,7 @@ final class DemoModeTests: XCTestCase {
         let after = real.defaults.dictionaryRepresentation().filter { !$0.key.hasPrefix("NS") && !$0.key.hasPrefix("Apple") }
         XCTAssertEqual(NSDictionary(dictionary: before), NSDictionary(dictionary: after))
         XCTAssertEqual(owner.gumColor, .moon)
+        XCTAssertEqual(owner.appearance, .system)
         XCTAssertTrue(owner.surprise)
         XCTAssertEqual(owner.leadMinutes, 3)
         XCTAssertEqual(owner.ballStyle, .steady)

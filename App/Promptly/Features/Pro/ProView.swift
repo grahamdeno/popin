@@ -73,6 +73,7 @@ struct ProView: View {
         .task { await store.load() }
         .onChange(of: store.isPro) { _, isPro in if isPro { Feedback.unlocked() } }
         .onChange(of: store.ownedPacks) { old, new in if new.count > old.count { Feedback.unlocked() } }
+        .followingAppearance()
     }
 
     private var trio: some View {

@@ -21,6 +21,7 @@ struct WelcomeView: View {
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
                 .background(Brand.canvas.ignoresSafeArea())
+                .followingAppearance()
         default:
             ZStack {
                 Brand.canvas.ignoresSafeArea()

@@ -68,6 +68,7 @@ struct NowView: View {
         }
         .hapticRamp(until: meeting.start, enabled: model.buzz)
         .onDisappear { AlarmLoop.stop() }
+        .followingAppearance()
     }
 
     /// Before the start: "Starts in", the countdown, the title. After the start: "Started 1 min ago" and Join now.
