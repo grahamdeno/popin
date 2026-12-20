@@ -73,7 +73,6 @@ struct AddReminderSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
-                        .frame(minWidth: 44, minHeight: 44)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Add") {
@@ -82,14 +81,6 @@ struct AddReminderSheet: View {
                     }
                     .fontWeight(.semibold)
                     .disabled(!ReminderTime.canAdd(title: title))
-                    .padding(.horizontal, 10)
-                    .frame(minHeight: 44)
-                    .background(Capsule().fill(ReminderTime.canAdd(title: title) ? Brand.ink : Brand.quietFill))
-                    .foregroundStyle(ReminderTime.canAdd(title: title) ? Brand.onInk : Brand.secondary)
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    EditButton()
-                        .frame(minWidth: 44, minHeight: 44)
                 }
             }
             .onAppear { focused = true }

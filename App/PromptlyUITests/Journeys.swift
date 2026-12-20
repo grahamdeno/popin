@@ -648,15 +648,15 @@ final class Journeys: XCTestCase {
         // 8.13: a reminder offers Skip; Not going stays for meetings.
         a.expect("the reminder offers Skip", a.app.buttons["Skip"], timeout: 2, severity: 2)
         a.check("the reminder doesn't say Not going", !a.app.buttons["Not going"].exists, severity: 2)
-        // 8.10: with a reminder saved, the sheet's list has an Edit button of at least 44 pt.
-        if a.tap("More", a.app.buttons[Journeys.more], severity: 2),
-           a.tap("Add a reminder", a.app.buttons["Add a reminder"], severity: 2, timeout: 2) {
+        // 8.10: with a reminder saved, each row has a Delete button of at least 44 pt. Home's + opens the sheet.
+        if a.tap("Add a reminder", a.app.buttons["home-plus"], severity: 2) {
             a.pause(1)
-            let editButton = a.app.buttons["Edit"].firstMatch
-            if a.expect("Edit on your reminders", editButton, timeout: 2, severity: 2) {
-                a.check("Edit is at least 44 pt", editButton.frame.height >= 44, severity: 2,
-                        detail: "height \(editButton.frame.height)")
+            let deleteButton = a.app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Delete ")).firstMatch
+            if deleteButton.waitForExistence(timeout: 2) {
+                a.check("Delete on a reminder is at least 44 pt", deleteButton.frame.height >= 44, severity: 2,
+                        detail: "height \(deleteButton.frame.height)")
             }
+            a.check("the reminder sheet has no Edit button", !a.app.buttons["Edit"].exists, severity: 2)
             a.tap("Cancel", a.app.buttons["Cancel"].firstMatch, severity: 1)
             a.pause(0.6)
         }
@@ -681,18 +681,22 @@ final class Journeys: XCTestCase {
         // Every tap goes through the recorder, so a control that can't be tapped is a failed check, not a stop.
         if a.tap("More", a.app.buttons[Journeys.more]) {
             a.pause(0.8)
-            a.shot("more-menu", note: "Add a reminder, Pop for fun, Pause alerts")
-            if a.tap("Add a reminder", a.app.buttons["Add a reminder"], timeout: 2) {
-                a.pause(1)
-                a.shot("add-reminder-sheet")
-                a.accessibility("add-reminder")
-                // 8.10: quick times, and Add waits for a title.
-                a.expect("the quick time 15 min", a.app.buttons["15 min"], timeout: 2, severity: 2)
-                a.expect("Custom", a.app.buttons["Custom"], timeout: 2, severity: 2)
-                let add = a.app.buttons["Add"].firstMatch
-                a.check("Add is disabled until there's a title", add.exists && !add.isEnabled, severity: 2)
-                a.check("the footer says this iPhone", a.any(containing: "this iPhone").exists, severity: 1)
-            }
+            a.shot("more-menu", note: "Pop for fun, Theme, Pause alerts")
+            a.check("More does not repeat Add a reminder", !a.app.buttons["Add a reminder"].exists, severity: 2)
+            a.tapAt(0.5, 0.2)
+            a.pause(0.4)
+        }
+        if a.tap("Add a reminder", a.app.buttons["home-plus"], timeout: 2) {
+            a.pause(1)
+            a.shot("add-reminder-sheet")
+            a.accessibility("add-reminder")
+            // 8.10: quick times, and Add waits for a title.
+            a.expect("the quick time 15 min", a.app.buttons["15 min"], timeout: 2, severity: 2)
+            a.expect("Custom", a.app.buttons["Custom"], timeout: 2, severity: 2)
+            let add = a.app.buttons["Add"].firstMatch
+            a.check("Add is disabled until there's a title", add.exists && !add.isEnabled, severity: 2)
+            a.check("the footer says this iPhone", a.any(containing: "this iPhone").exists, severity: 1)
+            a.check("Cancel is on the reminder sheet", a.app.buttons["Cancel"].exists, severity: 2)
         }
         // 8.15: Theme in the ⋯ menu opens the gallery; picking a theme takes 3 taps from Home.
         a.launch("home")

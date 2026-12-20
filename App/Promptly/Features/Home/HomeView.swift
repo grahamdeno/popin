@@ -323,7 +323,6 @@ struct HomeView: View {
             .accessibilityIdentifier("home-plus")
             .accessibilityShowsLargeContentViewer()
             Menu {
-                Button("Add a reminder", systemImage: "plus") { addingReminder = true }
                 Button("Pop for fun", systemImage: "circle.hexagongrid") {
                     playWaitingRoom = false
                     playing = true
