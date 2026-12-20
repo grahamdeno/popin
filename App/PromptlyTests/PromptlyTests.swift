@@ -68,8 +68,8 @@ final class CountdownTests: XCTestCase {
         XCTAssertEqual(Countdown.parts(now: now, start: now.addingTimeInterval(11 * 60 + 5)).big, "12")
         XCTAssertEqual(Countdown.parts(now: now, start: now.addingTimeInterval(11 * 60 + 5)).unit, "min")
         let later = Countdown.parts(now: now, start: now.addingTimeInterval(125 * 60))
-        XCTAssertEqual(later.big, "2 h")
-        XCTAssertEqual(later.unit, "05")
+        XCTAssertEqual(later.big, "2h")
+        XCTAssertEqual(later.unit, "05m")
         XCTAssertEqual(Countdown.parts(now: now, start: now.addingTimeInterval(-5)).big, "Now")
     }
 }
@@ -162,7 +162,9 @@ final class WidgetTimelineTests: XCTestCase {
     func testCountText() {
         XCTAssertTrue(CountText.parts(now: now, start: now.addingTimeInterval(8 * 60)) == ("8", "min"))
         XCTAssertTrue(CountText.parts(now: now, start: now.addingTimeInterval(7 * 60 + 1)) == ("8", "min"))
-        XCTAssertTrue(CountText.parts(now: now, start: now.addingTimeInterval(125 * 60)) == ("2 h", "05"))
+        XCTAssertTrue(CountText.parts(now: now, start: now.addingTimeInterval(125 * 60)) == ("2h", "05m"))
+        XCTAssertEqual(CountText.lateLabel(now: now, start: now.addingTimeInterval(-60)), "Started 1 min ago")
+        XCTAssertNil(CountText.lateLabel(now: now, start: now.addingTimeInterval(60)))
         XCTAssertTrue(CountText.parts(now: now, start: now) == ("Now", ""))
         XCTAssertEqual(CountText.short(now: now, start: now.addingTimeInterval(8 * 60)), "8m")
         XCTAssertEqual(CountText.short(now: now, start: now.addingTimeInterval(3 * 3600)), "3h")

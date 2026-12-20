@@ -43,6 +43,8 @@ final class AppModel {
     var popped: Set<String> = []
     /// Story 1.1: meetings dropped by a clash pick. No alarm; a quiet line with Join on Home.
     var clashDropped: Set<String> = []
+    /// Story 1.1: same-minute meetings the owner chose to keep ringing together.
+    var clashKeptBoth: Set<String> = []
     /// The meeting shown full screen on the Now screen.
     var arrived: Meeting?
     /// A meeting link waiting for the view to open it.
@@ -112,7 +114,8 @@ final class AppModel {
 
     /// Themes for the "New this month" card on Home, or empty when it shouldn't show.
     var whatsNew: [GumPalette] {
-        let fresh = GumPalette.recentlyReleased(at: .now)
+        let editions = Set(GumPalette.galleryEditions)
+        let fresh = GumPalette.recentlyReleased(at: .now).filter { editions.contains($0) }
         guard !ScreenshotMode.isOn, WhatsNew.shouldShow(new: fresh.map(\.rawValue), seen: prefs.whatsNewSeen,
                                                        ignoredInARow: prefs.whatsNewIgnored, lastShown: prefs.whatsNewLastShown, now: .now)
         else { return [] }
@@ -335,6 +338,7 @@ final class AppModel {
         skipped = prefs.skippedMeetingIDs.intersection(prefs.clearedMeetingIDs)
         popped = prefs.poppedMeetingIDs.intersection(prefs.clearedMeetingIDs)
         clashDropped = ScreenshotMode.isOn ? [] : prefs.clashDroppedIDs
+        clashKeptBoth = ScreenshotMode.isOn ? [] : prefs.clashKeptBothIDs
         taughtPop = prefs.taughtPop
         calendarAuthorized = calendarService.isAuthorized
         alarmsAuthorized = alarmService.isAuthorized
@@ -439,14 +443,32 @@ final class AppModel {
     func clash(for meeting: Meeting, now: Date = .now) -> [Meeting]? {
         let open = (meetings + testMeetings).filter { !cleared.contains($0.id) && $0.end > now }
         let groups = ClashRule.groups(open, rings: { self.ringsFully($0) && !self.isPaused($0, now: now) })
-        return ClashRule.group(for: meeting, in: groups)
+        guard let group = ClashRule.group(for: meeting, in: groups) else { return nil }
+        if group.allSatisfy({ clashKeptBoth.contains($0.id) }) { return nil }
+        return group
     }
 
     /// Story 1.1: only the picked meeting rings; the others drop to a quiet line with Join. The calendar is untouched.
     func pick(_ meeting: Meeting, from group: [Meeting]) {
         clashDropped.formUnion(ClashRule.dropped(picking: meeting, from: group))
         clashDropped.remove(meeting.id)
-        if !ScreenshotMode.isOn { prefs.clashDroppedIDs = clashDropped }
+        clashKeptBoth.subtract(group.map(\.id))
+        if !ScreenshotMode.isOn {
+            prefs.clashDroppedIDs = clashDropped
+            prefs.clashKeptBothIDs = clashKeptBoth
+        }
+        writeWidgetSnapshot()
+        Task { await syncAlarms() }
+    }
+
+    /// Keep every meeting in the clash ringing. The calendar is untouched.
+    func ringForBoth(_ group: [Meeting]) {
+        clashKeptBoth.formUnion(group.map(\.id))
+        for m in group { clashDropped.remove(m.id) }
+        if !ScreenshotMode.isOn {
+            prefs.clashKeptBothIDs = clashKeptBoth
+            prefs.clashDroppedIDs = clashDropped
+        }
         writeWidgetSnapshot()
         Task { await syncAlarms() }
     }
@@ -740,6 +762,8 @@ final class AppModel {
         if keptPops != popped { popped = keptPops; if !ScreenshotMode.isOn { prefs.poppedMeetingIDs = keptPops } }
         let keptDrops = clashDropped.intersection(liveIDs)
         if keptDrops != clashDropped { clashDropped = keptDrops; if !ScreenshotMode.isOn { prefs.clashDroppedIDs = keptDrops } }
+        let keptBoth = clashKeptBoth.intersection(liveIDs)
+        if keptBoth != clashKeptBoth { clashKeptBoth = keptBoth; if !ScreenshotMode.isOn { prefs.clashKeptBothIDs = keptBoth } }
         let keptSkips = skipped.intersection(pruned)
         if keptSkips != skipped { skipped = keptSkips; if !ScreenshotMode.isOn { prefs.skippedMeetingIDs = keptSkips } }
         // Dismissals only matter while their meeting is still on the calendar (story 1.2).

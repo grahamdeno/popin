@@ -11,10 +11,10 @@ struct CalendarsView: View {
             SettingsPage {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Which calendars?")
-                        .font(.system(size: titleSize, weight: .semibold))
-                        .tracking(-0.8)
+                        .font(Brand.display(titleSize))
+                        .tracking(-0.4)
                         .foregroundStyle(Brand.ink)
-                    Text("Pop In rings for meetings with a video link and sends a quiet notification for the rest. Turn off any calendar you don't want.")
+                    Text("Choose which calendars Pop In watches.")
                         .font(.subheadline)
                         .foregroundStyle(Brand.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -31,7 +31,7 @@ struct CalendarsView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 24)
                 .frame(maxWidth: .infinity)
-                .background(Color.white.ignoresSafeArea(edges: .bottom))
+                .background(Brand.canvas.ignoresSafeArea(edges: .bottom))
         }
         .task { await model.refresh() }
         .sheet(isPresented: Binding(get: { model.showPro }, set: { model.showPro = $0 })) {

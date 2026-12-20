@@ -24,7 +24,7 @@ struct NowView: View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let now = context.date
             ZStack {
-                Color.white.ignoresSafeArea()
+                Brand.canvas.ignoresSafeArea()
 
                 BubbleView(
                     progress: 1,
@@ -36,6 +36,7 @@ struct NowView: View {
                     minSize: 920, maxSize: 920, steadySize: 560,
                     onPop: {
                         let url = model.join(meeting)
+                        pops += 1
                         // Demo mode (pictures) never opens a real meeting link, as Home's bubble doesn't.
                         leave { if let url, !ScreenshotMode.isOn { openURL(url) } }
                     }
@@ -69,38 +70,32 @@ struct NowView: View {
         .onDisappear { AlarmLoop.stop() }
     }
 
-    /// Mockup M2: "Starts in", the big countdown, the title, the span and service, any missed meetings, the hint,
-    /// then Not going and "Snooze 2 min" inside the card. All on the plate; no words on the gum.
+    /// Before the start: "Starts in", the countdown, the title. After the start: "Started 1 min ago" and Join now.
     private func card(now: Date) -> some View {
         let parts = Countdown.parts(now: now, start: meeting.start)
+        let late = CountText.lateLabel(now: now, start: meeting.start)
         return VStack(alignment: .leading, spacing: 0) {
-            if meeting.start > now {
+            if let late {
+                Label(late, systemImage: "circle.fill")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Brand.accentText)
+                    .symbolRenderingMode(.palette)
+                    .accessibilityIdentifier("alarm-late")
+            } else if meeting.start > now {
                 Text("Starts in")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(Brand.accentText)
             }
-            HStack(alignment: .lastTextBaseline, spacing: 8) {
-                Text(parts.big)
-                    .font(.system(size: min(countSize, Self.countdownCap), weight: .medium))
-                    .tracking(-2.5)
-                    .monospacedDigit()
-                    .contentTransition(reduceMotion ? .identity : .numericText())
-                    .lineLimit(1)
-                if !parts.unit.isEmpty {
-                    Text(parts.unit)
-                        .font(.system(size: unitSize, weight: .medium))
-                        .foregroundStyle(Brand.secondary)
-                        .lineLimit(1)
-                }
+            if late == nil {
+                CountdownFace(parts: parts, bigSize: min(countSize, Self.countdownCap), unitSize: unitSize, reduceMotion: reduceMotion)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(meeting.start > now ? "Starts in \(parts.big) \(parts.unit)" : "Starting now")
+                    .accessibilityIdentifier("alarm-countdown")
             }
-            .foregroundStyle(Brand.ink)
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(meeting.start > now ? "Starts in \(parts.big) \(parts.unit)" : "Starting now")
-            .accessibilityIdentifier("alarm-countdown")
 
             Text(meeting.title)
-                .font(.system(size: titleSize, weight: .semibold))
-                .tracking(-1)
+                .font(Brand.display(titleSize))
+                .tracking(-0.4)
                 .foregroundStyle(Brand.ink)
                 .lineLimit(4)
                 .fixedSize(horizontal: false, vertical: true)
@@ -114,18 +109,28 @@ struct NowView: View {
 
             ForEach(model.missed(before: meeting)) { old in missedRow(old) }
                 .padding(.top, 10)
-            // Story 1.3: meetings in the same minute share this alarm, each with its own Join.
             ForEach(model.sameMinute(as: meeting)) { other in
                 missedRow(other, words: "Also at \(other.start.formatted(date: .omitted, time: .shortened)): \(other.title)",
                           icon: "calendar")
             }
             .padding(.top, 10)
 
-            Label(meeting.joinURL == nil ? "Pop the bubble when ready" : "Pop the bubble to join", systemImage: "hand.tap")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Brand.accentText)
-                .fixedSize(horizontal: false, vertical: true)
+            if late != nil, meeting.joinURL != nil {
+                Button {
+                    let url = model.join(meeting)
+                    leave { if let url, !ScreenshotMode.isOn { openURL(url) } }
+                } label: {
+                    Label(joinNowTitle, systemImage: "video.fill")
+                }
+                .buttonStyle(AccentButtonStyle(height: 50))
                 .padding(.top, 16)
+            } else {
+                Label(meeting.joinURL == nil ? "Pop the bubble when ready" : "Pop the bubble to join", systemImage: "hand.tap")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Brand.accentText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 16)
+            }
 
             buttons
                 .padding(.top, 14)
@@ -133,6 +138,11 @@ struct NowView: View {
         .glassCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("alarm-card")
+    }
+
+    private var joinNowTitle: String {
+        if let service = meeting.service { return "Join \(service.rawValue) now" }
+        return "Join now"
     }
 
     /// "Also missed: 1:00 PM Standup", wrapping, at least 44 pt, with its own Join while it has a link.
@@ -155,7 +165,7 @@ struct NowView: View {
                         .foregroundStyle(Brand.ink)
                         .padding(.horizontal, 14)
                         .frame(minWidth: 44, minHeight: 44)
-                        .background(Capsule().fill(Brand.ink.opacity(0.07)))
+                        .background(Capsule().fill(Brand.quietFill))
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -188,10 +198,10 @@ struct NowView: View {
         }
     }
 
-    /// Let the pop play, then leave.
+    /// Let the pop play, then leave. 250 ms is long enough to feel the pop and short enough under meeting stress.
     private func leave(_ then: @escaping () -> Void) {
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(1000))
+            try? await Task.sleep(for: .milliseconds(250))
             dismiss()
             then()
         }

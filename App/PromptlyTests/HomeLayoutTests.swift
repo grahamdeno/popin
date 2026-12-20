@@ -63,6 +63,27 @@ final class HomeLayoutTests: XCTestCase {
         }
     }
 
+    /// Dark Mode: ink, secondary and each theme's light accent measure 4.5:1 on the dark card.
+    func testDarkCardContrastEveryTheme() {
+        let card = SRGB(hex: Tokens.Hex.cardDark)
+        let inkDark = SRGB(hex: Tokens.Hex.inkDark)
+        let secondaryDark = SRGB(hex: Tokens.Hex.secondaryDark)
+        XCTAssertGreaterThanOrEqual(Contrast.ratio(inkDark, card), Contrast.minimumForWords)
+        XCTAssertGreaterThanOrEqual(Contrast.ratio(secondaryDark, card), Contrast.minimumForWords)
+        for palette in GumPalette.allCases {
+            let r = Contrast.ratio(srgb(palette.accentOnDark), card)
+            XCTAssertGreaterThanOrEqual(r, Contrast.minimumForWords, "\(palette.rawValue) accent on dark card is \(r):1")
+        }
+    }
+
+    func testGalleryKeepsTwelveEditions() {
+        XCTAssertEqual(GumPalette.classicEditions + GumPalette.proEditions, [
+            .bubblegum, .coral, .unicorn, .fortune, .moon, .disco, .soap, .lavaLamp, .zen, .planet, .snowball, .ornament,
+        ])
+        XCTAssertTrue(GumPalette.retiredFromGallery.contains(.grenade))
+        XCTAssertTrue(GumPalette.retiredFromGallery.contains(.eyeball))
+    }
+
     /// The ten accent text values the roadmap lists are the ones in the code.
     func testTenAccentTextValues() {
         let expected: [GumPalette: UInt32] = [

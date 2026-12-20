@@ -53,7 +53,7 @@ struct NextMeetingProvider: TimelineProvider {
 /// background shows.
 struct WidgetFill: View {
     @Environment(\.widgetRenderingMode) private var mode
-    var body: some View { mode == .fullColor ? Color.white : Color.clear }
+    var body: some View { mode == .fullColor ? Tokens.card : Color.clear }
 }
 
 /// Story 9.1: the count as the app writes it, "8 min", with the unit in secondary. It changes on each minute's
@@ -117,8 +117,8 @@ struct NextMeetingView: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Nothing coming up").font(.subheadline.weight(.semibold)).foregroundStyle(ink)
-                Text("Next two days are clear").font(.caption).foregroundStyle(secondary)
+                Text("Clear skies").font(.subheadline.weight(.semibold)).foregroundStyle(ink)
+                Text("No meetings in the next 48 hours").font(.caption).foregroundStyle(secondary)
                 Spacer()
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -174,7 +174,7 @@ struct NextMeetingView: View {
                         // better on every theme. On tinted screens the plate is clear and the words take the tint.
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
-                        .background(Capsule().fill(mode == .fullColor ? Color.white.opacity(0.92) : Color.clear))
+                        .background(Capsule().fill(mode == .fullColor ? Tokens.card.opacity(0.92) : Color.clear))
                         .padding(.bottom, 24 + 40 * progress)
                 }
                 .frame(width: 140)
@@ -195,7 +195,7 @@ struct NextMeetingView: View {
                         // better on every theme. On tinted screens the plate is clear and the words take the tint.
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
-                        .background(Capsule().fill(mode == .fullColor ? Color.white.opacity(0.92) : Color.clear))
+                        .background(Capsule().fill(mode == .fullColor ? Tokens.card.opacity(0.92) : Color.clear))
                         .padding(.bottom, 36 + 60 * progress)
                 }
             }
@@ -280,7 +280,7 @@ private struct LockScreenNext: View {
                 switch family {
                 case .accessoryCircular: ZStack { AccessoryWidgetBackground(); Image(systemName: "checkmark") }
                 case .accessoryInline: Text("No meetings coming up")
-                default: Text("Nothing coming up").font(.headline)
+                default: Text("Clear skies").font(.headline)
                 }
             }
         }

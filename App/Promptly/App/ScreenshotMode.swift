@@ -41,7 +41,7 @@ enum ScreenshotMode {
         case .fortune, .moon, .grenade: firstStart = now.addingTimeInterval(4 * 60)
         case .far: firstStart = Calendar.current.date(bySettingHour: 16, minute: 35, second: 0,
                                                       of: now.addingTimeInterval(24 * 3600)) ?? now.addingTimeInterval(20 * 3600)
-        case .late: firstStart = now.addingTimeInterval(120 - 50)   // 50 s after a 2-minute-early ring
+        case .late: firstStart = now.addingTimeInterval(-60)         // started 1 min ago
         case .missed: firstStart = now.addingTimeInterval(90)        // the new meeting's alarm is up
         default: firstStart = now.addingTimeInterval(7 * 60 + 20)
         }

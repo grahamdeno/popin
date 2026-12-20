@@ -412,6 +412,12 @@ final class Prefs: @unchecked Sendable {
         get { Set(defaults.stringArray(forKey: "clashDroppedIDs") ?? []) }
         set { defaults.set(Array(newValue).sorted(), forKey: "clashDroppedIDs") }
     }
+
+    /// Meetings the owner chose to keep ringing together after a same-minute clash.
+    var clashKeptBothIDs: Set<String> {
+        get { Set(defaults.stringArray(forKey: "clashKeptBothIDs") ?? []) }
+        set { defaults.set(Array(newValue).sorted(), forKey: "clashKeptBothIDs") }
+    }
 }
 
 /// Written by the alarm's Join button (OpenMeetingIntent) and read when the app opens.
