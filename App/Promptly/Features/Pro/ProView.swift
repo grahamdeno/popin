@@ -7,8 +7,8 @@ struct ProView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 32
 
     private let features: [(String, String)] = [
-        ("sparkles", "Unicorn & Fortune: rainbow confetti, black glass and a meeting fortune"),
-        ("circle.hexagongrid", "Every theme & bespoke pop sound—plus new drops all year"),
+        ("sparkles", "Unicorn and Fortune: rainbow confetti, black glass and a meeting fortune"),
+        ("circle.hexagongrid", "Every theme and its own pop sound, plus new themes through the year"),
         ("bell.and.waves.left.and.right", "More alarm sounds, including Tick-tock and Groove"),
         ("calendar.badge.clock", "Per calendar: always ring, link or not, or keep it quiet"),
         ("clock", "Ring up to 10 minutes early"),
@@ -31,7 +31,7 @@ struct ProView: View {
                                 .tracking(-0.4)
                                 .foregroundStyle(Brand.ink)
                             Text(store.betaAccess && !store.purchased
-                                 ? "Unlocked for TestFlight testing. In the App Store version this is a one-time \(store.price) purchase."
+                                 ? "Unlocked for TestFlight testing. In the App Store version this is a one-time\(store.hasPrice ? " " + store.price : "") purchase."
                                  : store.isPro ? "Thanks for supporting Pop In. Everything below is unlocked, and new themes arrive on their own. There's a tip jar at the bottom of Settings if you ever want to give more."
                                                : "Pay once, yours forever. Core alarms, the bubble, and widgets are always free.")
                                 .font(.callout)
@@ -142,10 +142,11 @@ struct ProView: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text(store.price)
-                .font(Brand.display(28))
-                .foregroundStyle(Brand.ink)
-                .accessibilityLabel(store.price == ProStore.pricePlaceholder ? "Price loading" : "\(store.price), one time")
+            // Never a lone dash: say the price is loading. Unlock stays tappable; buy() loads the product itself.
+            Text(store.hasPrice ? store.price : "Loading price…")
+                .font(store.hasPrice ? Brand.display(28) : Brand.display(20))
+                .foregroundStyle(store.hasPrice ? Brand.ink : Brand.secondary)
+                .accessibilityLabel(store.hasPrice ? "\(store.price), one time" : "Price loading")
             Text("One time. No subscription.")
                 .font(.subheadline)
                 .foregroundStyle(Brand.secondary)

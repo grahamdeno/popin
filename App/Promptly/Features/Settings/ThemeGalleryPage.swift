@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Settings › Theme: twelve cohesive editions. Tapping a tile picks it and plays that theme's pop, and Settings stays
+/// Settings › Theme: new dated themes first, then the twelve editions, then "All themes" for the rest. Tapping a tile picks it and plays that theme's pop, and Settings stays
 /// open so other pops can be tried; the pick lands when Settings closes or on "See it on Home". Pro themes open
 /// Pop In Pro for free users. "Surprise me" picks a different theme each day.
 struct ThemeGalleryPage: View {
@@ -8,6 +8,8 @@ struct ThemeGalleryPage: View {
     @Environment(AppModel.self) private var model
     @State private var bounced: GumPalette?
     @State private var offer: GumPalette?
+    /// "All themes" opens in place, so the try-it dialog and the pick bar keep working.
+    @State private var showAll = false
 
     var body: some View {
         SettingsPage {
@@ -25,10 +27,21 @@ struct ThemeGalleryPage: View {
                                    if on && !model.store.isPro && model.store.ownedPacks.isEmpty { model.showPro = true } else { model.surprise = on }
                                }))
             }
+            let fresh = GumPalette.newThisSeason(at: .now)
+            if !fresh.isEmpty {
+                editionGroup("New this season", themes: fresh)
+            }
             editionGroup("Classic · Free", themes: GumPalette.classicEditions.filter { GumPalette.seasonsReady || !$0.isHeld })
             editionGroup("Pro editions", themes: proThemes)
-            if let extra = currentOutsideGallery {
+            if let extra = currentOutsideGallery, !fresh.contains(extra) {
                 editionGroup("Your theme", themes: [extra])
+            }
+            allThemesToggle
+            if showAll {
+                ForEach(ThemeGroup.allCases, id: \.self) { group in
+                    let themes = GumPalette.allThemesOffered.filter { $0.group == group }
+                    if !themes.isEmpty { editionGroup(group.title, themes: themes) }
+                }
             }
         }
         .confirmationDialog(offer.map { "Try \($0.label)" } ?? "", isPresented: Binding(get: { offer != nil }, set: { if !$0 { offer = nil } }),
@@ -65,6 +78,32 @@ struct ThemeGalleryPage: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .followingAppearance()
+    }
+
+    /// Every released theme, grouped, so Pro owners can reach everything they paid for.
+    private var allThemesToggle: some View {
+        Button {
+            withAnimation(.snappy) { showAll.toggle() }
+        } label: {
+            HStack {
+                Text(showAll ? "Hide all themes" : "All themes (\(GumPalette.allThemesOffered.count))")
+                    .font(.body)
+                    .foregroundStyle(Brand.ink)
+                Spacer()
+                Image(systemName: "chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.secondary)
+                    .rotationEffect(.degrees(showAll ? 180 : 0))
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 18)
+            .frame(minHeight: 52)
+            .contentShape(Rectangle())
+            .background(RoundedRectangle(cornerRadius: 20).fill(Brand.card))
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(showAll ? "Shown" : "Hidden")
+        .accessibilityIdentifier("all-themes")
     }
 
     private var proThemes: [GumPalette] {
@@ -187,3 +226,4 @@ struct ThemeGalleryPage: View {
         .accessibilityValue(selected ? "Selected" : "")
     }
 }
+

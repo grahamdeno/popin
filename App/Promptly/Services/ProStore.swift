@@ -72,6 +72,8 @@ final class ProStore {
 
     /// The displayed price, from the App Store, in the buyer's currency. A placeholder until StoreKit answers.
     var price: String { product?.displayPrice ?? Self.pricePlaceholder }
+    /// True once the App Store has answered with a real price. Until then, screens say "Loading price" instead.
+    var hasPrice: Bool { product != nil }
 
     /// Debug builds start unlocked; TestFlight, App Review and the App Store start locked.
     private static var receiptLooksLikeBeta: Bool {

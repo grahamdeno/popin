@@ -43,6 +43,7 @@ Newest first. Refined decisions only.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-21 | Review fixes on the redesign, in the same 1.2 test build: the bubble stays the main button on Home (the Join pill comes off the card; the large-text Join bar stays); the gallery adds "New this season" and an "All themes" list so dated themes and every theme Pro owners paid for stay reachable, and every dated theme gets its "New this month" card; the Pro bar says "Loading price" instead of a dash; copy fixes on the Meetings note, the sound note and the Pro features | Graham approved the review's suggestions. The release calendar and the "bubble is the main button" rule depend on them |
 | 2026-12-20 | Adaptive Dark Mode, the two-voice type system, Accessibility XXXL layout, live StoreKit prices, and the approved Home, Pro, Settings, iPad, widget and onboarding redesign ship together as the next TestFlight candidate | Approved from the design critique and the Before/After mockups |
 | 2026-11-19 | The seven findings first proposed for later (GR-16, GR-20, GR-21, GR-22, D-15, D-18, D-20) are in 1.1 as stories 8.13 to 8.17 | Graham: handle them in 1.1 |
 | 2026-11-19 | A missed alarm goes quiet for up to 15 minutes before the next meeting's alarm rather than risk silencing it | Graham chose the quiet gap (option A): the meeting he can still make always rings |

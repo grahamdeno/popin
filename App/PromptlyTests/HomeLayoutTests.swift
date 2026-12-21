@@ -84,6 +84,23 @@ final class HomeLayoutTests: XCTestCase {
         XCTAssertTrue(GumPalette.retiredFromGallery.contains(.eyeball))
     }
 
+    /// Dated themes outside the twelve editions still reach people: "New this season" in the gallery, and
+    /// "All themes" holds every released theme except the retired ones.
+    func testDatedThemesStillShowInTheGallery() {
+        let cal = Calendar.current
+        let fireworksWeek = cal.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 9))!
+        let fresh = GumPalette.newThisSeason(at: fireworksWeek)
+        XCTAssertTrue(fresh.contains(.fireworks), "Fireworks (2026-12-14) is new this season")
+        XCTAssertFalse(fresh.contains(.snowball), "Snowball is already one of the editions")
+        let veteransDay = cal.date(from: DateComponents(year: 2027, month: 11, day: 5, hour: 9))!
+        XCTAssertFalse(GumPalette.newThisSeason(at: veteransDay).contains(.grenade), "retired themes stay out")
+        XCTAssertTrue(GumPalette.newThisSeason(at: veteransDay).contains(.yarn))
+        for retired in GumPalette.retiredFromGallery {
+            XCTAssertFalse(GumPalette.allThemesOffered.contains(retired))
+        }
+        XCTAssertTrue(GumPalette.allThemesOffered.contains(.moodRing), "1.0 themes a Pro owner paid for stay reachable")
+    }
+
     /// The ten accent text values the roadmap lists are the ones in the code.
     func testTenAccentTextValues() {
         let expected: [GumPalette: UInt32] = [
