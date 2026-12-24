@@ -156,7 +156,11 @@ struct SettingsView: View {
                 }
             }
         }
-        .task { await model.refresh() }
+        .task {
+            await model.refresh()
+            // The launch load may have failed (offline); the tips need their prices.
+            if model.store.isPro, model.store.tipProducts.isEmpty { await model.store.load() }
+        }
         .sheet(isPresented: Binding(get: { model.showPro }, set: { model.showPro = $0 })) {
             ProView().environment(model)
         }
