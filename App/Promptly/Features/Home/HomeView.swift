@@ -184,7 +184,7 @@ struct HomeView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .frame(maxHeight: onPhone ? (typeSize.isAccessibilitySize ? .infinity : columnContentHeight) : .infinity)
+        .frame(maxHeight: onPhone ? columnContentHeight : .infinity)
     }
 
     /// Everything the column holds, top to bottom: the paused line, the card, the clash card, the new themes card.
@@ -656,13 +656,17 @@ struct HomeView: View {
                 .accessibilityLabel(m.title)
                 .accessibilityHint("Ring only for this meeting")
             }
-            Button("Ring for both") {
+            Button {
                 Feedback.pick()
                 model.ringForBoth(group)
+            } label: {
+                Text("Ring for both")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Brand.accentText)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Brand.accentText)
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .buttonStyle(.plain)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clash-pick")
@@ -774,7 +778,7 @@ struct HomeView: View {
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
                 Button { model.startDemo() } label: {
-                    Text("Pop for fun")
+                    Text("Try a pop")
                         .font(.callout.weight(.semibold))
                         .foregroundStyle(Brand.accentText)
                         .padding(.horizontal, 12)
@@ -782,7 +786,6 @@ struct HomeView: View {
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Pop for fun")
                 Button { addingReminder = true } label: {
                     Text("Add a reminder")
                         .font(.callout.weight(.semibold))

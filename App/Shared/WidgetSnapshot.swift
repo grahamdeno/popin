@@ -95,11 +95,12 @@ enum CountText {
         return ("\(days)", days == 1 ? "day" : "days")
     }
 
-    /// "Started 1 min ago" once the meeting has begun; otherwise nil.
+    /// "Started just now", then "Started 1 min ago", once the meeting has begun; otherwise nil.
     static func lateLabel(now: Date, start: Date) -> String? {
         let late = now.timeIntervalSince(start)
         guard late > 0 else { return nil }
-        let minutes = max(1, Int((late / 60).rounded(.down)))
+        let minutes = Int((late / 60).rounded(.down))
+        if minutes < 1 { return "Started just now" }
         if minutes < 60 { return minutes == 1 ? "Started 1 min ago" : "Started \(minutes) min ago" }
         let hours = minutes / 60
         return hours == 1 ? "Started 1 h ago" : "Started \(hours) h ago"
