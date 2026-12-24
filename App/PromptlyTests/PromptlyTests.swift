@@ -163,6 +163,7 @@ final class WidgetTimelineTests: XCTestCase {
         XCTAssertTrue(CountText.parts(now: now, start: now.addingTimeInterval(8 * 60)) == ("8", "min"))
         XCTAssertTrue(CountText.parts(now: now, start: now.addingTimeInterval(7 * 60 + 1)) == ("8", "min"))
         XCTAssertTrue(CountText.parts(now: now, start: now.addingTimeInterval(125 * 60)) == ("2h", "05m"))
+        XCTAssertEqual(CountText.lateLabel(now: now, start: now.addingTimeInterval(-59)), "Started just now")
         XCTAssertEqual(CountText.lateLabel(now: now, start: now.addingTimeInterval(-60)), "Started 1 min ago")
         XCTAssertNil(CountText.lateLabel(now: now, start: now.addingTimeInterval(60)))
         XCTAssertTrue(CountText.parts(now: now, start: now) == ("Now", ""))

@@ -67,7 +67,7 @@ struct WidgetCount: View {
 
     var body: some View {
         let parts = CountText.parts(now: now, start: start)
-        let ink = parts.unit.isEmpty ? (mode == .fullColor ? GumColors.dark : Color.primary) : (mode == .fullColor ? Tokens.ink : Color.primary)
+        let ink = parts.unit.isEmpty ? (mode == .fullColor ? GumColors.accentText : Color.primary) : (mode == .fullColor ? Tokens.ink : Color.primary)
         let bigText = Text(parts.big).font(big.monospacedDigit()).foregroundStyle(ink)
         let unitText = Text(parts.unit.isEmpty ? "" : " \(parts.unit)").font(unit)
             .foregroundStyle(mode == .fullColor ? Tokens.secondary : Color.secondary)

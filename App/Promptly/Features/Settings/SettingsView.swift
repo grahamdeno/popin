@@ -92,8 +92,9 @@ struct SettingsView: View {
                                    }))
                 }
 
-                // Tips only for people who already have Pro, so a tip never competes with the one purchase.
-                if model.store.isPro {
+                // Tips only for people who already have Pro, so a tip never competes with the one purchase. Hidden until
+                // the App Store has answered with the prices.
+                if model.store.isPro, !model.store.tipProducts.isEmpty {
                     SettingsGroup("Support Pop In", note: model.store.thanked ? "Thank you. It means a lot."
                                    : model.store.message ?? "Thanks for getting Pro. If Pop In earns more, a tip helps keep it going.") {
                         HStack(spacing: 10) {
