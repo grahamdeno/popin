@@ -1,0 +1,118 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Promptly.xcodeproj -scheme FirstUse -configuration Release -destination id=CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2 -derivedDataPath build "-only-testing:PromptlyFirstUse/FirstUse/testScenes" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-24 14:56:59.811644+0000 PromptlyFirstUse-Runner[53025:135720] [Default] Running tests...
+2026-12-24 14:57:00.176214+0000 PromptlyFirstUse-Runner[53025:136322] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 14:57:00.275386+0000 PromptlyFirstUse-Runner[53025:136317] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 14:57:18.975.
+Test Suite 'PromptlyFirstUse.xctest' started at 2026-12-24 14:57:18.977.
+Test Suite 'FirstUse' started at 2026-12-24 14:57:18.977.
+Test Case '-[PromptlyFirstUse.FirstUse testScenes]' started.
+    t =     0.00s Start Test at 2026-12-24 14:57:18.983
+    t =     0.10s Set Up
+    t =     0.14s Terminate com.grahamdeno.promptly:0
+    t =     0.14s Open com.grahamdeno.promptly
+    t =     0.15s     Launch com.grahamdeno.promptly
+2026-12-24 14:57:36.770 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 14:57:36.771 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    77.49s         Setting up automation session
+    t =    92.36s         Wait for com.grahamdeno.promptly to idle
+    t =   101.90s Terminate com.grahamdeno.promptly:54325
+    t =   105.92s Open com.grahamdeno.promptly
+    t =   105.92s     Launch com.grahamdeno.promptly
+2026-12-24 14:59:05.881 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 14:59:05.881 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   109.11s         Setting up automation session
+    t =   117.04s         Wait for com.grahamdeno.promptly to idle
+    t =   124.79s Terminate com.grahamdeno.promptly:54647
+    t =   133.82s Open com.grahamdeno.promptly
+    t =   133.82s     Launch com.grahamdeno.promptly
+2026-12-24 14:59:33.444 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 14:59:33.444 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   136.66s         Setting up automation session
+    t =   144.53s         Wait for com.grahamdeno.promptly to idle
+    t =   154.54s Terminate com.grahamdeno.promptly:55549
+    t =   155.58s Open com.grahamdeno.promptly
+    t =   155.58s     Launch com.grahamdeno.promptly
+2026-12-24 14:59:54.565 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 14:59:54.565 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   159.04s         Setting up automation session
+    t =   166.62s         Wait for com.grahamdeno.promptly to idle
+    t =   179.71s Terminate com.grahamdeno.promptly:56064
+    t =   181.80s Open com.grahamdeno.promptly
+    t =   181.81s     Launch com.grahamdeno.promptly
+2026-12-24 15:00:20.846 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:00:20.879 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   193.70s         Setting up automation session
+    t =   206.31s         Wait for com.grahamdeno.promptly to idle
+    t =   214.23s Terminate com.grahamdeno.promptly:56864
+    t =   215.27s Open com.grahamdeno.promptly
+    t =   215.27s     Launch com.grahamdeno.promptly
+2026-12-24 15:00:54.253 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:00:54.253 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   217.52s         Setting up automation session
+    t =   225.79s         Wait for com.grahamdeno.promptly to idle
+    t =   237.39s Terminate com.grahamdeno.promptly:57409
+    t =   239.43s Open com.grahamdeno.promptly
+    t =   239.43s     Launch com.grahamdeno.promptly
+2026-12-24 15:01:18.548 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:01:18.548 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   241.33s         Setting up automation session
+    t =   247.92s         Wait for com.grahamdeno.promptly to idle
+    t =   255.56s Terminate com.grahamdeno.promptly:58060
+    t =   258.63s Open com.grahamdeno.promptly
+    t =   258.63s     Launch com.grahamdeno.promptly
+2026-12-24 15:01:37.657 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:01:37.657 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   260.74s         Setting up automation session
+    t =   269.09s         Wait for com.grahamdeno.promptly to idle
+    t =   279.97s Terminate com.grahamdeno.promptly:58484
+    t =   283.02s Open com.grahamdeno.promptly
+    t =   283.02s     Launch com.grahamdeno.promptly
+2026-12-24 15:02:02.254 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:02:02.254 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   286.06s         Setting up automation session
+    t =   292.39s         Wait for com.grahamdeno.promptly to idle
+    t =   300.30s Terminate com.grahamdeno.promptly:58971
+    t =   301.34s Open com.grahamdeno.promptly
+    t =   301.34s     Launch com.grahamdeno.promptly
+2026-12-24 15:02:20.352 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:02:20.352 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   302.95s         Setting up automation session
+    t =   308.68s         Wait for com.grahamdeno.promptly to idle
+    t =   315.97s Terminate com.grahamdeno.promptly:59309
+    t =   317.99s Open com.grahamdeno.promptly
+    t =   317.99s     Launch com.grahamdeno.promptly
+2026-12-24 15:02:37.070 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:02:37.070 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   319.60s         Setting up automation session
+    t =   326.56s         Wait for com.grahamdeno.promptly to idle
+    t =   339.50s Terminate com.grahamdeno.promptly:59874
+2026-12-24 15:02:59.568 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 15:02:59.569 xcodebuild[52079:133124] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   340.52s Open com.grahamdeno.promptly
+    t =   340.52s     Launch com.grahamdeno.promptly
+    t =   343.29s         Setting up automation session
+    t =   348.61s         Wait for com.grahamdeno.promptly to idle
+    t =   362.15s Tear Down
+Test Case '-[PromptlyFirstUse.FirstUse testScenes]' passed (363.243 seconds).
+Test Suite 'FirstUse' passed at 2026-12-24 15:03:22.227.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.243 (363.250) seconds
+Test Suite 'PromptlyFirstUse.xctest' passed at 2026-12-24 15:03:22.230.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.243 (363.253) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 15:03:22.232.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.243 (363.258) seconds
+2026-12-24 15:03:25.288 xcodebuild[52079:133124] [MT] IDETestOperationsObserverDebug: 401.001 elapsed -- Testing started completed.
+2026-12-24 15:03:25.288 xcodebuild[52079:133124] [MT] IDETestOperationsObserverDebug: 0.002 sec, +0.002 sec -- start
+2026-12-24 15:03:25.288 xcodebuild[52079:133124] [MT] IDETestOperationsObserverDebug: 401.002 sec, +401.000 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/popin/popin/build/Logs/Test/Test-FirstUse-2026.12.24_14-56-41-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
