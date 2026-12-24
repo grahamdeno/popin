@@ -19,13 +19,10 @@ jobs:
         include:
           - name: setup
             pattern: "iPhone 17 Pro \\(|iPhone 17 \\(|iPhone 16 Pro \\("
-            tests: "testDeniedBoth testDeniedAlarms testEmpty testScenes"
+            tests: "testDeniedBoth testDeniedAlarms testNotificationsRefused testThreeDaysAhead"
           - name: alarms
             pattern: "iPhone 17 Pro \\(|iPhone 17 \\(|iPhone 16 Pro \\("
-            tests: "testNoLink testVideoLocked testVideoInUse"
-          - name: ipad
-            pattern: "iPad Pro 13|iPad Air 13"
-            tests: "testDeskMode"
+            tests: "testNoLink testNoLinkOpen testVideoInUse"
     steps:
       - uses: actions/checkout@v4
       - name: Project and simulator

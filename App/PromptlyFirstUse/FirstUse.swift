@@ -31,7 +31,7 @@ final class FirstUse: XCTestCase {
         return nil
     }
 
-    private func setUpApp(_ a: Audit, calendar: Bool, alarms: Bool) {
+    private func setUpApp(_ a: Audit, calendar: Bool, alarms: Bool, notifications: Bool = true) {
         a.app.launchArguments = []
         a.app.launch()
         a.pause(2)
@@ -49,14 +49,21 @@ final class FirstUse: XCTestCase {
         a.shot("ios-asks-alarms")
         let r = answer(alarms ? ["Allow"] : ["Don’t Allow", "Don't Allow"])
         a.check("answered the alarm prompt", r != nil, severity: 1, detail: r ?? "no prompt")
+        if alarms {
+            a.pause(1.5)
+            a.shot("ios-asks-notifications")
+            let n = answer(notifications ? ["Allow"] : ["Don’t Allow", "Don't Allow"])
+            a.check("answered the notification prompt", n != nil, severity: 4, detail: n ?? "no prompt")
+        }
         a.pause(2)
-        a.shot("which-calendars")
-        a.labels("which-calendars")
-        a.tap("Done", a.app.buttons["Done"], severity: 4)
-        a.pause(1.5)
+        if calendar {
+            a.shot("which-calendars")
+            a.labels("which-calendars")
+            a.tap("Done", a.app.buttons["Done"], severity: 4)
+            a.pause(1.5)
+        }
         a.shot("covered")
         a.labels("covered")
-        a.check("no notification prompt has appeared", !springboard.alerts.firstMatch.exists, severity: 1)
     }
 
     private func finishSetup(_ a: Audit) {
@@ -152,6 +159,45 @@ final class FirstUse: XCTestCase {
         XCUIDevice.shared.press(.home)
         a.app.launch(); a.pause(2)
         a.shot("back-in-pop-in")
+    }
+
+    /// Notifications refused: setup and Home must say the appointment stays silent.
+    func testNotificationsRefused() {
+        let a = Audit("N9-notifications-refused"); defer { a.finish() }
+        seed(a, ["Dentist|30|30|12 Main Street"])
+        setUpApp(a, calendar: true, alarms: true, notifications: false)
+        a.check("setup doesn't say covered", !a.text(containing: "You're covered").exists, severity: 4)
+        finishSetup(a)
+        a.check("Home says notifications are off", a.button(startingWith: "Notifications are off").exists, severity: 3)
+    }
+
+    /// Pop In stays open while an appointment without a link comes up.
+    func testNoLinkOpen() {
+        let a = Audit("N10-no-link-app-open"); defer { a.finish() }
+        seed(a, ["Dentist|5|30|12 Main Street"])
+        let start = Date().addingTimeInterval(5 * 60)
+        setUpApp(a, calendar: true, alarms: true)
+        finishSetup(a)
+        a.pause(max(0, start.timeIntervalSinceNow - 75))
+        watch(a, "pop-in-open-around-ring-time", seconds: 100, every: 4)
+    }
+
+    /// Only a meeting three days away: its alarm is already set.
+    func testThreeDaysAhead() {
+        let a = Audit("N11-three-days-ahead"); defer { a.finish() }
+        seed(a, ["Monday review|4320|30|https://zoom.us/j/5550100200"])
+        setUpApp(a, calendar: true, alarms: true)
+        finishSetup(a)
+        a.tap("Settings", a.app.buttons["home-settings"], severity: 3)
+        a.pause(1.5)
+        a.app.swipeUp(); a.app.swipeUp(); a.app.swipeUp()
+        let version = a.text(containing: "Version")
+        for _ in 0..<5 where version.exists { version.tap() }
+        a.pause(1)
+        a.app.swipeUp(); a.pause(1)
+        a.shot("alarm-check")
+        a.labels("alarm-check")
+        a.check("one alarm is set", a.text(containing: "1 alarm set").exists, severity: 4)
     }
 
     /// A video meeting with the phone locked, then dismissed.

@@ -142,7 +142,6 @@ struct SettingsView: View {
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())
                         .onTapGesture { versionTaps += 1 }
-                        .accessibilityHidden(true)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.top, 8)
