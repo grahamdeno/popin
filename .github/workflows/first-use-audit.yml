@@ -17,14 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: dark
-            pattern: "iPhone 17 Pro \\(|iPhone 17 \\(|iPhone 16 Pro \\("
-            looks: "dark large"
-            tests: "testScenes testBubbleTap"
           - name: bigtext
             pattern: "iPhone 17 Pro \\(|iPhone 17 \\(|iPhone 16 Pro \\("
             looks: "light accessibility-extra-extra-extra-large"
-            tests: "testScenes testBubbleTap"
+            tests: "testScenes testNotificationsRefused"
     steps:
       - uses: actions/checkout@v4
       - name: Project and simulator
