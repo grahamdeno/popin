@@ -1,6 +1,6 @@
 name: first-use-audit
 # Walks Pop In as a brand-new user, with real permission prompts and a real (simulator) calendar. Audit branch only;
-# uploads and deploys nothing.
+# uploads and deploys nothing. Pictures go to an audit-results branch.
 on:
   push:
     branches: ["audit/first-use-*"]
