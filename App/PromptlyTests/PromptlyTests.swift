@@ -616,6 +616,37 @@ final class SimulatedDayTests: XCTestCase {
         return log
     }
 
+    /// Three weeks of 9:00 and 14:00 meetings, with Pop In running only on the given days. Every meeting has an alarm
+    /// from the last run, or the reminder to open Pop In came before it.
+    func testAlarmsLastWhilePopInIsNotOpened() {
+        let meetings = (0..<21).flatMap { d in
+            [9, 14].map { h in
+                let start = at(h, 0).addingTimeInterval(Double(d) * 86_400)
+                return Meeting(id: "\(d)-\(h)", eventID: "\(d)-\(h)", title: "Standup", start: start, end: start.addingTimeInterval(1800),
+                               calendarID: "work", joinURL: nil)
+            }
+        }
+        for opened in [[0], [0, 3], [0, 6, 12]] {
+            var set: Set<String> = []
+            var remind: Date?
+            for (i, d) in opened.enumerated() {
+                let now = at(8, 0).addingTimeInterval(Double(d) * 86_400)
+                let parts = AlarmHorizon.split(meetings.filter { $0.end > now }, now: now)
+                let near = AlarmPlanner.plan(meetings: parts.shown, leadMinutes: 2, now: now, cleared: [])
+                let later = AlarmHorizon.fill(AlarmPlanner.plan(meetings: parts.later, leadMinutes: 2, now: now, cleared: [], limit: .max),
+                                              used: near.count, limit: AlarmPlanner.defaultLimit, now: now)
+                set = Set((near + later.kept).map(\.meeting.id))
+                remind = AlarmHorizon.reminderDate(uncovered: later.uncovered, now: now)
+                let nextRun = i + 1 < opened.count ? at(8, 0).addingTimeInterval(Double(opened[i + 1]) * 86_400) : .distantFuture
+                for m in meetings where m.start > now && m.start < nextRun && !set.contains(m.id) {
+                    XCTAssertNotNil(remind)
+                    XCTAssertLessThan(remind ?? .distantFuture, m.start, "\(m.id) has no alarm and no warning, opened on \(opened)")
+                    XCTAssertGreaterThan(m.start, now.addingTimeInterval(6 * 86_400), "\(m.id) is within the week")
+                }
+            }
+        }
+    }
+
     func testUnpoppedAlarmGivesWayToTheNextMeeting() {
         let log = run([meeting("A", 9, 0), meeting("B", 9, 30)], from: at(8, 50), to: at(9, 40))
         XCTAssertEqual(log.shown.map(\.0), ["A", "B"])

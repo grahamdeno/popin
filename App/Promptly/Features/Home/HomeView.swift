@@ -191,7 +191,7 @@ struct HomeView: View {
     private func textColumn(now: Date, upcoming: [Meeting], next: Meeting?, showThen: Bool, later: [Meeting]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             if let until = model.pausedUntil, until > now { pausedLine(until) }
-            if model.calendarAuthorized && model.alarmsAuthorized && model.missesQuietEvents(upcoming, now: now) { notificationsLine }
+            if model.calendarAuthorized && model.alarmsAuthorized && model.offersNotifications(upcoming, now: now) { notificationsLine }
             Group {
                 if !model.calendarAuthorized || !model.alarmsAuthorized {
                     permissionNotice.glassCard()
@@ -210,8 +210,8 @@ struct HomeView: View {
         }
     }
 
-    /// "Notifications are off · Turn on": shown only while an event that depends on one is coming up. iOS asks once;
-    /// after a refusal only Settings can turn them on.
+    /// "Notifications are off · Turn on": see `offersNotifications` for when. iOS asks once; after a refusal only
+    /// Settings can turn them on.
     private var notificationsLine: some View {
         Button {
             if model.notifications == .notAsked {

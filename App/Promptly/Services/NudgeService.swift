@@ -30,7 +30,7 @@ final class NudgeService: NSObject, UNUserNotificationCenterDelegate {
     func sync(_ rings: [PlannedAlarm], enabled: Bool, gentle: [PlannedAlarm], uncovered: Date?, now: Date = .now) async {
         let planned = QuietNotices.plan(rings: rings, buzzes: enabled, gentle: gentle,
                                         openBy: AlarmHorizon.reminderDate(uncovered: uncovered, now: now),
-                                        coveredUntil: uncovered?.formatted(.dateTime.weekday(.wide).month().day()) ?? "", now: now)
+                                        missingFrom: uncovered?.formatted(.dateTime.weekday(.wide).month().day()) ?? "", now: now)
         let pending = await center.pendingNotificationRequests().map(\.identifier)
         center.removePendingNotificationRequests(
             withIdentifiers: QuietNotices.stale(pending: pending, planned: planned, gentle: gentle, now: now))

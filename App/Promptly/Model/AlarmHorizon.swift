@@ -9,7 +9,7 @@ enum AlarmHorizon {
     /// Alarms are set this far ahead.
     static let planned: TimeInterval = 7 * 24 * 3600
     /// How far Pop In looks for a meeting that has no alarm yet, to know whether a reminder to open it is needed.
-    static let looked: TimeInterval = 14 * 24 * 3600
+    static let looked: TimeInterval = 60 * 24 * 3600
     /// Slots the later meetings always get, however full the next 48 hours are with rings and their repeats.
     static let reservedSlots = 8
 

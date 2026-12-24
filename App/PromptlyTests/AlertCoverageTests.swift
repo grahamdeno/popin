@@ -72,7 +72,7 @@ final class AlertCoverageTests: XCTestCase {
     // MARK: Notifications
 
     private func plan(gentle: [Meeting], rings: [Meeting] = [], buzzes: Bool = false, openBy: Date? = nil) -> [QuietNotices.Notice] {
-        QuietNotices.plan(rings: alarms(rings), buzzes: buzzes, gentle: alarms(gentle), openBy: openBy, coveredUntil: "Monday", now: friday)
+        QuietNotices.plan(rings: alarms(rings), buzzes: buzzes, gentle: alarms(gentle), openBy: openBy, missingFrom: "Monday", now: friday)
     }
 
     func testAnEventThatDoesNotRingGetsOneNotificationAtRingTime() {
@@ -87,6 +87,7 @@ final class AlertCoverageTests: XCTestCase {
         let notices = plan(gentle: [], rings: many, buzzes: true, openBy: date(17, 9))
         XCTAssertEqual(notices.count, QuietNotices.limit)
         XCTAssertEqual(notices.last?.id, QuietNotices.openID)
+        XCTAssertEqual(notices.last?.body, "Meetings from Monday on have no alarm yet.")
         XCTAssertEqual(notices.first?.date, date(9, 7, 55))
     }
 
@@ -94,7 +95,7 @@ final class AlertCoverageTests: XCTestCase {
     func testPlanningAgainNeverRemovesANotificationAboutToShow() {
         let soon = [PlannedAlarm(id: UUID(), meeting: meeting("Dentist", friday.addingTimeInterval(63)),
                                  fireDate: friday.addingTimeInterval(3), countdownSeconds: nil)]
-        let notices = QuietNotices.plan(rings: [], buzzes: false, gentle: soon, openBy: nil, coveredUntil: "", now: friday)
+        let notices = QuietNotices.plan(rings: [], buzzes: false, gentle: soon, openBy: nil, missingFrom: "", now: friday)
         XCTAssertTrue(notices.isEmpty)
         let stale = QuietNotices.stale(pending: ["nudge-gentle-Dentist", "nudge-gentle-Old", "other"], planned: notices, gentle: soon, now: friday)
         XCTAssertEqual(stale, ["nudge-gentle-Old"])

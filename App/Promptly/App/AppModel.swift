@@ -39,7 +39,8 @@ final class AppModel {
     var calendarAuthorized = false
     var alarmsAuthorized = false
     /// Meetings that don't ring get a quiet notification, which iOS shows only when this is allowed.
-    var notifications: NotificationAccess = .notAsked
+    /// Read as Pop In opens; until then Home doesn't claim they're off.
+    var notifications: NotificationAccess = .allowed
     var onboarded: Bool
     var cleared: Set<String>
     /// The cleared meetings that were skipped with Not going, so they can come back until they start (item 7.2).
@@ -555,9 +556,11 @@ final class AppModel {
         if await askForNotifications() { await syncAlarms() }
     }
 
-    /// True when an event coming up can't alert anyone: it doesn't ring, and notifications aren't allowed.
-    func missesQuietEvents(_ upcoming: [Meeting], now: Date) -> Bool {
-        notifications != .allowed && upcoming.contains { $0.start > now && !ringsFully($0) && !isPaused($0, now: now) }
+    /// Whether Home offers to turn notifications on: always while iOS hasn't asked yet (people who set up Pop In before
+    /// 1.2), and after a refusal only when an event coming up doesn't ring, so it can't alert anyone.
+    func offersNotifications(_ upcoming: [Meeting], now: Date) -> Bool {
+        if notifications == .notAsked { return true }
+        return notifications == .refused && upcoming.contains { $0.start > now && !ringsFully($0) && !isPaused($0, now: now) }
     }
 
     func requestCalendarAccess() async {
