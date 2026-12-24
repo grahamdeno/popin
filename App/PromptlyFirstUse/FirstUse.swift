@@ -196,6 +196,17 @@ final class FirstUse: XCTestCase {
         watch(a, "pop-in-open-around-ring-time", seconds: 40, every: 6)
     }
 
+    /// iPad, free version: the Desk mode button on Home.
+    func testDeskMode() {
+        let a = Audit("N8-ipad-desk-mode"); defer { a.finish() }
+        a.launch("home", free: true)
+        a.shot("ipad-home")
+        a.tap("Desk mode", a.app.buttons["Desk mode"], severity: 3)
+        a.pause(2)
+        a.shot("desk-mode-tapped")
+        a.check("tapping Desk mode shows something", a.app.buttons["Unlock Pro"].exists, severity: 3)
+    }
+
     /// Home's states side by side, in demo mode (free version), light then the run's text size.
     func testScenes() {
         let a = Audit("N7-scenes"); defer { a.finish() }
