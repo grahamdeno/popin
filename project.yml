@@ -80,7 +80,43 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.promptly.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: Promptly
+  # Audit branch only: a helper that seeds the simulator's calendar, and the first-use walk.
+  AuditSeeder:
+    type: application
+    platform: iOS
+    sources:
+      - AuditTools/Seeder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.audit.seeder
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "Audit helper: adds test events in the simulator."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  PromptlyFirstUse:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - App/PromptlyFirstUse
+      - App/PromptlyUITests/Audit.swift
+    dependencies:
+      - target: Promptly
+      - target: AuditSeeder
+        link: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grahamdeno.promptly.firstuse
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Promptly
 schemes:
+  FirstUse:
+    build:
+      targets:
+        Promptly: all
+        AuditSeeder: all
+        PromptlyFirstUse: [test]
+    test:
+      targets:
+        - PromptlyFirstUse
   Screenshots:
     build:
       targets:
