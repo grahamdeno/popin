@@ -1,0 +1,202 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "setup",
+  "finished" : true,
+  "journey" : "N1-denied-both",
+  "pictures" : 8,
+  "seconds" : 262,
+  "steps" : [
+    {
+      "detail" : "Seeded 1",
+      "kind" : "check",
+      "n" : 0,
+      "name" : "calendar seeded",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 121.91,
+      "file" : "01-hello.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "hello",
+      "note" : "",
+      "t" : 121.90000000000001
+    },
+    {
+      "buttons" : [
+        "Try it — pop the bubble",
+        "Allow calendar access"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "hello",
+      "texts" : [
+        "pop in",
+        "Never miss the start of a meeting",
+        "A real alarm before every call—even in Silent and Focus. Pop the bubble to jump right in.",
+        "Read-only · Stays on this iPhone",
+        "Try it — pop the bubble"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10654b2e0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nElement subtree:\n →Button, 0x10654b2e0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nP",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Allow calendar access",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 12.01,
+      "file" : "02-ios-asks-calendar.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "ios-asks-calendar",
+      "note" : "",
+      "t" : 133.90000000000001
+    },
+    {
+      "detail" : "no prompt",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "answered the calendar prompt",
+      "ok" : false,
+      "severity" : 1
+    },
+    {
+      "dt" : 12.619999999999999,
+      "file" : "03-alarms-why.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "alarms-why",
+      "note" : "",
+      "t" : 146.5
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.promptly'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate 'label BEGINSWITH \"Allow alarms\"'\n      ↪︎Find: First ",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap Allow alarms",
+      "ok" : false,
+      "severity" : 4
+    },
+    {
+      "dt" : 26.190000000000001,
+      "file" : "04-ios-asks-alarms.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "ios-asks-alarms",
+      "note" : "",
+      "t" : 172.69999999999999
+    },
+    {
+      "detail" : "Don’t Allow",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "answered the alarm prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 21.879999999999999,
+      "file" : "05-covered.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "covered",
+      "note" : "",
+      "t" : 194.59999999999999
+    },
+    {
+      "buttons" : [
+        "Allow alarms"
+      ],
+      "kind" : "labels",
+      "n" : 5,
+      "name" : "covered",
+      "texts" : [
+        "pop in",
+        "Let Pop In ring through Silent",
+        "Meetings with a video link ring like an alarm, even in Silent and Focus. Other events get a quiet notification, so your iPhone will ask about both. Here is how the alarm looks:",
+        "Phone locked",
+        "Design review · in 1 min",
+        "Pop In",
+        "Join Zoom",
+        "Dismiss",
+        "Full screen. Tap Join to join the call.",
+        "Using your phone",
+        "Design review",
+        "Pop In",
+        "A banner at the top. Tap it for the bubble."
+      ]
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.promptly'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate '\"Done\" IN identifiers'\nNo matches found for Elements",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "can tap Done (covered)",
+      "ok" : false,
+      "severity" : 4
+    },
+    {
+      "dt" : 36.530000000000001,
+      "file" : "06-home.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "home",
+      "note" : "",
+      "t" : 231.09999999999999
+    },
+    {
+      "buttons" : [
+        "Allow alarms"
+      ],
+      "kind" : "labels",
+      "n" : 6,
+      "name" : "home",
+      "texts" : [
+        "pop in",
+        "Let Pop In ring through Silent",
+        "Meetings with a video link ring like an alarm, even in Silent and Focus. Other events get a quiet notification, so your iPhone will ask about both. Here is how the alarm looks:",
+        "Phone locked",
+        "Design review · in 1 min",
+        "Pop In",
+        "Join Zoom",
+        "Dismiss",
+        "Full screen. Tap Join to join the call.",
+        "Using your phone",
+        "Design review",
+        "Pop In",
+        "A banner at the top. Tap it for the bubble."
+      ]
+    },
+    {
+      "dt" : 21.420000000000002,
+      "file" : "07-bubble-tapped.png",
+      "kind" : "shot",
+      "n" : 7,
+      "name" : "bubble-tapped",
+      "note" : "",
+      "t" : 252.59999999999999
+    },
+    {
+      "detail" : "Query chain:\n →Find: Target Application 'com.grahamdeno.promptly'\n  ↪︎Find: Descendants matching type Button\n    ↪︎Find: Elements matching predicate '\"Open Settings\" IN identifiers'\nNo matches found for",
+      "kind" : "check",
+      "n" : 7,
+      "name" : "can tap Open Settings",
+      "ok" : false,
+      "severity" : 4
+    },
+    {
+      "dt" : 9.2699999999999996,
+      "file" : "08-ios-settings.png",
+      "kind" : "shot",
+      "n" : 8,
+      "name" : "ios-settings",
+      "note" : "",
+      "t" : 261.80000000000001
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Promptly.xcodeproj -scheme FirstUse -configuration Release -destination id=CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2 -derivedDataPath build "-only-testing:PromptlyFirstUse/FirstUse/testVideoInUse" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-24 11:15:58.041915+0000 PromptlyFirstUse-Runner[57850:152169] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 11:16:03.004.
+Test Suite 'PromptlyFirstUse.xctest' started at 2026-12-24 11:16:03.009.
+Test Suite 'FirstUse' started at 2026-12-24 11:16:03.020.
+Test Case '-[PromptlyFirstUse.FirstUse testVideoInUse]' started.
+    t =     0.01s Start Test at 2026-12-24 11:16:03.033
+    t =     0.06s Set Up
+    t =     0.18s Open com.grahamdeno.audit.seeder
+    t =     0.18s     Launch com.grahamdeno.audit.seeder
+2026-12-24 11:16:03.403 xcodebuild[57007:150099] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 11:16:03.403 xcodebuild[57007:150099] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.07s         Setting up automation session
+    t =    13.18s         Wait for com.grahamdeno.audit.seeder to idle
+    t =    15.80s Checking existence of `"Allow Full Access" Button`
+    t =    15.92s Checking existence of `"OK" Button`
+    t =    16.08s Checking existence of `"Allow" Button`
+    t =    16.60s Checking existence of `"Allow Full Access" Button`
+    t =    16.77s Checking existence of `"OK" Button`
+    t =    16.90s Checking existence of `"Allow" Button`
+    t =    17.37s Checking existence of `"Allow Full Access" Button`
+    t =    17.54s Checking existence of `"OK" Button`
+    t =    17.67s Checking existence of `"Allow" Button`
+    t =    18.17s Checking existence of `"Allow Full Access" Button`
+    t =    18.38s Checking existence of `"OK" Button`
+    t =    18.56s Checking existence of `"Allow" Button`
+    t =    19.01s Checking existence of `"Allow Full Access" Button`
+    t =    19.32s Checking existence of `"OK" Button`
+    t =    19.60s Checking existence of `"Allow" Button`
+    t =    20.07s Waiting 15.0s for StaticText (First Match) to exist
+    t =    21.07s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.07s         Checking existence of `StaticText (First Match)`
+    t =    21.12s Find the StaticText (First Match)
+    t =    21.16s Terminate com.grahamdeno.audit.seeder:58338
+    t =    22.21s Open com.grahamdeno.promptly
+    t =    22.21s     Launch com.grahamdeno.promptly
+2026-12-24 11:16:25.308 xcodebuild[57007:150099] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 11:16:25.308 xcodebuild[57007:150099] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    28.76s         Setting up automation session
+    t =    33.03s         Wait for com.grahamdeno.promptly to idle
+    t =    40.93s Find the Target Application 'com.grahamdeno.promptly'
+    t =    41.27s Waiting 4.0s for Button (First Match) to exist
+    t =    42.30s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    42.31s         Checking existence of `Button (First Match)`
+    t =    42.39s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    42.91s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    43.08s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    43.16s Find: Descendants matching type Button
+    t =    43.16s Find: Elements matching predicate 'label BEGINSWITH "Allow calendar"'
+    t =    43.19s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    43.29s Find: Descendants matching type Button
+    t =    43.30s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    43.48s Checking existence of `"Allow calendar access" Button`
+    t =    43.53s Find the "Allow calendar access" Button
+    t =    43.98s Find the "Allow calendar access" Button
+    t =    44.45s Tap "Allow calendar access" Button
+    t =    44.45s     Wait for com.grahamdeno.promptly to idle
+    t =    44.46s     Find the "Allow calendar access" Button
+    t =    44.59s     Check for interrupting elements affecting "Allow calendar access" Button
+    t =    44.61s         Wait for com.apple.springboard to idle
+    t =    45.38s     Found 1 interrupting element:
+    t =    45.38s         Find the "Sign in to Apple Account" Alert
+    t =    45.62s "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    45.62s     Invoking UI interruption monitors for "Sign in to Apple Account" Alert from Application 'com.apple.springboard'
+    t =    45.63s         Find the "Sign in to Apple Account" Alert
+    t =    46.24s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    46.53s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    47.32s Default interruption handler attempting to dismiss alert by tapping Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"').
+    t =    47.32s         Tap Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    47.32s             Wait for com.apple.springboard to idle
+    t =    47.34s             Find the Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')
+    t =    47.96s             Check for interrupting elements affecting "Cancel" Button
+    t =    48.45s             Synthesize event
+    t =    49.28s             Wait for com.apple.springboard to idle
+    t =    50.00s         Waiting 1.0s for Alert to not exist
+    t =    51.01s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    51.01s                 Checking existence of `Alert`
+    t =    51.13s             Checking existence of `Alert`
+    t =    51.25s         Verifying handling...
+    t =    51.32s Confirmed successful handling of interrupting element
+    t =    51.32s     Synthesize event
+    t =    51.93s     Wait for com.grahamdeno.promptly to idle
+    t =    54.71s Checking existence of `"Allow Full Access" Button`
+    t =    54.96s Find the "Allow Full Access" Button
+    t =    55.42s Tap "Allow Full Access" Button
+    t =    55.42s     Wait for com.apple.springboard to idle
+    t =    55.43s     Find the "Allow Full Access" Button
+    t =    55.80s     Check for interrupting elements affecting "Allow Full Access" Button
+    t =    56.12s     Synthesize event
+    t =    56.47s     Wait for com.apple.springboard to idle
+    t =    58.94s Waiting 4.0s for Button (First Match) to exist
+    t =    59.95s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    59.95s         Checking existence of `Button (First Match)`
+    t =    60.02s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    60.39s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    60.50s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    60.59s Find: Descendants matching type Button
+    t =    60.60s Find: Elements matching predicate 'label BEGINSWITH "Allow alarms"'
+    t =    60.60s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    60.69s Find: Descendants matching type Button
+    t =    60.69s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    60.86s Checking existence of `"Allow alarms" Button`
+    t =    60.92s Find the "Allow alarms" Button
+    t =    61.01s Find the "Allow alarms" Button
+    t =    61.14s Tap "Allow alarms" Button
+    t =    61.14s     Wait for com.grahamdeno.promptly to idle
+    t =    61.15s     Find the "Allow alarms" Button
+    t =    61.22s     Check for interrupting elements affecting "Allow alarms" Button
+    t =    61.33s     Synthesize event
+    t =    61.91s     Wait for com.grahamdeno.promptly to idle
+    t =    64.23s Checking existence of `"Allow" Button`
+    t =    64.50s Find the "Allow" Button
+    t =    64.85s Tap "Allow" Button
+    t =    64.85s     Wait for com.apple.springboard to idle
+    t =    64.86s     Find the "Allow" Button
+    t =    65.20s     Check for interrupting elements affecting "Allow" Button
+    t =    65.48s     Synthesize event
+    t =    65.89s     Wait for com.apple.springboard to idle
+    t =    69.00s Checking existence of `"Allow" Button`
+    t =    69.27s Find the "Allow" Button
+    t =    69.70s Tap "Allow" Button
+    t =    69.70s     Wait for com.apple.springboard to idle
+    t =    69.71s     Find the "Allow" Button
+    t =    70.00s     Check for interrupting elements affecting "Allow" Button
+    t =    70.23s     Synthesize event
+    t =    70.67s     Wait for com.apple.springboard to idle
+    t =    73.86s Find the Target Application 'com.grahamdeno.promptly'
+    t =    74.10s Waiting 4.0s for "Done" Button to exist
+    t =    75.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    75.11s         Checking existence of `"Done" Button`
+    t =    75.24s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    75.39s Find: Descendants matching type Button
+    t =    75.40s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    75.53s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    75.67s Find: Descendants matching type Button
+    t =    75.68s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    75.68s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    75.85s Find: Descendants matching type Button
+    t =    75.86s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    76.65s Checking existence of `"Done" Button`
+    t =    76.81s Find the "Done" Button
+    t =    77.02s Find the "Done" Button
+    t =    77.20s Tap "Done" Button
+    t =    77.20s     Wait for com.grahamdeno.promptly to idle
+    t =    77.21s     Find the "Done" Button
+    t =    77.40s     Check for interrupting elements affecting "Done" Button
+    t =    77.55s     Synthesize event
+    t =    77.92s     Wait for com.grahamdeno.promptly to idle
+    t =    79.97s Find the Target Application 'com.grahamdeno.promptly'
+    t =    80.06s Waiting 4.0s for "Done" Button to exist
+    t =    81.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    81.07s         Checking existence of `"Done" Button`
+    t =    81.12s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    81.18s Find: Descendants matching type Button
+    t =    81.18s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    81.31s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    81.37s Find: Descendants matching type Button
+    t =    81.37s Find: Elements matching predicate '"Done" IN identifiers'
+    t =    81.38s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    81.43s Find: Descendants matching type Button
+    t =    81.44s Requesting snapshot of accessibility hierarchy for app with pid 58679
+    t =    81.60s Checking existence of `"Done" Button`
+    t =    81.65s Find the "Done" Button
+    t =    81.75s Find the "Done" Button
+    t =    81.90s Tap "Done" Button
+    t =    81.90s     Wait for com.grahamdeno.promptly to idle
+    t =    81.92s     Find the "Done" Button
+    t =    82.00s     Check for interrupting elements affecting "Done" Button
+    t =    82.09s     Synthesize event
+    t =    82.48s     Wait for com.grahamdeno.promptly to idle
+    t =    88.46s Find the Target Application 'com.grahamdeno.promptly'
+    t =    89.19s Pressing Home button
+    t =   294.91s Open com.grahamdeno.promptly
+    t =   294.92s     Activate com.grahamdeno.promptly
+    t =   296.31s         Wait for com.grahamdeno.promptly to idle
+    t =   309.93s Find the Target Application 'com.grahamdeno.promptly'
+    t =   313.39s Tap Target Application 'com.grahamdeno.promptly'[0.50, 0.88]
+    t =   313.39s     Wait for com.grahamdeno.promptly to idle
+    t =   313.51s     Find the Target Application 'com.grahamdeno.promptly'
+    t =   313.87s     Check for interrupting elements affecting "Pop In" Application
+    t =   314.76s     Synthesize event
+    t =   314.84s         Find the Target Application 'com.grahamdeno.promptly'
+    t =   316.46s         Find the Target Application 'com.grahamdeno.promptly'
+    t =   319.97s         Find the Target Application 'com.grahamdeno.promptly'
+    t =   321.43s     Wait for com.grahamdeno.promptly to idle
+    t =   330.60s Open com.grahamdeno.promptly
+    t =   330.60s     Activate com.grahamdeno.promptly
+    t =   355.98s         Wait for com.grahamdeno.promptly to idle
+    t =   538.50s Tear Down
+Test Case '-[PromptlyFirstUse.FirstUse testVideoInUse]' passed (551.507 seconds).
+Test Suite 'FirstUse' passed at 2026-12-24 11:25:14.540.
+	 Executed 1 test, with 0 failures (0 unexpected) in 551.507 (551.521) seconds
+Test Suite 'PromptlyFirstUse.xctest' passed at 2026-12-24 11:25:14.585.
+	 Executed 1 test, with 0 failures (0 unexpected) in 551.507 (551.576) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 11:25:14.592.
+	 Executed 1 test, with 0 failures (0 unexpected) in 551.507 (551.588) seconds
+2026-12-24 11:25:23.591 xcodebuild[57007:150099] [MT] IDETestOperationsObserverDebug: 573.606 elapsed -- Testing started completed.
+2026-12-24 11:25:23.592 xcodebuild[57007:150099] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 11:25:23.592 xcodebuild[57007:150099] [MT] IDETestOperationsObserverDebug: 573.607 sec, +573.607 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/popin/popin/build/Logs/Test/Test-FirstUse-2026.12.24_11-15-48-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

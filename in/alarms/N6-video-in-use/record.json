@@ -1,0 +1,411 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "alarms",
+  "finished" : true,
+  "journey" : "N6-video-in-use",
+  "pictures" : 24,
+  "seconds" : 537,
+  "steps" : [
+    {
+      "detail" : "Seeded 2",
+      "kind" : "check",
+      "n" : 0,
+      "name" : "calendar seeded",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 40.799999999999997,
+      "file" : "01-hello.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "hello",
+      "note" : "",
+      "t" : 40.799999999999997
+    },
+    {
+      "buttons" : [
+        "Try it — pop the bubble",
+        "Allow calendar access"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "hello",
+      "texts" : [
+        "pop in",
+        "Never miss the start of a meeting",
+        "A real alarm before every call—even in Silent and Focus. Pop the bubble to jump right in.",
+        "Read-only · Stays on this iPhone",
+        "Try it — pop the bubble"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10e732620, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nElement subtree:\n →Button, 0x10e732620, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nP",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Allow calendar access",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 13.77,
+      "file" : "02-ios-asks-calendar.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "ios-asks-calendar",
+      "note" : "",
+      "t" : 54.600000000000001
+    },
+    {
+      "detail" : "Allow Full Access",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "answered the calendar prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 4.2300000000000004,
+      "file" : "03-alarms-why.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "alarms-why",
+      "note" : "",
+      "t" : 58.799999999999997
+    },
+    {
+      "detail" : "Attributes: Button, 0x10e759ef0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow alarms'\nElement subtree:\n →Button, 0x10e759ef0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow alarms'\nPath to element:\n →",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap Allow alarms",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.29,
+      "file" : "04-ios-asks-alarms.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "ios-asks-alarms",
+      "note" : "",
+      "t" : 64.099999999999994
+    },
+    {
+      "detail" : "Allow",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "answered the alarm prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 4.7699999999999996,
+      "file" : "05-ios-asks-notifications.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "ios-asks-notifications",
+      "note" : "",
+      "t" : 68.900000000000006
+    },
+    {
+      "detail" : "Allow",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "answered the notification prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 4.8600000000000003,
+      "file" : "06-which-calendars.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "which-calendars",
+      "note" : "",
+      "t" : 73.700000000000003
+    },
+    {
+      "buttons" : [
+        "Default, 1 of 1 calendars on",
+        "Turn all off",
+        "Calendar alerts: Smart",
+        "Other, 1 of 1 calendars on",
+        "Turn all off",
+        "Birthdays alerts: Smart",
+        "Subscribed Calendars, 1 of 1 calendars on",
+        "Turn all off",
+        "US Holidays alerts: Smart",
+        "Done"
+      ],
+      "kind" : "labels",
+      "n" : 6,
+      "name" : "which-calendars",
+      "texts" : [
+        "Which calendars?",
+        "Choose which calendars Pop In watches.",
+        "Default",
+        "1 of 1 on",
+        "Calendar",
+        "Smart",
+        "Other",
+        "1 of 1 on",
+        "Birthdays",
+        "Smart",
+        "Subscribed Calendars",
+        "1 of 1 on",
+        "US Holidays",
+        "Smart",
+        "Accepted meetings only",
+        "Skip meetings you haven't accepted yet",
+        "Smart rings full screen for video calls and quietly for everything else."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10e5aee20, {{20.0, 760.0}, {362.0, 56.0}}, label: 'Done'\nElement subtree:\n →Button, 0x10e5aee20, {{20.0, 760.0}, {362.0, 56.0}}, label: 'Done'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "can tap Done",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.1100000000000003,
+      "file" : "07-covered.png",
+      "kind" : "shot",
+      "n" : 7,
+      "name" : "covered",
+      "note" : "",
+      "t" : 79.799999999999997
+    },
+    {
+      "buttons" : [
+        "Try it — pop the bubble",
+        "Done"
+      ],
+      "kind" : "labels",
+      "n" : 7,
+      "name" : "covered",
+      "texts" : [
+        "pop in",
+        "You're covered",
+        "Next up: Design review, 11:22 AM. Pop In will ring 1 min before."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10e37bbd0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Done'\nElement subtree:\n →Button, 0x10e37bbd0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Done'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 7,
+      "name" : "can tap Done (covered)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 8.4900000000000002,
+      "file" : "08-home.png",
+      "kind" : "shot",
+      "n" : 8,
+      "name" : "home",
+      "note" : "",
+      "t" : 88.299999999999997
+    },
+    {
+      "buttons" : [
+        "Pop the bubble to join Design review",
+        "Add a reminder",
+        "More",
+        "Settings",
+        "Not going",
+        "Pop while you wait",
+        "New this month, Fireworks, Snowball, and Ornament, Try one free for a day",
+        "Dismiss"
+      ],
+      "kind" : "labels",
+      "n" : 8,
+      "name" : "home",
+      "texts" : [
+        "pop in",
+        "Next · Zoom, Rings 1 min before, Design review",
+        "Next · Zoom",
+        "Rings 1 min before",
+        "Design review",
+        "5, min",
+        "5",
+        "min",
+        "11:22 AM to 11:52 AM",
+        "Tap the bubble to pop it and join.",
+        "Then 11:26 AM ·, Client call",
+        "Then 11:26 AM ·",
+        "Client call",
+        "New this month",
+        "Fireworks, Snowball, and Ornament",
+        "Try one free for a day"
+      ]
+    },
+    {
+      "dt" : 161.16999999999999,
+      "file" : "09-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 9,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:10 AM",
+      "t" : 249.5
+    },
+    {
+      "dt" : 6,
+      "file" : "10-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 10,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:17 AM",
+      "t" : 255.5
+    },
+    {
+      "dt" : 5.46,
+      "file" : "11-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 11,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:23 AM",
+      "t" : 261
+    },
+    {
+      "dt" : 5.6900000000000004,
+      "file" : "12-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 12,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:29 AM",
+      "t" : 266.69999999999999
+    },
+    {
+      "dt" : 5.8300000000000001,
+      "file" : "13-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 13,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:34 AM",
+      "t" : 272.5
+    },
+    {
+      "dt" : 6.0099999999999998,
+      "file" : "14-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 14,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:40 AM",
+      "t" : 278.5
+    },
+    {
+      "dt" : 5.6699999999999999,
+      "file" : "15-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 15,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:46 AM",
+      "t" : 284.19999999999999
+    },
+    {
+      "dt" : 5.5999999999999996,
+      "file" : "16-in-use-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 16,
+      "name" : "in-use-around-ring-time",
+      "note" : "11:20:52 AM",
+      "t" : 289.80000000000001
+    },
+    {
+      "dt" : 20.039999999999999,
+      "file" : "17-opened-while-ringing.png",
+      "kind" : "shot",
+      "n" : 17,
+      "name" : "opened-while-ringing",
+      "note" : "",
+      "t" : 309.80000000000001
+    },
+    {
+      "buttons" : [
+        "Pop the bubble to join Design review",
+        "Not going",
+        "Snooze 2 min"
+      ],
+      "kind" : "labels",
+      "n" : 17,
+      "name" : "opened-while-ringing",
+      "texts" : [
+        "Starts in",
+        "Starts in 1 min",
+        "1",
+        "min",
+        "Design review",
+        "11:22 AM to 11:52 AM · Zoom",
+        "Pop the bubble to join",
+        "Snooze 2 min"
+      ]
+    },
+    {
+      "dt" : 20.670000000000002,
+      "file" : "18-after-pop.png",
+      "kind" : "shot",
+      "n" : 18,
+      "name" : "after-pop",
+      "note" : "",
+      "t" : 330.5
+    },
+    {
+      "dt" : 36.829999999999998,
+      "file" : "19-back-home-next-meeting.png",
+      "kind" : "shot",
+      "n" : 19,
+      "name" : "back-home-next-meeting",
+      "note" : "",
+      "t" : 367.30000000000001
+    },
+    {
+      "dt" : 127.54000000000001,
+      "file" : "20-pop-in-open-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 20,
+      "name" : "pop-in-open-around-ring-time",
+      "note" : "11:24:15 AM",
+      "t" : 494.80000000000001
+    },
+    {
+      "dt" : 8.9100000000000001,
+      "file" : "21-pop-in-open-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 21,
+      "name" : "pop-in-open-around-ring-time",
+      "note" : "11:24:23 AM",
+      "t" : 503.69999999999999
+    },
+    {
+      "dt" : 9.9299999999999997,
+      "file" : "22-pop-in-open-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 22,
+      "name" : "pop-in-open-around-ring-time",
+      "note" : "11:24:32 AM",
+      "t" : 513.70000000000005
+    },
+    {
+      "dt" : 8.8200000000000003,
+      "file" : "23-pop-in-open-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 23,
+      "name" : "pop-in-open-around-ring-time",
+      "note" : "11:24:42 AM",
+      "t" : 522.5
+    },
+    {
+      "dt" : 8.6699999999999999,
+      "file" : "24-pop-in-open-around-ring-time.png",
+      "kind" : "shot",
+      "n" : 24,
+      "name" : "pop-in-open-around-ring-time",
+      "note" : "11:24:51 AM",
+      "t" : 531.20000000000005
+    }
+  ]
+}

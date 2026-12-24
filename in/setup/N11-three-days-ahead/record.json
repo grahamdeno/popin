@@ -1,0 +1,337 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "setup",
+  "finished" : true,
+  "journey" : "N11-three-days-ahead",
+  "pictures" : 9,
+  "seconds" : 277,
+  "steps" : [
+    {
+      "detail" : "Seeded 1",
+      "kind" : "check",
+      "n" : 0,
+      "name" : "calendar seeded",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 66.069999999999993,
+      "file" : "01-hello.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "hello",
+      "note" : "",
+      "t" : 66.099999999999994
+    },
+    {
+      "buttons" : [
+        "Try it — pop the bubble",
+        "Allow calendar access"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "hello",
+      "texts" : [
+        "pop in",
+        "Never miss the start of a meeting",
+        "A real alarm before every call—even in Silent and Focus. Pop the bubble to jump right in.",
+        "Read-only · Stays on this iPhone",
+        "Try it — pop the bubble"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10233a240, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nElement subtree:\n →Button, 0x10233a240, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nP",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Allow calendar access",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 15.59,
+      "file" : "02-ios-asks-calendar.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "ios-asks-calendar",
+      "note" : "",
+      "t" : 81.700000000000003
+    },
+    {
+      "detail" : "Allow Full Access",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "answered the calendar prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 4.7300000000000004,
+      "file" : "03-alarms-why.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "alarms-why",
+      "note" : "",
+      "t" : 86.400000000000006
+    },
+    {
+      "detail" : "Attributes: Button, 0x10215a110, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow alarms'\nElement subtree:\n →Button, 0x10215a110, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow alarms'\nPath to element:\n →",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap Allow alarms",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.3499999999999996,
+      "file" : "04-ios-asks-alarms.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "ios-asks-alarms",
+      "note" : "",
+      "t" : 91.700000000000003
+    },
+    {
+      "detail" : "Allow",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "answered the alarm prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 4.6900000000000004,
+      "file" : "05-ios-asks-notifications.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "ios-asks-notifications",
+      "note" : "",
+      "t" : 96.400000000000006
+    },
+    {
+      "detail" : "Allow",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "answered the notification prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 4.9699999999999998,
+      "file" : "06-which-calendars.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "which-calendars",
+      "note" : "",
+      "t" : 101.40000000000001
+    },
+    {
+      "buttons" : [
+        "Default, 1 of 1 calendars on",
+        "Turn all off",
+        "Calendar alerts: Smart",
+        "Other, 1 of 1 calendars on",
+        "Turn all off",
+        "Birthdays alerts: Smart",
+        "Subscribed Calendars, 1 of 1 calendars on",
+        "Turn all off",
+        "US Holidays alerts: Smart",
+        "Done"
+      ],
+      "kind" : "labels",
+      "n" : 6,
+      "name" : "which-calendars",
+      "texts" : [
+        "Which calendars?",
+        "Choose which calendars Pop In watches.",
+        "Default",
+        "1 of 1 on",
+        "Calendar",
+        "Smart",
+        "Other",
+        "1 of 1 on",
+        "Birthdays",
+        "Smart",
+        "Subscribed Calendars",
+        "1 of 1 on",
+        "US Holidays",
+        "Smart",
+        "Accepted meetings only",
+        "Skip meetings you haven't accepted yet",
+        "Smart rings full screen for video calls and quietly for everything else."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10217f900, {{20.0, 760.0}, {362.0, 56.0}}, label: 'Done'\nElement subtree:\n →Button, 0x10217f900, {{20.0, 760.0}, {362.0, 56.0}}, label: 'Done'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "can tap Done",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.2400000000000002,
+      "file" : "07-covered.png",
+      "kind" : "shot",
+      "n" : 7,
+      "name" : "covered",
+      "note" : "",
+      "t" : 107.59999999999999
+    },
+    {
+      "buttons" : [
+        "Try it — pop the bubble",
+        "Done",
+        "Try a pop"
+      ],
+      "kind" : "labels",
+      "n" : 7,
+      "name" : "covered",
+      "texts" : [
+        "pop in",
+        "You're all set",
+        "Nothing in the next two days. Want to see what a meeting feels like?"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x102484760, {{38.0, 696.0}, {326.0, 56.0}}, label: 'Done'\nElement subtree:\n →Button, 0x102484760, {{38.0, 696.0}, {326.0, 56.0}}, label: 'Done'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 7,
+      "name" : "can tap Done (covered)",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 8.7200000000000006,
+      "file" : "08-home.png",
+      "kind" : "shot",
+      "n" : 8,
+      "name" : "home",
+      "note" : "",
+      "t" : 116.40000000000001
+    },
+    {
+      "buttons" : [
+        "Pop for fun",
+        "Add a reminder",
+        "More",
+        "Settings",
+        "Pop for fun",
+        "Add a reminder",
+        "New this month, Fireworks, Snowball, and Ornament, Try one free for a day",
+        "Dismiss"
+      ],
+      "kind" : "labels",
+      "n" : 8,
+      "name" : "home",
+      "texts" : [
+        "pop in",
+        "Next 48 hours",
+        "Clear skies",
+        "No meetings in the next 48 hours.",
+        "Your bubble rises again before the next one.",
+        "New this month",
+        "Fireworks, Snowball, and Ornament",
+        "Try one free for a day"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x1023c8cb0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x1023c8cb0, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 8,
+      "name" : "can tap Settings",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 154.69999999999999,
+      "file" : "09-alarm-check.png",
+      "kind" : "shot",
+      "n" : 9,
+      "name" : "alarm-check",
+      "note" : "",
+      "t" : 271.10000000000002
+    },
+    {
+      "buttons" : [
+        "Done",
+        "Pop In Pro, Unicorn mode, more sounds, desk mode, $6.99, one-time purchase",
+        "Calendars, All 3",
+        "Ring before, 1 min",
+        "Early alarm, Off",
+        "Work hours, Off",
+        "Test the alarm, Rings in 20 seconds, the same way a meeting would",
+        "Sound, Popcorn",
+        "System",
+        "Light",
+        "Dark",
+        "Theme, Bubblegum",
+        "Pop sound, Pop",
+        "Help and support",
+        "Privacy",
+        "Ring in 20 s",
+        "Card, then ring",
+        "Bubble",
+        "Steady ball"
+      ],
+      "kind" : "labels",
+      "n" : 9,
+      "name" : "alarm-check",
+      "texts" : [
+        "Settings",
+        "Pop In Pro",
+        "Unicorn mode, more sounds, desk mode",
+        "$6.99, one-time purchase",
+        "Meetings",
+        "Calendars",
+        "All 3",
+        "Ring before",
+        "1 min",
+        "Early alarm",
+        "Off",
+        "Work hours",
+        "Off",
+        "Apple Reminders",
+        "Ring for reminders with a time",
+        "Video calls ring full screen. Other events get a quiet notification.",
+        "Alarm",
+        "Test the alarm",
+        "Rings in 20 seconds, the same way a meeting would",
+        "Sound",
+        "Popcorn",
+        "Lock Screen countdown",
+        "The bubble on your Lock Screen before it rings",
+        "Heads-up buzzes",
+        "One buzz at 5 and at 2 minutes, even when locked",
+        "Look",
+        "Appearance",
+        "Theme",
+        "Bubblegum",
+        "Pop sound",
+        "Pop",
+        "Buzz as it gets close",
+        "Builds over the last ten minutes while Pop In is open",
+        "Keep screen on",
+        "Pro",
+        "Like a desk clock while Pop In is open",
+        "Help",
+        "Help and support",
+        "Privacy",
+        "Diagnostics",
+        "1 alarm set. Next rings at 12\/27\/26, 11:13 AM.",
+        "pop in",
+        "Reads your calendar. Never changes it.\nNothing leaves your phone.",
+        "Version 1.2"
+      ]
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 9,
+      "name" : "one alarm is set",
+      "ok" : true,
+      "severity" : 0
+    }
+  ]
+}
