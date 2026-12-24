@@ -1,0 +1,88 @@
+name: grok-first-use-audit
+on:
+  push:
+    branches: [audit/grok-first-use]
+
+jobs:
+  audit:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - config: iphone-standard
+            pattern: "iPhone 17 Pro$|iPhone 17 Pro \\(|iPhone 16 Pro \\("
+            text: ""
+            suite: full
+          - config: iphone-small
+            pattern: "iPhone SE|iPhone 16e|iPhone 17e"
+            text: ""
+            suite: j1to3
+          - config: iphone-xxxl
+            pattern: "iPhone 17 Pro$|iPhone 17 Pro \\(|iPhone 16 Pro \\("
+            text: UICTContentSizeCategoryAccessibilityExtraExtraExtraLarge
+            suite: j1to3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 26
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+
+      - name: Generate project and boot simulator
+        run: |
+          brew install xcodegen && xcodegen generate
+          LINE=$(xcrun simctl list devices available | grep -E "${{ matrix.pattern }}" | head -1)
+          [ -z "$LINE" ] && LINE=$(xcrun simctl list devices available | grep "iPhone" | head -1)
+          SIM=$(echo "$LINE" | grep -Eo '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          echo "Using: $LINE"
+          echo "SIM=$SIM" >> $GITHUB_ENV
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl ui "$SIM" appearance light
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+
+      - name: Build Release for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing             -project Promptly.xcodeproj             -scheme Screenshots             -configuration Release             -destination "id=$SIM"             -derivedDataPath build             CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { tail -80 build.log; exit 1; }
+          tail -10 build.log
+
+      - name: Run fresh-install first-use journeys
+        env:
+          TEST_RUNNER_GROK_AUDIT_OUT: ${{ github.workspace }}/grok-audit-out
+          TEST_RUNNER_GROK_AUDIT_CONFIG: ${{ matrix.config }}
+          TEST_RUNNER_GROK_AUDIT_TEXT: ${{ matrix.text }}
+        run: |
+          mkdir -p grok-audit-out
+          # Grant Calendar access ONLY to the UI test runner so it can seed simulator Calendar events
+          xcrun simctl privacy "$SIM" grant calendar com.grahamdeno.promptly.uitests.xctrunner || true
+
+          if [ "${{ matrix.suite }}" = "full" ]; then
+            TESTS="test01_J1_J2a_J3a_AllAllowed_Empty test02_J2b_AllRefused test03_J2c_CalAllowed_AlarmsRefused test04_J2d_CalRefused_AlarmsAllowed test05_J3b_NormalWorkingDay test06_J4_J5_J6_J7_FullWalk"
+          else
+            TESTS="test01_J1_J2a_J3a_AllAllowed_Empty test02_J2b_AllRefused test05_J3b_NormalWorkingDay"
+          fi
+
+          for T in $TESTS; do
+            echo "=== Running $T (fresh install) ==="
+            xcrun simctl uninstall "$SIM" com.grahamdeno.promptly || true
+            xcrun simctl privacy "$SIM" reset all com.grahamdeno.promptly || true
+            xcodebuild test-without-building               -project Promptly.xcodeproj               -scheme Screenshots               -configuration Release               -destination "id=$SIM"               -only-testing:PromptlyUITests/GrokFirstUseAuditTests/$T               -derivedDataPath build               CODE_SIGNING_ALLOWED=NO > "test-$T.log" 2>&1 || {
+                echo "::warning::$T exited non-zero"
+                grep -E "error:|Test Case .* failed|Assertion|SHOT:|VISIBLE|System alert|MISSING|Journey 4" "test-$T.log" | tail -40 || true
+              }
+            mkdir -p "grok-audit-out/${{ matrix.config }}/$T"
+            cp "test-$T.log" "grok-audit-out/${{ matrix.config }}/$T/xcodebuild.log" 2>/dev/null || true
+          done
+          find grok-audit-out -type f | sort
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grok-first-use-${{ matrix.config }}
+          path: grok-audit-out
+          retention-days: 7
