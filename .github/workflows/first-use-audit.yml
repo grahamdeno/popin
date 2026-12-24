@@ -71,3 +71,25 @@ jobs:
           name: first-use-${{ matrix.name }}
           path: out
           retention-days: 30
+  # The pictures go on their own branch, small, because the reviewing session can read branches but not artifacts.
+  results:
+    needs: walk
+    if: always() && needs.walk.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: in
+          pattern: first-use-*
+          merge-multiple: true
+      - run: |
+          sudo apt-get install -y -q ffmpeg imagemagick >/dev/null
+          find in -name '*.png' -print0 | xargs -0 -P 4 -I{} sh -c 'mkdir -p "out/$(dirname "{}")"; convert "{}" -resize 600x -quality 85 "out/${1%.png}.jpg"' _ {}
+          find in -name '*.json' -o -name '*.log' | while read -r f; do mkdir -p "out/$(dirname "$f")"; cp "$f" "out/$f"; done
+          for v in in/*.mp4; do ffmpeg -loglevel error -y -i "$v" -vf "fps=8,scale=400:-2" -crf 30 "out/$v" || true; done
+          cd out && git init -q -b "audit-results/${{ github.run_id }}" && git add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "First-use walk of ${GITHUB_SHA::7}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "audit-results/${{ github.run_id }}"
