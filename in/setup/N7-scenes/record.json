@@ -1,0 +1,120 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "setup",
+  "finished" : true,
+  "journey" : "N7-scenes",
+  "pictures" : 12,
+  "seconds" : 326,
+  "steps" : [
+    {
+      "dt" : 50.670000000000002,
+      "file" : "01-home.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "home",
+      "note" : "",
+      "t" : 50.700000000000003
+    },
+    {
+      "dt" : 25.149999999999999,
+      "file" : "02-far.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "far",
+      "note" : "",
+      "t" : 75.799999999999997
+    },
+    {
+      "dt" : 31.859999999999999,
+      "file" : "03-now.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "now",
+      "note" : "",
+      "t" : 107.7
+    },
+    {
+      "dt" : 28.07,
+      "file" : "04-late.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "late",
+      "note" : "",
+      "t" : 135.80000000000001
+    },
+    {
+      "dt" : 24.489999999999998,
+      "file" : "05-clash.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "clash",
+      "note" : "",
+      "t" : 160.19999999999999
+    },
+    {
+      "dt" : 22.100000000000001,
+      "file" : "06-missed.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "missed",
+      "note" : "",
+      "t" : 182.30000000000001
+    },
+    {
+      "dt" : 25.629999999999999,
+      "file" : "07-paused.png",
+      "kind" : "shot",
+      "n" : 7,
+      "name" : "paused",
+      "note" : "",
+      "t" : 208
+    },
+    {
+      "dt" : 22.940000000000001,
+      "file" : "08-outside.png",
+      "kind" : "shot",
+      "n" : 8,
+      "name" : "outside",
+      "note" : "",
+      "t" : 230.90000000000001
+    },
+    {
+      "dt" : 21.030000000000001,
+      "file" : "09-reminder.png",
+      "kind" : "shot",
+      "n" : 9,
+      "name" : "reminder",
+      "note" : "",
+      "t" : 251.90000000000001
+    },
+    {
+      "dt" : 21.59,
+      "file" : "10-empty.png",
+      "kind" : "shot",
+      "n" : 10,
+      "name" : "empty",
+      "note" : "",
+      "t" : 273.5
+    },
+    {
+      "dt" : 24.530000000000001,
+      "file" : "11-settings.png",
+      "kind" : "shot",
+      "n" : 11,
+      "name" : "settings",
+      "note" : "",
+      "t" : 298.10000000000002
+    },
+    {
+      "dt" : 27.879999999999999,
+      "file" : "12-pro.png",
+      "kind" : "shot",
+      "n" : 12,
+      "name" : "pro",
+      "note" : "",
+      "t" : 325.89999999999998
+    }
+  ]
+}

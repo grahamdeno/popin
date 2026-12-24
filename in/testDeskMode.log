@@ -1,0 +1,68 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Promptly.xcodeproj -scheme FirstUse -configuration Release -destination id=E3F9CE40-BF5B-4937-B890-012B8DAEBB96 -derivedDataPath build "-only-testing:PromptlyFirstUse/FirstUse/testDeskMode" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-24 06:36:36.416632+0000 PromptlyFirstUse-Runner[42181:109618] [Default] Running tests...
+2026-12-24 06:36:36.521365+0000 PromptlyFirstUse-Runner[42181:109618] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 06:36:45.135.
+Test Suite 'PromptlyFirstUse.xctest' started at 2026-12-24 06:36:45.136.
+Test Suite 'FirstUse' started at 2026-12-24 06:36:45.136.
+Test Case '-[PromptlyFirstUse.FirstUse testDeskMode]' started.
+    t =     0.00s Start Test at 2026-12-24 06:36:45.139
+    t =     0.05s Set Up
+    t =     0.07s Terminate com.grahamdeno.promptly:0
+    t =     0.07s Open com.grahamdeno.promptly
+    t =     0.07s     Launch com.grahamdeno.promptly
+2026-12-24 06:36:47.075 xcodebuild[41591:108005] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 06:36:47.075 xcodebuild[41591:108005] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    15.46s         Setting up automation session
+    t =    20.16s         Wait for com.grahamdeno.promptly to idle
+    t =    23.61s Setting device orientation to Landscape Left
+    t =    23.64s     Device orientation changed to Landscape Left
+    t =    24.24s     Interface orientation changed to Landscape Right
+    t =    24.84s     Wait for com.grahamdeno.promptly to idle
+    t =    25.00s     Wait for com.apple.springboard to idle
+    t =    29.87s Waiting 4.0s for "Desk mode" Button to exist
+    t =    30.91s     Checking `Expect predicate `existsNoRetry == 1` for object "Desk mode" Button`
+    t =    30.91s         Checking existence of `"Desk mode" Button`
+    t =    31.30s Requesting snapshot of accessibility hierarchy for app with pid 43010
+    t =    31.65s Find: Descendants matching type Button
+    t =    31.66s Find: Elements matching predicate '"Desk mode" IN identifiers'
+    t =    34.57s Requesting snapshot of accessibility hierarchy for app with pid 43010
+    t =    34.84s Find: Descendants matching type Button
+    t =    34.84s Find: Elements matching predicate '"Desk mode" IN identifiers'
+    t =    34.85s Requesting snapshot of accessibility hierarchy for app with pid 43010
+    t =    35.17s Find: Descendants matching type Button
+    t =    35.17s Requesting snapshot of accessibility hierarchy for app with pid 43010
+    t =    36.89s Checking existence of `"Desk mode" Button`
+    t =    37.09s Find the "Desk mode" Button
+    t =    37.57s Find the "Desk mode" Button
+    t =    38.90s Tap "Desk mode" Button
+    t =    38.90s     Wait for com.grahamdeno.promptly to idle
+    t =    38.92s     Find the "Desk mode" Button
+    t =    40.07s     Check for interrupting elements affecting "Desk mode" Button
+    t =    40.82s         Wait for com.apple.springboard to idle
+    t =    41.05s     Synthesize event
+    t =    42.29s     Wait for com.grahamdeno.promptly to idle
+    t =    46.89s Checking existence of `"Unlock Pro" Button`
+    t =    47.62s Tear Down
+Test Case '-[PromptlyFirstUse.FirstUse testDeskMode]' passed (60.836 seconds).
+Test Suite 'FirstUse' passed at 2026-12-24 06:37:45.975.
+	 Executed 1 test, with 0 failures (0 unexpected) in 60.836 (60.839) seconds
+Test Suite 'PromptlyFirstUse.xctest' passed at 2026-12-24 06:37:45.977.
+	 Executed 1 test, with 0 failures (0 unexpected) in 60.836 (60.841) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 06:37:45.978.
+	 Executed 1 test, with 0 failures (0 unexpected) in 60.836 (60.843) seconds
+2026-12-24 06:37:53.506 xcodebuild[41591:108005] [MT] IDETestOperationsObserverDebug: 84.973 elapsed -- Testing started completed.
+2026-12-24 06:37:53.506 xcodebuild[41591:108005] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 06:37:53.512 xcodebuild[41591:108005] [MT] IDETestOperationsObserverDebug: 84.978 sec, +84.978 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/popin/popin/build/Logs/Test/Test-FirstUse-2026.12.24_06-36-27-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

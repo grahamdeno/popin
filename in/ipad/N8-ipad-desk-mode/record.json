@@ -1,0 +1,46 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "ipad",
+  "finished" : true,
+  "journey" : "N8-ipad-desk-mode",
+  "pictures" : 2,
+  "seconds" : 48,
+  "steps" : [
+    {
+      "dt" : 29.800000000000001,
+      "file" : "01-ipad-home.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "ipad-home",
+      "note" : "",
+      "t" : 29.800000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x10c832430, {{1235.5, 88.0}, {116.5, 36.0}}, label: 'Desk mode'\nElement subtree:\n →Button, 0x10c832430, {{1235.5, 88.0}, {116.5, 36.0}}, label: 'Desk mode'\n    Image, 0x10c832f70,",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Desk mode",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 17.030000000000001,
+      "file" : "02-desk-mode-tapped.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "desk-mode-tapped",
+      "note" : "",
+      "t" : 46.799999999999997
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "tapping Desk mode shows something",
+      "ok" : false,
+      "severity" : 3
+    }
+  ]
+}

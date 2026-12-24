@@ -1,0 +1,301 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "setup",
+  "finished" : true,
+  "journey" : "N3-empty-calendar",
+  "pictures" : 13,
+  "seconds" : 483,
+  "steps" : [
+    {
+      "detail" : "Seeded 0",
+      "kind" : "check",
+      "n" : 0,
+      "name" : "calendar seeded",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 112,
+      "file" : "01-hello.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "hello",
+      "note" : "",
+      "t" : 112
+    },
+    {
+      "buttons" : [
+        "Try it — pop the bubble",
+        "Allow calendar access"
+      ],
+      "kind" : "labels",
+      "n" : 1,
+      "name" : "hello",
+      "texts" : [
+        "pop in",
+        "Never miss the start of a meeting",
+        "A real alarm before every call—even in Silent and Focus. Pop the bubble to jump right in.",
+        "Read-only · Stays on this iPhone",
+        "Try it — pop the bubble"
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10c739530, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nElement subtree:\n →Button, 0x10c739530, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow calendar access'\nP",
+      "kind" : "check",
+      "n" : 1,
+      "name" : "can tap Allow calendar access",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 16.960000000000001,
+      "file" : "02-ios-asks-calendar.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "ios-asks-calendar",
+      "note" : "",
+      "t" : 129
+    },
+    {
+      "detail" : "Allow Full Access",
+      "kind" : "check",
+      "n" : 2,
+      "name" : "answered the calendar prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.4299999999999997,
+      "file" : "03-alarms-why.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "alarms-why",
+      "note" : "",
+      "t" : 134.40000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x10c55b7e0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow alarms'\nElement subtree:\n →Button, 0x10c55b7e0, {{38.0, 754.0}, {326.0, 56.0}}, label: 'Allow alarms'\nPath to element:\n →",
+      "kind" : "check",
+      "n" : 3,
+      "name" : "can tap Allow alarms",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.0099999999999998,
+      "file" : "04-ios-asks-alarms.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "ios-asks-alarms",
+      "note" : "",
+      "t" : 140.40000000000001
+    },
+    {
+      "detail" : "Allow",
+      "kind" : "check",
+      "n" : 4,
+      "name" : "answered the alarm prompt",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 5.4900000000000002,
+      "file" : "05-which-calendars.png",
+      "kind" : "shot",
+      "n" : 5,
+      "name" : "which-calendars",
+      "note" : "",
+      "t" : 145.90000000000001
+    },
+    {
+      "buttons" : [
+        "Default, 1 of 1 calendars on",
+        "Turn all off",
+        "Calendar alerts: Smart",
+        "Other, 1 of 1 calendars on",
+        "Turn all off",
+        "Birthdays alerts: Smart",
+        "Subscribed Calendars, 1 of 1 calendars on",
+        "Turn all off",
+        "US Holidays alerts: Smart",
+        "Done"
+      ],
+      "kind" : "labels",
+      "n" : 5,
+      "name" : "which-calendars",
+      "texts" : [
+        "Which calendars?",
+        "Choose which calendars Pop In watches.",
+        "Default",
+        "1 of 1 on",
+        "Calendar",
+        "Smart",
+        "Other",
+        "1 of 1 on",
+        "Birthdays",
+        "Smart",
+        "Subscribed Calendars",
+        "1 of 1 on",
+        "US Holidays",
+        "Smart",
+        "Accepted meetings only",
+        "Skip meetings you haven't accepted yet",
+        "Smart rings full screen for video calls and quietly for everything else."
+      ]
+    },
+    {
+      "detail" : "Attributes: Button, 0x10c57e820, {{20.0, 760.0}, {362.0, 56.0}}, label: 'Done'\nElement subtree:\n →Button, 0x10c57e820, {{20.0, 760.0}, {362.0, 56.0}}, label: 'Done'\nPath to element:\n →Application, 0x1",
+      "kind" : "check",
+      "n" : 5,
+      "name" : "can tap Done",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 6.8300000000000001,
+      "file" : "06-covered.png",
+      "kind" : "shot",
+      "n" : 6,
+      "name" : "covered",
+      "note" : "",
+      "t" : 152.69999999999999
+    },
+    {
+      "buttons" : [
+        "Try it — pop the bubble",
+        "Done",
+        "Try a pop"
+      ],
+      "kind" : "labels",
+      "n" : 6,
+      "name" : "covered",
+      "texts" : [
+        "pop in",
+        "You're all set",
+        "Nothing in the next two days. Want to see what a meeting feels like?"
+      ]
+    },
+    {
+      "detail" : "",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "no notification prompt has appeared",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "detail" : "Attributes: Button, 0x10c64a6c0, {{38.0, 762.0}, {326.0, 48.0}}, label: 'Try a pop'\nElement subtree:\n →Button, 0x10c64a6c0, {{38.0, 762.0}, {326.0, 48.0}}, label: 'Try a pop'\nPath to element:\n →Applic",
+      "kind" : "check",
+      "n" : 6,
+      "name" : "can tap Try a pop",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 29.280000000000001,
+      "file" : "07-practice.png",
+      "kind" : "shot",
+      "n" : 7,
+      "name" : "practice",
+      "note" : "",
+      "t" : 182
+    },
+    {
+      "dt" : 16.420000000000002,
+      "file" : "08-practice-popped.png",
+      "kind" : "shot",
+      "n" : 8,
+      "name" : "practice-popped",
+      "note" : "",
+      "t" : 198.40000000000001
+    },
+    {
+      "dt" : 8.5999999999999996,
+      "file" : "09-home-empty.png",
+      "kind" : "shot",
+      "n" : 9,
+      "name" : "home-empty",
+      "note" : "",
+      "t" : 207
+    },
+    {
+      "buttons" : [
+        "Pop for fun",
+        "Add a reminder",
+        "More",
+        "Settings",
+        "Pop for fun",
+        "Add a reminder",
+        "New this month, Fireworks, Snowball, and Ornament, Try one free for a day",
+        "Dismiss"
+      ],
+      "kind" : "labels",
+      "n" : 9,
+      "name" : "home-empty",
+      "texts" : [
+        "pop in",
+        "Next 48 hours",
+        "Clear skies",
+        "No meetings in the next 48 hours.",
+        "Your bubble rises again before the next one.",
+        "New this month",
+        "Fireworks, Snowball, and Ornament",
+        "Try one free for a day"
+      ]
+    },
+    {
+      "dt" : 46.799999999999997,
+      "file" : "10-empty-bubble-tapped.png",
+      "kind" : "shot",
+      "n" : 10,
+      "name" : "empty-bubble-tapped",
+      "note" : "",
+      "t" : 253.80000000000001
+    },
+    {
+      "detail" : "Attributes: Button, 0x10c7aed70, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-settings', label: 'Settings'\nElement subtree:\n →Button, 0x10c7aed70, {{334.0, 70.0}, {44.0, 44.0}}, identifier: 'home-",
+      "kind" : "check",
+      "n" : 10,
+      "name" : "can tap Settings",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 168.34999999999999,
+      "file" : "11-settings.png",
+      "kind" : "shot",
+      "n" : 11,
+      "name" : "settings",
+      "note" : "",
+      "t" : 422.19999999999999
+    },
+    {
+      "dt" : 8.4900000000000002,
+      "file" : "12-settings-2.png",
+      "kind" : "shot",
+      "n" : 12,
+      "name" : "settings-2",
+      "note" : "",
+      "t" : 430.69999999999999
+    },
+    {
+      "detail" : "Attributes: Button, 0x10c5fdd20, {{17.5, 192.0}, {367.0, 76.0}}, label: 'Pop In Pro, Unicorn mode, more sounds, desk mode, $6.99, one-time purchase'\nElement subtree:\n →Button, 0x10c5fdd20, {{17.5, 192",
+      "kind" : "check",
+      "n" : 12,
+      "name" : "can tap Pop In Pro",
+      "ok" : true,
+      "severity" : 0
+    },
+    {
+      "dt" : 52.18,
+      "file" : "13-pro.png",
+      "kind" : "shot",
+      "n" : 13,
+      "name" : "pro",
+      "note" : "",
+      "t" : 482.80000000000001
+    }
+  ]
+}
