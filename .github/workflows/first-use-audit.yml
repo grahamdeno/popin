@@ -17,12 +17,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: setup
+          - name: dark
             pattern: "iPhone 17 Pro \\(|iPhone 17 \\(|iPhone 16 Pro \\("
-            tests: "testDeniedBoth testDeniedAlarms testNotificationsRefused testThreeDaysAhead"
-          - name: alarms
+            looks: "dark large"
+            tests: "testScenes testBubbleTap"
+          - name: bigtext
             pattern: "iPhone 17 Pro \\(|iPhone 17 \\(|iPhone 16 Pro \\("
-            tests: "testNoLink testNoLinkOpen testVideoInUse"
+            looks: "light accessibility-extra-extra-extra-large"
+            tests: "testScenes testBubbleTap"
     steps:
       - uses: actions/checkout@v4
       - name: Project and simulator
@@ -48,6 +50,7 @@ jobs:
         run: |
           P=build/Build/Products/Release-iphonesimulator
           mkdir -p out
+          set -- ${{ matrix.looks }}; xcrun simctl ui "$SIM" appearance $1; xcrun simctl ui "$SIM" content_size $2
           for t in ${{ matrix.tests }}; do
             for b in com.grahamdeno.promptly com.grahamdeno.audit.seeder; do
               xcrun simctl uninstall "$SIM" $b || true

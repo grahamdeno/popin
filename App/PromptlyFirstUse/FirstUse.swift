@@ -253,6 +253,19 @@ final class FirstUse: XCTestCase {
         a.check("tapping Desk mode shows something", a.app.buttons["Unlock Pro"].exists, severity: 3)
     }
 
+    /// The bubble below Home's words answers a tap, at this run's text size.
+    func testBubbleTap() {
+        let a = Audit("N12-bubble-tap"); defer { a.finish() }
+        for scene in ["empty", "home"] {
+            a.launch(scene, free: true, settle: 2)
+            a.shot(scene + "-before")
+            a.tapAt(0.5, scene == "empty" ? 0.86 : 0.8)
+            a.pause(1)
+            a.shot(scene + "-tapped")
+            a.labels(scene + "-tapped")
+        }
+    }
+
     /// Home's states side by side, in demo mode (free version), light then the run's text size.
     func testScenes() {
         let a = Audit("N7-scenes"); defer { a.finish() }
