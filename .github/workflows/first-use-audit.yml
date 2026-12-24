@@ -1,0 +1,14 @@
+name: first-use-audit
+# Walks Pop In as a brand-new user, with real permission prompts and a real (simulator) calendar. Audit branch only;
+# uploads and deploys nothing.
+on:
+  push:
+    branches: ["audit/first-use-*"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - run: ls -d /Applications/Xcode_26*; xcrun simctl list devices available | grep -E "iPhone|iOS"
