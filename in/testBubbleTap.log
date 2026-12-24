@@ -1,0 +1,66 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Promptly.xcodeproj -scheme FirstUse -configuration Release -destination id=CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2 -derivedDataPath build "-only-testing:PromptlyFirstUse/FirstUse/testBubbleTap" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-24 13:51:25.724106+0000 PromptlyFirstUse-Runner[64437:167549] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 13:51:35.520.
+Test Suite 'PromptlyFirstUse.xctest' started at 2026-12-24 13:51:35.529.
+Test Suite 'FirstUse' started at 2026-12-24 13:51:35.530.
+Test Case '-[PromptlyFirstUse.FirstUse testBubbleTap]' started.
+    t =     0.31s Start Test at 2026-12-24 13:51:35.844
+    t =     0.36s Set Up
+    t =     0.42s Terminate com.grahamdeno.promptly:0
+    t =     0.44s Open com.grahamdeno.promptly
+    t =     0.44s     Launch com.grahamdeno.promptly
+2026-12-24 13:51:37.644 xcodebuild[63085:163801] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 13:51:37.644 xcodebuild[63085:163801] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    18.81s         Setting up automation session
+    t =    24.69s         Wait for com.grahamdeno.promptly to idle
+    t =    32.11s Tap Target Application 'com.grahamdeno.promptly'[0.50, 0.86]
+    t =    32.12s     Wait for com.grahamdeno.promptly to idle
+    t =    32.14s     Find the Target Application 'com.grahamdeno.promptly'
+    t =    33.72s     Check for interrupting elements affecting "Pop In" Application
+    t =    34.07s     Synthesize event
+    t =    34.08s         Find the Target Application 'com.grahamdeno.promptly'
+    t =    34.27s         Find the Target Application 'com.grahamdeno.promptly'
+    t =    34.46s         Find the Target Application 'com.grahamdeno.promptly'
+    t =    35.02s     Wait for com.grahamdeno.promptly to idle
+    t =    37.16s Find the Target Application 'com.grahamdeno.promptly'
+    t =    37.59s Terminate com.grahamdeno.promptly:64959
+    t =    38.60s Open com.grahamdeno.promptly
+    t =    38.60s     Launch com.grahamdeno.promptly
+2026-12-24 13:52:14.596 xcodebuild[63085:163801] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 13:52:14.596 xcodebuild[63085:163801] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    41.40s         Setting up automation session
+    t =    49.00s         Wait for com.grahamdeno.promptly to idle
+    t =    57.94s Tap Target Application 'com.grahamdeno.promptly'[0.50, 0.80]
+    t =    57.94s     Wait for com.grahamdeno.promptly to idle
+    t =    58.22s     Find the Target Application 'com.grahamdeno.promptly'
+    t =    59.38s     Check for interrupting elements affecting "Pop In" Application
+    t =    60.86s     Synthesize event
+    t =    61.09s         Find the Target Application 'com.grahamdeno.promptly'
+    t =    61.66s         Find the Target Application 'com.grahamdeno.promptly'
+    t =    62.46s         Find the Target Application 'com.grahamdeno.promptly'
+    t =    63.22s     Wait for com.grahamdeno.promptly to idle
+    t =    66.92s Find the Target Application 'com.grahamdeno.promptly'
+    t =    67.21s Tear Down
+Test Case '-[PromptlyFirstUse.FirstUse testBubbleTap]' passed (71.455 seconds).
+Test Suite 'FirstUse' passed at 2026-12-24 13:52:47.299.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.455 (71.768) seconds
+Test Suite 'PromptlyFirstUse.xctest' passed at 2026-12-24 13:52:47.301.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.455 (71.772) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 13:52:47.303.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.455 (71.782) seconds
+2026-12-24 13:52:49.664 xcodebuild[63085:163801] [MT] IDETestOperationsObserverDebug: 101.426 elapsed -- Testing started completed.
+2026-12-24 13:52:49.667 xcodebuild[63085:163801] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 13:52:49.667 xcodebuild[63085:163801] [MT] IDETestOperationsObserverDebug: 101.426 sec, +101.426 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/popin/popin/build/Logs/Test/Test-FirstUse-2026.12.24_13-51-03-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,96 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "dark",
+  "finished" : true,
+  "journey" : "N12-bubble-tap",
+  "pictures" : 4,
+  "seconds" : 67,
+  "steps" : [
+    {
+      "dt" : 31.719999999999999,
+      "file" : "01-empty-before.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "empty-before",
+      "note" : "",
+      "t" : 31.699999999999999
+    },
+    {
+      "dt" : 5.0599999999999996,
+      "file" : "02-empty-tapped.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "empty-tapped",
+      "note" : "",
+      "t" : 36.799999999999997
+    },
+    {
+      "buttons" : [
+        "Pop for fun",
+        "Add a reminder",
+        "More",
+        "Settings",
+        "Try a pop",
+        "Add a reminder"
+      ],
+      "kind" : "labels",
+      "n" : 2,
+      "name" : "empty-tapped",
+      "texts" : [
+        "pop in",
+        "Next 48 hours",
+        "Clear skies",
+        "No meetings in the next 48 hours.",
+        "Your bubble rises again before the next one."
+      ]
+    },
+    {
+      "dt" : 20.77,
+      "file" : "03-home-before.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "home-before",
+      "note" : "",
+      "t" : 57.600000000000001
+    },
+    {
+      "dt" : 8.9900000000000002,
+      "file" : "04-home-tapped.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "home-tapped",
+      "note" : "",
+      "t" : 66.5
+    },
+    {
+      "buttons" : [
+        "Pop the bubble to join Team standup",
+        "Add a reminder",
+        "More",
+        "Settings",
+        "Not going",
+        "Undo"
+      ],
+      "kind" : "labels",
+      "n" : 4,
+      "name" : "home-tapped",
+      "texts" : [
+        "pop in",
+        "Next · Teams, Rings 2 min before, Team standup",
+        "Next · Teams",
+        "Rings 2 min before",
+        "Team standup",
+        "1h, 03m",
+        "1h",
+        "03m",
+        "2:54 PM to 3:09 PM",
+        "Then 4:59 PM ·, Lunch with Sam",
+        "Then 4:59 PM ·",
+        "Lunch with Sam",
+        "Popped Design review"
+      ]
+    }
+  ]
+}

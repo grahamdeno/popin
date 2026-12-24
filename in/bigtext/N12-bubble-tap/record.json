@@ -1,0 +1,96 @@
+{
+  "accessibility" : [
+
+  ],
+  "config" : "bigtext",
+  "finished" : true,
+  "journey" : "N12-bubble-tap",
+  "pictures" : 4,
+  "seconds" : 61,
+  "steps" : [
+    {
+      "dt" : 29.440000000000001,
+      "file" : "01-empty-before.png",
+      "kind" : "shot",
+      "n" : 1,
+      "name" : "empty-before",
+      "note" : "",
+      "t" : 29.399999999999999
+    },
+    {
+      "dt" : 3.4399999999999999,
+      "file" : "02-empty-tapped.png",
+      "kind" : "shot",
+      "n" : 2,
+      "name" : "empty-tapped",
+      "note" : "",
+      "t" : 32.899999999999999
+    },
+    {
+      "buttons" : [
+        "Pop for fun",
+        "Add a reminder",
+        "More",
+        "Settings",
+        "Try a pop",
+        "Add a reminder"
+      ],
+      "kind" : "labels",
+      "n" : 2,
+      "name" : "empty-tapped",
+      "texts" : [
+        "pop in",
+        "Next 48 hours",
+        "Clear skies",
+        "No meetings in the next 48 hours.",
+        "Your bubble rises again before the next one."
+      ]
+    },
+    {
+      "dt" : 20.27,
+      "file" : "03-home-before.png",
+      "kind" : "shot",
+      "n" : 3,
+      "name" : "home-before",
+      "note" : "",
+      "t" : 53.100000000000001
+    },
+    {
+      "dt" : 6.9699999999999998,
+      "file" : "04-home-tapped.png",
+      "kind" : "shot",
+      "n" : 4,
+      "name" : "home-tapped",
+      "note" : "",
+      "t" : 60.100000000000001
+    },
+    {
+      "buttons" : [
+        "Pop the bubble to join Design review",
+        "Add a reminder",
+        "More",
+        "Settings",
+        "Not going",
+        "Join Zoom"
+      ],
+      "kind" : "labels",
+      "n" : 4,
+      "name" : "home-tapped",
+      "texts" : [
+        "pop in",
+        "Next · Zoom, Rings 2 min before, Design review",
+        "Next · Zoom",
+        "Rings 2 min before",
+        "Design review",
+        "8, min",
+        "8",
+        "min",
+        "1:53 PM to 2:23 PM",
+        "Pop the bubble to join",
+        "Then 2:48 PM, Team standup",
+        "Then 2:48 PM",
+        "Team standup"
+      ]
+    }
+  ]
+}
