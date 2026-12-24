@@ -210,6 +210,14 @@ struct HomeView: View {
         }
     }
 
+    /// Words and their button in one row; at accessibility sizes the button goes underneath, so no word breaks.
+    private func sideBySide<Content: View>(spacing: CGFloat = 8, stacked: HorizontalAlignment = .leading,
+                                           @ViewBuilder _ content: () -> Content) -> some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: stacked, spacing: spacing))
+                                                  : AnyLayout(HStackLayout(spacing: spacing))
+        return layout { content() }
+    }
+
     /// "Notifications are off · Turn on": see `offersNotifications` for when. iOS asks once; after a refusal only
     /// Settings can turn them on.
     private var notificationsLine: some View {
@@ -220,12 +228,12 @@ struct HomeView: View {
                 openURL(url)
             }
         } label: {
-            HStack {
+            sideBySide {
                 Label("Notifications are off, so events that don't ring stay silent", systemImage: "bell.slash")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(Brand.accentText)
                     .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 8)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
                 Text("Turn on")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Brand.ink)
@@ -246,11 +254,11 @@ struct HomeView: View {
     /// "Paused until 3:00 PM · Resume": the first row of the column, at least 44 pt. The card does not repeat it.
     private func pausedLine(_ until: Date) -> some View {
         Button { model.resume() } label: {
-            HStack {
+            sideBySide {
                 Label("Paused until \(until.formatted(date: .omitted, time: .shortened))", systemImage: "pause.fill")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(Brand.accentText)
-                Spacer(minLength: 8)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
                 Text("Resume")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Brand.ink)
@@ -261,6 +269,7 @@ struct HomeView: View {
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .padding(.horizontal, 16)
+            .padding(.vertical, typeSize.isAccessibilitySize ? 10 : 0)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -776,7 +785,7 @@ struct HomeView: View {
                 .foregroundStyle(Brand.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
+            sideBySide(spacing: 10, stacked: .center) {
                 Button { model.startDemo() } label: {
                     Text("Try a pop")
                         .font(.callout.weight(.semibold))
