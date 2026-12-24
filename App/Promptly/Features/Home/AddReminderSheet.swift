@@ -93,7 +93,9 @@ struct AddReminderSheet: View {
     private var ringsHint: String? {
         let date = choice.date(from: .now) ?? (choice == .pick ? picked : nil)
         guard let date else { return nil }
-        return "Rings at \(date.formatted(date: .omitted, time: .shortened))"
+        // A reminder rings as early as a meeting does.
+        let ring = date.addingTimeInterval(TimeInterval(-model.leadMinutes * 60))
+        return "Rings at \(ring.formatted(date: .omitted, time: .shortened))"
     }
 
     /// 15 min · 30 min · 1 hr · Custom: one row if it fits, else two rows of two, else one per row.

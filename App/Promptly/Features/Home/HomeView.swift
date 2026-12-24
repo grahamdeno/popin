@@ -184,13 +184,14 @@ struct HomeView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .frame(maxHeight: onPhone ? (typeSize.isAccessibilitySize ? .infinity : columnContentHeight) : .infinity)
+        .frame(maxHeight: onPhone ? columnContentHeight : .infinity)
     }
 
     /// Everything the column holds, top to bottom: the paused line, the card, the clash card, the new themes card.
     private func textColumn(now: Date, upcoming: [Meeting], next: Meeting?, showThen: Bool, later: [Meeting]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             if let until = model.pausedUntil, until > now { pausedLine(until) }
+            if model.calendarAuthorized && model.alarmsAuthorized && model.offersNotifications(upcoming, now: now) { notificationsLine }
             Group {
                 if !model.calendarAuthorized || !model.alarmsAuthorized {
                     permissionNotice.glassCard()
@@ -209,14 +210,55 @@ struct HomeView: View {
         }
     }
 
+    /// Words and their button in one row; at accessibility sizes the button goes underneath, so no word breaks.
+    private func sideBySide<Content: View>(spacing: CGFloat = 8, stacked: HorizontalAlignment = .leading,
+                                           @ViewBuilder _ content: () -> Content) -> some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: stacked, spacing: spacing))
+                                                  : AnyLayout(HStackLayout(spacing: spacing))
+        return layout { content() }
+    }
+
+    /// "Notifications are off · Turn on": see `offersNotifications` for when. iOS asks once; after a refusal only
+    /// Settings can turn them on.
+    private var notificationsLine: some View {
+        Button {
+            if model.notifications == .notAsked {
+                Task { await model.requestNotificationAccess() }
+            } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                openURL(url)
+            }
+        } label: {
+            sideBySide {
+                Label("Notifications are off, so events that don't ring stay silent", systemImage: "bell.slash")
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Brand.accentText)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
+                Text("Turn on")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 32)
+                    .background(Capsule().fill(Brand.quietFill))
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .plate(cornerRadius: 22)
+    }
+
     /// "Paused until 3:00 PM · Resume": the first row of the column, at least 44 pt. The card does not repeat it.
     private func pausedLine(_ until: Date) -> some View {
         Button { model.resume() } label: {
-            HStack {
+            sideBySide {
                 Label("Paused until \(until.formatted(date: .omitted, time: .shortened))", systemImage: "pause.fill")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(Brand.accentText)
-                Spacer(minLength: 8)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
                 Text("Resume")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Brand.ink)
@@ -227,6 +269,7 @@ struct HomeView: View {
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .padding(.horizontal, 16)
+            .padding(.vertical, typeSize.isAccessibilitySize ? 10 : 0)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -399,6 +442,7 @@ struct HomeView: View {
         let rings = model.ringsFully(meeting) && !paused
         let how: String = paused ? (meeting.service?.rawValue ?? "")
             : rings ? (model.earlyMinutes > model.leadMinutes ? "Rings \(model.earlyMinutes) and \(model.leadMinutes) min before" : "Rings \(model.leadMinutes) min before")
+            : model.notifications != .allowed ? "No alert, notifications are off"
             : model.workHours.contains(meeting.start) ? "Quiet notification only" : "Outside work hours, quiet notification"
         return VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
@@ -621,13 +665,17 @@ struct HomeView: View {
                 .accessibilityLabel(m.title)
                 .accessibilityHint("Ring only for this meeting")
             }
-            Button("Ring for both") {
+            Button {
                 Feedback.pick()
                 model.ringForBoth(group)
+            } label: {
+                Text("Ring for both")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Brand.accentText)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Brand.accentText)
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .buttonStyle(.plain)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clash-pick")
@@ -737,9 +785,9 @@ struct HomeView: View {
                 .foregroundStyle(Brand.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
+            sideBySide(spacing: 10, stacked: .center) {
                 Button { model.startDemo() } label: {
-                    Text("Pop for fun")
+                    Text("Try a pop")
                         .font(.callout.weight(.semibold))
                         .foregroundStyle(Brand.accentText)
                         .padding(.horizontal, 12)
@@ -747,7 +795,6 @@ struct HomeView: View {
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Pop for fun")
                 Button { addingReminder = true } label: {
                     Text("Add a reminder")
                         .font(.callout.weight(.semibold))

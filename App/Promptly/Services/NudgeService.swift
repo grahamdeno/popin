@@ -1,51 +1,56 @@
 import Foundation
 import UserNotifications
 
-/// Optional gentle nudges before the alarm: one buzz at 5 and 2 minutes before the start.
-/// Off by default. iOS doesn't let them get stronger, and Focus may hold them back.
-final class NudgeService {
+/// Pop In's notifications: the quiet one for meetings that don't ring, the optional heads-up buzzes at 5 and 2 minutes
+/// before a meeting that does, and the reminder to open Pop In. Focus may hold them back.
+/// QuietNotices decides what should be waiting; this makes iOS match it.
+final class NudgeService: NSObject, UNUserNotificationCenterDelegate {
     private let center = UNUserNotificationCenter.current()
-    private let prefix = "nudge-"
     static let offsets: [Int] = [5, 2]
+
+    override init() {
+        super.init()
+        center.delegate = self
+    }
 
     func requestAccess() async -> Bool {
         (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// Nudges for alarm meetings (when enabled), plus one gentle notification at ring time for meetings on
-    /// calendars set to Gentle.
-    func sync(_ planned: [PlannedAlarm], enabled: Bool, gentle: [PlannedAlarm] = [], now: Date = .now) async {
-        let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
-        center.removePendingNotificationRequests(withIdentifiers: pending)
-        for alarm in gentle where alarm.fireDate > now.addingTimeInterval(5) {
-            let minutes = Int((alarm.meeting.start.timeIntervalSince(alarm.fireDate) / 60).rounded())
+    func access() async -> NotificationAccess {
+        switch await center.notificationSettings().authorizationStatus {
+        case .notDetermined: .notAsked
+        case .denied: .refused
+        default: .allowed
+        }
+    }
+
+    /// `rings`: alarm meetings, for the buzzes when `enabled`. `gentle`: one quiet notification at ring time for each
+    /// meeting that doesn't ring. `uncovered`: the first alarm that couldn't be set yet.
+    func sync(_ rings: [PlannedAlarm], enabled: Bool, gentle: [PlannedAlarm], uncovered: Date?, now: Date = .now) async {
+        let planned = QuietNotices.plan(rings: rings, buzzes: enabled, gentle: gentle,
+                                        openBy: AlarmHorizon.reminderDate(uncovered: uncovered, now: now),
+                                        missingFrom: uncovered?.formatted(.dateTime.weekday(.wide).month().day()) ?? "", now: now)
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
+        center.removePendingNotificationRequests(
+            withIdentifiers: QuietNotices.stale(pending: pending, planned: planned, gentle: gentle, now: now))
+        for notice in planned {
             let content = UNMutableNotificationContent()
-            content.title = alarm.meeting.title
-            content.body = minutes <= 0 ? "Starting now" : "Starts in \(minutes) min"
-            content.sound = .default
-            content.interruptionLevel = .timeSensitive
-            content.threadIdentifier = "pop-in-gentle"
-            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: alarm.fireDate)
-            let request = UNNotificationRequest(identifier: "\(prefix)gentle-\(alarm.meeting.id)", content: content,
-                                                trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false))
-            try? await center.add(request)
+            content.title = notice.title
+            content.body = notice.body
+            content.sound = notice.urgent ? .default : nil
+            content.interruptionLevel = notice.urgent ? .timeSensitive : .active
+            content.threadIdentifier = notice.thread
+            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: notice.date)
+            // The same identifier replaces the one already waiting.
+            try? await center.add(UNNotificationRequest(identifier: notice.id, content: content,
+                                                        trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
         }
-        guard enabled else { return }
-        for alarm in planned {
-            for minutes in Self.offsets {
-                let date = alarm.meeting.start.addingTimeInterval(TimeInterval(-minutes * 60))
-                guard date > now.addingTimeInterval(5) else { continue }
-                let content = UNMutableNotificationContent()
-                content.title = alarm.meeting.title
-                content.body = "Starts in \(minutes) min"
-                content.sound = .default
-                content.interruptionLevel = .timeSensitive
-                content.threadIdentifier = "promptly-nudges"
-                let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
-                let request = UNNotificationRequest(identifier: "\(prefix)\(alarm.meeting.id)-\(minutes)", content: content,
-                                                    trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false))
-                try? await center.add(request)
-            }
-        }
+    }
+
+    /// iOS hides notifications while Pop In is on screen unless it says otherwise.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler(QuietNotices.showsWhileOpen(notification.request.identifier) ? [.banner, .list, .sound] : [])
     }
 }

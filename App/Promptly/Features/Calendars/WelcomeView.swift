@@ -1,10 +1,12 @@
 import SwiftUI
 
 /// First run: hello and the calendar reason on one screen (story 8.14), then the alarm reason (which also shows how
-/// the alarm looks locked and unlocked, so nobody expects a takeover mid-app), each before iOS asks, then the
-/// calendar choices, then "You're covered" with the next meeting (or a demo pop when nothing is coming up).
+/// the alarm looks locked and unlocked, so nobody expects a takeover mid-app) with the quiet notifications, each before
+/// iOS asks, then the calendar choices, then what will happen for the next meeting (or a demo pop when nothing is
+/// coming up). If something was refused, the last screen says so and opens Settings.
 struct WelcomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var step: Step = .hello
     @State private var asking = false
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 34
@@ -84,7 +86,18 @@ struct WelcomeView: View {
                         Button(asking ? "One moment…" : buttonTitle) { advance() }
                             .buttonStyle(PrimaryButtonStyle(height: 56))
                             .disabled(asking)
-                        if step == .covered && model.upcoming(at: .now).isEmpty {
+                        if step == .covered && summary.needsPermission {
+                            // iOS asks once; after a refusal only Settings can turn it on.
+                            let canAsk = model.calendarAuthorized && model.alarmsAuthorized && model.notifications == .notAsked
+                            Button(canAsk ? "Allow notifications" : "Open Settings") {
+                                if canAsk {
+                                    Task { await model.requestNotificationAccess() }
+                                } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                                    openURL(url)
+                                }
+                            }
+                            .buttonStyle(SecondaryButtonStyle(height: 48, fill: true))
+                        } else if step == .covered && model.upcoming(at: .now).isEmpty {
                             Button("Try a pop") {
                                 model.finishOnboarding()
                                 model.startDemo()
@@ -119,7 +132,7 @@ struct WelcomeView: View {
         switch step {
         case .hello: "Never miss the start of a meeting"
         case .alarms: "Let Pop In ring through Silent"
-        default: model.upcoming(at: .now).first.map { _ in "You're covered" } ?? "You're all set"
+        default: summary.title
         }
     }
 
@@ -128,13 +141,19 @@ struct WelcomeView: View {
         case .hello:
             return "A real alarm before every call—even in Silent and Focus. Pop the bubble to jump right in."
         case .alarms:
-            return "Meetings with a video link ring like an alarm, even in Silent and Focus. Here is how it looks:"
+            return "Meetings with a video link ring like an alarm, even in Silent and Focus. Other events get a quiet notification, so your iPhone will ask about both. Here is how the alarm looks:"
         default:
-            if let next = model.upcoming(at: .now).first {
-                return "Next up: \(next.title), \(Countdown.time(next.start)). Pop In will ring \(model.leadMinutes) min before."
-            }
-            return "Nothing in the next two days. Want to see what a meeting feels like?"
+            return summary.message
         }
+    }
+
+    /// What will really happen, from the permissions given and the next event.
+    private var summary: SetupSummary {
+        SetupSummary.make(calendar: model.calendarAuthorized, alarms: model.alarmsAuthorized, notifications: model.notifications,
+                          next: model.upcoming(at: .now).first.map {
+                              SetupSummary.Next(title: $0.title, time: Countdown.time($0.start), rings: model.ringsFully($0))
+                          },
+                          leadMinutes: model.leadMinutes)
     }
 
     private var buttonTitle: String {
@@ -159,7 +178,8 @@ struct WelcomeView: View {
             Task {
                 await model.requestAlarmAccess()
                 asking = false
-                step = .choose
+                // Without the calendar there is nothing to choose.
+                step = model.calendarAuthorized ? .choose : .covered
             }
         case .choose:
             step = .covered

@@ -19,10 +19,10 @@ final class CalendarService {
         (try? await store.requestFullAccessToReminders()) ?? false
     }
 
-    /// Unfinished reminders with a due time in the next two days (ones you ask Siri for: "remind me at 3 to call
+    /// Unfinished reminders with a due time in the next `hours` (ones you ask Siri for: "remind me at 3 to call
     /// Mom"), as meetings so they ring the same way. Reminders with only a date and no time are skipped.
     /// Read only: Pop In never completes or changes a reminder.
-    func timedReminders(hours: Double = 48, now: Date = .now) async -> [Meeting] {
+    func timedReminders(hours: Double, now: Date = .now) async -> [Meeting] {
         guard remindersAuthorized else { return [] }
         let predicate = store.predicateForIncompleteReminders(withDueDateStarting: now.addingTimeInterval(-3600),
                                                               ending: now.addingTimeInterval(hours * 3600), calendars: nil)
@@ -51,7 +51,7 @@ final class CalendarService {
 
     /// Timed events from now (and the last 15 minutes) through the next `hours`, skipping all-day,
     /// canceled and declined events.
-    func upcoming(hours: Double = 48, disabled: Set<String>, acceptedOnly: Bool = false, now: Date = .now) -> [Meeting] {
+    func upcoming(hours: Double, disabled: Set<String>, acceptedOnly: Bool = false, now: Date = .now) -> [Meeting] {
         let calendars = store.calendars(for: .event).filter { !disabled.contains($0.calendarIdentifier) }
         guard !calendars.isEmpty else { return [] }
         let predicate = store.predicateForEvents(withStart: now.addingTimeInterval(-15 * 60),

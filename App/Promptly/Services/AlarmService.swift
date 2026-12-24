@@ -50,11 +50,13 @@ final class AlarmService {
             try? manager.cancel(id: alarm.id)
             owned.remove(alarm.id)
         }
-        for (id, alarm) in wanted where !existing.contains(id) {
-            try await schedule(alarm, headsUp: headsUp.contains(id), quiet: quiet.contains(id))
-            owned.insert(id)
+        // Save what was set even if iOS refuses one part way.
+        defer { ownedIDs = owned.intersection(Set(wanted.keys)) }
+        // Soonest first, so if iOS ever refuses more alarms, it's the furthest ones that go without.
+        for alarm in wanted.values.sorted(by: { $0.scheduleDate < $1.scheduleDate }) where !existing.contains(alarm.id) {
+            try await schedule(alarm, headsUp: headsUp.contains(alarm.id), quiet: quiet.contains(alarm.id))
+            owned.insert(alarm.id)
         }
-        ownedIDs = owned.intersection(Set(wanted.keys))
     }
 
 

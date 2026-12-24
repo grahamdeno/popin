@@ -510,10 +510,10 @@ final class Journeys: XCTestCase {
         a.accessibility("empty")
         a.labels("empty")
         a.expect("says the next two days are clear", a.any(containing: "Clear skies"), severity: 3)
-        let tryPop = a.app.buttons["Pop for fun"]
-        a.check("Pop for fun is at least 44 pt", tryPop.exists && tryPop.frame.height >= 43.5, severity: 2,
+        let tryPop = a.app.buttons["Try a pop"]
+        a.check("Try a pop is at least 44 pt", tryPop.exists && tryPop.frame.height >= 43.5, severity: 2,
                 detail: "height \(tryPop.frame.height)")
-        a.tap("Pop for fun", tryPop, severity: 3)
+        a.tap("Try a pop", tryPop, severity: 3)
         a.pause(1.5)
         a.shot("demo")
         a.labels("demo")
