@@ -6,9 +6,63 @@ on:
     branches: ["audit/first-use-*"]
 permissions:
   contents: read
+concurrency:
+  group: first-use-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  probe:
+  walk:
     runs-on: macos-26
-    timeout-minutes: 5
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: setup
+            tests: "testDeniedBoth testDeniedAlarms testEmpty testScenes"
+          - name: alarms
+            tests: "testNoLink testVideoLocked testVideoInUse"
     steps:
-      - run: ls -d /Applications/Xcode_26*; xcrun simctl list devices available | grep -E "iPhone|iOS"
+      - uses: actions/checkout@v4
+      - name: Project and simulator
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$XC"; xcodebuild -version
+          brew install xcodegen >/dev/null && xcodegen generate
+          LINE=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro \(|iPhone 17 \(|iPhone 16 Pro \(" | head -1)
+          echo "Using: $LINE"
+          SIM=$(echo "$LINE" | grep -Eo '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}'); echo "SIM=$SIM" >> $GITHUB_ENV
+          xcrun simctl boot "$SIM" || true
+      - name: Build
+        run: |
+          set -o pipefail
+          # Release, so the free version shows (Debug starts with Pro unlocked).
+          xcodebuild build-for-testing -project Promptly.xcodeproj -scheme FirstUse -configuration Release \
+            -destination "id=$SIM" -derivedDataPath build ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:" build.log | sort -u | head -40; tail -30 build.log; exit 1; }
+          xcrun simctl bootstatus "$SIM" -b
+      - name: Walk
+        env:
+          TEST_RUNNER_AUDIT_OUT: ${{ github.workspace }}/out
+          TEST_RUNNER_AUDIT_CONFIG: ${{ matrix.name }}
+        run: |
+          P=build/Build/Products/Release-iphonesimulator
+          mkdir -p out
+          for t in ${{ matrix.tests }}; do
+            for b in com.grahamdeno.promptly com.grahamdeno.audit.seeder; do
+              xcrun simctl uninstall "$SIM" $b || true
+              xcrun simctl privacy "$SIM" reset all $b || true
+            done
+            xcrun simctl install "$SIM" "$P/AuditSeeder.app"
+            xcrun simctl privacy "$SIM" grant calendar com.grahamdeno.audit.seeder || true
+            xcrun simctl io "$SIM" recordVideo --codec h264 --force "out/$t.mp4" & REC=$!
+            xcodebuild test-without-building -project Promptly.xcodeproj -scheme FirstUse -configuration Release \
+              -destination "id=$SIM" -derivedDataPath build -only-testing:PromptlyFirstUse/FirstUse/$t \
+              CODE_SIGNING_ALLOWED=NO > "out/$t.log" 2>&1 || grep -E "error:|failed" "out/$t.log" | sort -u | head -8
+            kill -INT $REC; wait $REC || true
+          done
+          find out -name record.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-use-${{ matrix.name }}
+          path: out
+          retention-days: 30
