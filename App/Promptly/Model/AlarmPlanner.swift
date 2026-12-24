@@ -20,7 +20,7 @@ struct PlannedAlarm: Hashable, Sendable {
 
 /// Decides which alarms should exist. Pure: the AlarmService makes the system match this list.
 enum AlarmPlanner {
-    /// AlarmKit has no published cap, so stay modest: the next day or two of meetings.
+    /// AlarmKit has no published cap, so stay modest. The next 48 hours come first (see AlarmHorizon).
     static let defaultLimit = 24
     /// The Lock Screen countdown card shows for this long before the alarm rings.
     static let countdownWindow: TimeInterval = 10 * 60

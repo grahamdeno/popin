@@ -20,7 +20,10 @@ final class AppModel {
     @ObservationIgnored let prefs: Prefs
     @ObservationIgnored private var storeObserver: NSObjectProtocol?
 
+    /// The next 48 hours: what Home, the widget and the clash pick show.
     var meetings: [Meeting] = []
+    /// Meetings after that. They only get alarms and quiet notifications (see AlarmHorizon).
+    @ObservationIgnored private var laterMeetings: [Meeting] = []
     /// Pretend meetings from the "Check the alarm" buttons, so the test also shows the bubble and the takeover.
     var testMeetings: [Meeting] = []
     /// Alarms for the test meetings (kept with the meeting alarms so the same open/closed rules apply).
@@ -35,6 +38,8 @@ final class AppModel {
     var calendars: [CalendarInfo] = []
     var calendarAuthorized = false
     var alarmsAuthorized = false
+    /// Meetings that don't ring get a quiet notification, which iOS shows only when this is allowed.
+    var notifications: NotificationAccess = .notAsked
     var onboarded: Bool
     var cleared: Set<String>
     /// The cleared meetings that were skipped with Not going, so they can come back until they start (item 7.2).
@@ -227,7 +232,7 @@ final class AppModel {
         didSet {
             prefs.gentleCalendarIDs = gentleCalendarIDs
             Task {
-                if !gentleCalendarIDs.isEmpty, !ScreenshotMode.isOn { _ = await nudgeService.requestAccess() }
+                if !gentleCalendarIDs.isEmpty, !ScreenshotMode.isOn { await askForNotifications() }
                 await syncAlarms()
             }
         }
@@ -304,7 +309,7 @@ final class AppModel {
         didSet {
             prefs.nudges = nudges
             Task {
-                if nudges, !ScreenshotMode.isOn, !(await nudgeService.requestAccess()) { nudges = false; return }
+                if nudges, !ScreenshotMode.isOn, !(await askForNotifications()) { nudges = false; return }
                 await syncAlarms()
             }
         }
@@ -369,6 +374,7 @@ final class AppModel {
             onboarded = scene != .welcome
             calendarAuthorized = scene != .welcome
             alarmsAuthorized = scene != .welcome
+            notifications = scene != .welcome ? .allowed : .notAsked
             taughtPop = true
             buzz = false
             popChoice = .off
@@ -535,6 +541,25 @@ final class AppModel {
         await requestAlarmAccess()
     }
 
+    /// iOS asks once; after that it answers with the earlier choice.
+    @discardableResult
+    private func askForNotifications() async -> Bool {
+        let ok = await nudgeService.requestAccess()
+        notifications = await nudgeService.access()
+        return ok
+    }
+
+    /// For the quiet notifications. The first sync ran without permission, so plan them again.
+    func requestNotificationAccess() async {
+        if ScreenshotMode.isOn { notifications = .allowed; return }
+        if await askForNotifications() { await syncAlarms() }
+    }
+
+    /// True when an event coming up can't alert anyone: it doesn't ring, and notifications aren't allowed.
+    func missesQuietEvents(_ upcoming: [Meeting], now: Date) -> Bool {
+        notifications != .allowed && upcoming.contains { $0.start > now && !ringsFully($0) && !isPaused($0, now: now) }
+    }
+
     func requestCalendarAccess() async {
         if ScreenshotMode.isOn { calendarAuthorized = true; return }   // the audit walks first run without system prompts
         calendarAuthorized = await calendarService.requestAccess()
@@ -542,8 +567,10 @@ final class AppModel {
     }
 
     func requestAlarmAccess() async {
-        if ScreenshotMode.isOn { alarmsAuthorized = true; return }
+        if ScreenshotMode.isOn { alarmsAuthorized = true; notifications = .allowed; return }
         alarmsAuthorized = await alarmService.requestAccess()
+        // Without alarms nothing is scheduled yet, so there is nothing to ask about.
+        if alarmsAuthorized { await askForNotifications() }
         await refresh()
     }
 
@@ -703,6 +730,7 @@ final class AppModel {
         applyAppearance()
         calendarAuthorized = calendarService.isAuthorized
         alarmsAuthorized = alarmService.isAuthorized
+        notifications = await nudgeService.access()
         await refresh()
         // Opening Pop In while an alarm rings (say by tapping the banner) counts as seeing it: silence it and show
         // the meeting full screen, even if Pop In showed it once already.
@@ -764,14 +792,19 @@ final class AppModel {
 
     func refresh() async {
         if ScreenshotMode.isOn { return }
-        guard calendarAuthorized else { meetings = []; calendars = []; return }
+        guard calendarAuthorized else { meetings = []; laterMeetings = []; calendars = []; return }
         calendars = calendarService.calendars()
         // One meeting in two calendars (say the invite and a forwarded copy) gets one alarm, not two.
         let live = OwnReminder.live(ownReminders, now: .now)
         if live != ownReminders { ownReminders = live }
-        let siri = appleReminders ? await calendarService.timedReminders() : []
-        meetings = (MeetingMerge.merge(calendarService.upcoming(disabled: disabledCalendarIDs, acceptedOnly: acceptedOnly), preferred: { self.ringsFully($0) })
-            + live.map(\.meeting) + siri).sorted { $0.start < $1.start }
+        let now = Date.now
+        let hours = AlarmHorizon.looked / 3600
+        let siri = AlarmHorizon.split(appleReminders ? await calendarService.timedReminders(hours: hours, now: now) : [], now: now)
+        let events = AlarmHorizon.split(
+            MeetingMerge.merge(calendarService.upcoming(hours: hours, disabled: disabledCalendarIDs, acceptedOnly: acceptedOnly, now: now),
+                               preferred: { self.ringsFully($0) }), now: now)
+        meetings = (events.shown + live.map(\.meeting) + siri.shown).sorted { $0.start < $1.start }
+        laterMeetings = (events.later + siri.later).sorted { $0.start < $1.start }
         // Forget cleared meetings that have dropped out of the window.
         // Test and practice meetings live outside the calendar list; keep them cleared too, or a popped test
         // alarm comes back the next time Settings refreshes the calendar.
@@ -807,7 +840,14 @@ final class AppModel {
         let gentleMeetings = live.filter { !ringsFully($0) && !clashDropped.contains($0.id) }
         let planned = AlarmPlanner.plan(meetings: alarmMeetings, leadMinutes: leadMinutes, now: now, cleared: cleared,
                                         countdown: countdownCard)
-        let gentlePlanned = AlarmPlanner.plan(meetings: gentleMeetings, leadMinutes: leadMinutes, now: now, cleared: cleared)
+        // Past the next 48 hours: the same rules, set only while there's room (see AlarmHorizon).
+        let later = laterMeetings.filter { !isPaused($0, now: now) }
+        let laterRinging = later.filter { ringsFully($0) }
+        let gentleNear = AlarmPlanner.plan(meetings: gentleMeetings, leadMinutes: leadMinutes, now: now, cleared: cleared)
+        let gentleLater = AlarmHorizon.fill(
+            AlarmPlanner.plan(meetings: later.filter { !ringsFully($0) }, leadMinutes: leadMinutes, now: now, cleared: [], limit: .max),
+            used: gentleNear.count, limit: AlarmPlanner.defaultLimit, now: now)
+        let gentlePlanned = gentleNear + gentleLater.kept
         testPlanned = testPlanned.filter { $0.fireDate > now && !cleared.contains($0.meeting.id) }
         // A snooze still to ring survives Pop In being killed: rebuild it from the saved snooze time.
         for (id, when) in prefs.snoozeRings where when > now && !snoozePlanned.contains(where: { $0.meeting.id == id }) {
@@ -820,7 +860,6 @@ final class AppModel {
         let snoozedIDs = Set(snoozePlanned.map(\.meeting.id))
         let all = (planned.filter { !snoozedIDs.contains($0.meeting.id) } + testPlanned + snoozePlanned)
             .sorted { $0.fireDate < $1.fireDate }
-        nextAlarm = all.first?.fireDate
         // While Pop In is open it handles anything soon itself; Apple's alarm covers later meetings, and a backup one
         // minute after each soon ring covers Pop In being killed. A meeting Pop In has already taken over gets none.
         // The early heads-up alarm, when set and earlier than the main one. Always left to Apple's alarm.
@@ -842,22 +881,32 @@ final class AppModel {
         // ring time, or its meeting's end, with a quiet gap rather than an overlap. Planned in Model/ and tested there.
         let snoozeRings = prefs.snoozeRings.filter { id, _ in !cleared.contains(id) && meetings.contains { $0.id == id && $0.end > now } }
         if snoozeRings.count != prefs.snoozeRings.count { prefs.snoozeRings = snoozeRings }
-        let anchors = MissedAlarmRule.anchors(meetings: alarmMeetings, cleared: cleared, snoozeRings: snoozeRings,
+        // A later meeting ends an earlier one's repeats like any other, but gets its own once it's within 48 hours.
+        let anchors = MissedAlarmRule.anchors(meetings: alarmMeetings + laterRinging, cleared: cleared, snoozeRings: snoozeRings,
                                               leadMinutes: leadMinutes, now: now)
         let plan = MissedAlarmRule.schedule(firstRings: toSchedule + early, anchors: anchors,
-                                            dismissed: prefs.dismissedMeetingIDs, now: now, limit: AlarmPlanner.defaultLimit,
+                                            dismissed: prefs.dismissedMeetingIDs.union(laterRinging.map(\.id)), now: now,
+                                            limit: AlarmPlanner.defaultLimit,
                                             openUntil: isForeground ? now.addingTimeInterval(Self.openQuietWindow) : nil,
                                             showing: shownNowFor)
+        let laterMain = AlarmPlanner.plan(meetings: laterRinging, leadMinutes: leadMinutes, now: now, cleared: [],
+                                          countdown: countdownCard, limit: .max)
+        let laterEarly = earlyMinutes > leadMinutes
+            ? AlarmPlanner.plan(meetings: laterRinging, leadMinutes: earlyMinutes, now: now, cleared: [], limit: .max) : []
+        let laterAlarms = AlarmHorizon.fill(laterMain + laterEarly, used: plan.firstRings.count + plan.repeats.count,
+                                            limit: AlarmPlanner.defaultLimit, now: now)
+        nextAlarm = all.first?.fireDate ?? laterAlarms.kept.first?.fireDate
         // Story 1.4: alarms that ring while a popped meeting is still running use the quieter sound.
         let popped = InMeetingRule.popped(meetings, poppedIDs: popped, cleared: cleared)
         let protected = Set((testPlanned + snoozePlanned).map(\.id))
-        let firsts = InMeetingRule.apply(plan.firstRings, popped: popped, except: protected)
+        let firsts = InMeetingRule.apply(plan.firstRings + laterAlarms.kept, popped: popped, except: protected)
         let repeatsQ = InMeetingRule.apply(plan.repeats, popped: popped)
         // A heads-up keeps its no-Dismiss-intent rule in its quiet version too.
-        let earlyIDs = Set(early.map(\.id))
+        let earlyIDs = Set((early + laterEarly).map(\.id))
         let headsUp = earlyIDs.union(earlyIDs.map(InMeetingRule.quietID))
         toSchedule = firsts.alarms + repeatsQ.alarms
         prefs.repeatAlarmIDs = Dictionary(grouping: repeatsQ.alarms, by: { $0.meeting.id }).mapValues { $0.map(\.id.uuidString) }
+        var uncovered = [laterAlarms.uncovered, gentleLater.uncovered].compactMap { $0 }.min()
         do {
             try await alarmService.sync(toSchedule, keep: Set((testPlanned + snoozePlanned).map(\.id)), headsUp: headsUp,
                                         quiet: firsts.quiet.union(repeatsQ.quiet))
@@ -865,8 +914,10 @@ final class AppModel {
             scheduledAlarms = alarmService.scheduledCount
         } catch {
             syncProblem = "Couldn't set an alarm: \(error.localizedDescription)"
+            // Later alarms are set last, so they may be missing: ask the person to come back before the first one.
+            uncovered = [uncovered, laterAlarms.kept.first?.fireDate].compactMap { $0 }.min()
         }
-        await nudgeService.sync(planned, enabled: nudges, gentle: gentlePlanned)
+        await nudgeService.sync(planned, enabled: nudges, gentle: gentlePlanned, uncovered: uncovered)
     }
 
     /// Rings a test alarm so the full-screen alert can be checked with the phone locked.

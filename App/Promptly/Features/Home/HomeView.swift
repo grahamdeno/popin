@@ -191,6 +191,7 @@ struct HomeView: View {
     private func textColumn(now: Date, upcoming: [Meeting], next: Meeting?, showThen: Bool, later: [Meeting]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             if let until = model.pausedUntil, until > now { pausedLine(until) }
+            if model.calendarAuthorized && model.alarmsAuthorized && model.missesQuietEvents(upcoming, now: now) { notificationsLine }
             Group {
                 if !model.calendarAuthorized || !model.alarmsAuthorized {
                     permissionNotice.glassCard()
@@ -207,6 +208,39 @@ struct HomeView: View {
             whatsNewCard
             if next != nil, !later.isEmpty { todayList(later, now: now) }
         }
+    }
+
+    /// "Notifications are off · Turn on": shown only while an event that depends on one is coming up. iOS asks once;
+    /// after a refusal only Settings can turn them on.
+    private var notificationsLine: some View {
+        Button {
+            if model.notifications == .notAsked {
+                Task { await model.requestNotificationAccess() }
+            } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                openURL(url)
+            }
+        } label: {
+            HStack {
+                Label("Notifications are off, so events that don't ring stay silent", systemImage: "bell.slash")
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Brand.accentText)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                Text("Turn on")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 32)
+                    .background(Capsule().fill(Brand.quietFill))
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .plate(cornerRadius: 22)
     }
 
     /// "Paused until 3:00 PM · Resume": the first row of the column, at least 44 pt. The card does not repeat it.
@@ -399,6 +433,7 @@ struct HomeView: View {
         let rings = model.ringsFully(meeting) && !paused
         let how: String = paused ? (meeting.service?.rawValue ?? "")
             : rings ? (model.earlyMinutes > model.leadMinutes ? "Rings \(model.earlyMinutes) and \(model.leadMinutes) min before" : "Rings \(model.leadMinutes) min before")
+            : model.notifications != .allowed ? "No alert, notifications are off"
             : model.workHours.contains(meeting.start) ? "Quiet notification only" : "Outside work hours, quiet notification"
         return VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
