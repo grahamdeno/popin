@@ -21,13 +21,13 @@ enum QuietNotices {
         var body: String
         var date: Date
         var thread: String
-        /// Whether it may break through a Focus that allows time-sensitive notifications, with a sound.
+        /// With a sound, and marked time-sensitive. False for the reminder, which only shows.
         var urgent = true
     }
 
     /// Everything that should be waiting, soonest first: the quiet notification for each meeting that doesn't ring,
     /// the heads-up buzzes when they're on, and the reminder to open Pop In (always kept).
-    static func plan(rings: [PlannedAlarm], buzzes: Bool, gentle: [PlannedAlarm], openBy: Date?, coveredUntil: String,
+    static func plan(rings: [PlannedAlarm], buzzes: Bool, gentle: [PlannedAlarm], openBy: Date?, missingFrom: String,
                      now: Date, limit: Int = limit) -> [Notice] {
         let soonest = now.addingTimeInterval(settled)
         var out = gentle.map { alarm -> Notice in
@@ -49,7 +49,7 @@ enum QuietNotices {
         out = out.filter { $0.date > soonest }.sorted { $0.date < $1.date }
         guard let openBy, openBy > soonest else { return Array(out.prefix(limit)) }
         let open = Notice(id: openID, title: "Open Pop In to keep your alarms going",
-                          body: "Your alarms are set until \(coveredUntil).", date: openBy, thread: "pop-in-open", urgent: false)
+                          body: "Meetings from \(missingFrom) on have no alarm yet.", date: openBy, thread: "pop-in-open", urgent: false)
         return (Array(out.prefix(limit - 1)) + [open]).sorted { $0.date < $1.date }
     }
 

@@ -39,7 +39,7 @@ struct SetupSummary: Equatable {
                                 message: "\(upNext) You'll get a quiet notification \(leadMinutes) min before. Meetings with a video link ring.")
         }
         return SetupSummary(title: "Notifications are off",
-                            message: "\(upNext) It won't ring, because only meetings with a video link do. Turn on notifications to hear about the rest.",
+                            message: "\(upNext) It doesn't ring, so it would stay silent. Turn on notifications to hear about events like this.",
                             needsPermission: true)
     }
 }
