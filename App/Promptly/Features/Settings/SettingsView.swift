@@ -12,7 +12,7 @@ struct SettingsView: View {
             SettingsPage {
                 proRow
 
-                SettingsGroup("Meetings", note: "Smart rings full screen for video calls and quietly for everything else.") {
+                SettingsGroup("Meetings", note: "Video calls ring full screen. Other events get a quiet notification.") {
                     SettingsLink("Calendars", value: CalendarGroups.summary(model.calendars, disabled: model.disabledCalendarIDs)) {
                         CalendarsPage()
                     }
@@ -243,14 +243,14 @@ struct SettingsView: View {
     }
 
     private var priceCapsule: some View {
-        Text(model.store.price)
+        Text(model.store.hasPrice ? model.store.price : "Pro")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Brand.onInk)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .background(Capsule().fill(Brand.ink))
             .fixedSize()
-            .accessibilityLabel("\(model.store.price), one-time purchase")
+            .accessibilityLabel(model.store.hasPrice ? "\(model.store.price), one-time purchase" : "Pop In Pro")
     }
 
     /// For the owner and for support: alarm count, test alarms, and the bubble rollback switch.
@@ -517,10 +517,10 @@ struct SoundChoicePage: View {
             SettingsGroup("Included") {
                 ForEach(included, id: \.self) { soundRow($0) }
             }
-            SettingsGroup("Pop In Pro", note: model.store.isPro ? nil : "Unlock · \(model.store.price)") {
+            SettingsGroup("Pop In Pro", note: model.store.isPro ? nil : (model.store.hasPrice ? "Unlock · \(model.store.price)" : "Unlock with Pop In Pro")) {
                 ForEach(pro, id: \.self) { soundRow($0) }
             }
-            Text("Tap any sound to preview. 'System Default' uses your iPhone's built-in alarm tone on the Lock Screen.")
+            Text("Tap any sound to preview it. Apple uses your iPhone's own alarm tone on the Lock Screen.")
                 .font(.footnote)
                 .foregroundStyle(Brand.secondary)
                 .fixedSize(horizontal: false, vertical: true)

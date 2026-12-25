@@ -114,8 +114,8 @@ final class AppModel {
 
     /// Themes for the "New this month" card on Home, or empty when it shouldn't show.
     var whatsNew: [GumPalette] {
-        let editions = Set(GumPalette.galleryEditions)
-        let fresh = GumPalette.recentlyReleased(at: .now).filter { editions.contains($0) }
+        // Every dated theme gets its month on Home, not only the twelve editions (the release calendar depends on it).
+        let fresh = GumPalette.recentlyReleased(at: .now).filter { !GumPalette.retiredFromGallery.contains($0) }
         guard !ScreenshotMode.isOn, WhatsNew.shouldShow(new: fresh.map(\.rawValue), seen: prefs.whatsNewSeen,
                                                        ignoredInARow: prefs.whatsNewIgnored, lastShown: prefs.whatsNewLastShown, now: .now)
         else { return [] }

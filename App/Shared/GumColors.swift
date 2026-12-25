@@ -90,6 +90,16 @@ enum GumPalette: String, CaseIterable, Sendable {
     /// Retired from the gallery for tone: still drawable if already chosen.
     static let retiredFromGallery: Set<GumPalette> = [.grenade, .eyeball]
 
+    /// Dated themes that arrived in the last `days` and aren't one of the twelve editions: the gallery's
+    /// "New this season" row, newest first. Without it a theme from the release calendar would never be seen.
+    static func newThisSeason(at now: Date, within days: Double = 60) -> [GumPalette] {
+        let editions = Set(classicEditions + proEditions)
+        return recentlyReleased(at: now, within: days).filter { !editions.contains($0) && !retiredFromGallery.contains($0) }
+    }
+
+    /// Everything a person can pick under "All themes": every released theme except the retired ones.
+    static var allThemesOffered: [GumPalette] { available.filter { !retiredFromGallery.contains($0) } }
+
     /// Themes released in the month before `now`, newest first: what the monthly "New this month" card shows.
     static func recentlyReleased(at now: Date, within days: Double = 30) -> [GumPalette] {
         allCases.compactMap { p -> (GumPalette, Date)? in

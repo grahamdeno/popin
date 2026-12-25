@@ -388,7 +388,7 @@ struct HomeView: View {
     }
 
     /// One card holds the meeting and its countdown: the meta row, the title, the countdown, the time
-    /// span, Join and Not going, the clash card, then the Then row docked in the footer.
+    /// span, the clash card, the bubble hint and Not going, then the Then row docked in the footer.
     private func meetingBlock(_ meeting: Meeting, now: Date, then: Meeting?) -> some View {
         let parts = Countdown.parts(now: now, start: meeting.start)
         let started = meeting.start <= now
@@ -501,26 +501,40 @@ struct HomeView: View {
     /// Join (or Pop) and Not going, each at least 44 pt. At accessibility sizes they stack, full width.
     @ViewBuilder
     private func footer(_ meeting: Meeting, now: Date, demo: Bool) -> some View {
-        let join = Button { joinMeeting(meeting) } label: {
-            Label(joinTitle(meeting, demo: demo), systemImage: meeting.joinURL == nil ? "circle.fill" : "video.fill")
-        }
-        .buttonStyle(AccentButtonStyle(height: 44))
-        .accessibilityLabel(joinTitle(meeting, demo: demo))
+        let hint = hintText(meeting, now: now, demo: demo)
         let notGoing = Button { model.clear(meeting) } label: {
             Text(demo ? "Skip" : SkipRule.skipWord(reminder: SkipRule.isReminder(meeting)))
         }
         .buttonStyle(SecondaryButtonStyle(height: 44, fill: typeSize.isAccessibilitySize))
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 12) {
-                join
+                if let hint { hintLabel(hint) }
                 notGoing
             }
         } else {
             HStack(alignment: .center, spacing: 12) {
-                join
+                if let hint { hintLabel(hint) }
+                Spacer(minLength: 8)
                 notGoing
             }
         }
+    }
+
+    /// The bubble is the main button. This line teaches it: before the first pop, how to pop; after it, a reminder
+    /// in the last ten minutes of a meeting with a link.
+    private func hintText(_ meeting: Meeting, now: Date, demo: Bool) -> (words: String, accent: Bool)? {
+        if !model.taughtPop { return ("Tap the bubble to pop it and join.", false) }
+        if !demo, meeting.joinURL != nil, meeting.start.timeIntervalSince(now) < 10 * 60 {
+            return ("Pop the bubble to join", true)
+        }
+        return nil
+    }
+
+    private func hintLabel(_ hint: (words: String, accent: Bool)) -> some View {
+        Label(hint.words, systemImage: "hand.tap")
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(hint.accent ? Brand.accentText : Brand.ink)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func joinTitle(_ meeting: Meeting, demo: Bool) -> String {

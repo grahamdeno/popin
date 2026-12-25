@@ -270,8 +270,8 @@ final class Journeys: XCTestCase {
         a.launch("home")
         let near = countdown(a)
         a.expect("the countdown is named (7 minutes)", near, severity: 3)
-        let hint = a.app.buttons["Join Zoom"].firstMatch
-        a.check("Join Zoom is showing in the near scene", hint.exists, severity: 3)
+        let hint = a.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Pop the bubble to join")).firstMatch
+        a.check("the hint is showing in the near scene", hint.exists, severity: 3)
         a.check("the countdown keeps its size when the hint appears", abs(farHeight - near.frame.height) < 1, severity: 3,
                 detail: "a day away \(farHeight) pt; 7 minutes with the hint \(near.frame.height) pt")
         // 8.9: on a regular-width iPad the countdown starts at 110 pt (a line about 131 pt tall; iPhone's 88 pt is about
