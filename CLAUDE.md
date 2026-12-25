@@ -14,7 +14,7 @@ Anything below uploads a build or changes something live. Check this list before
 | Trigger | What it does | Go-ahead needed |
 |---|---|---|
 | Push to `testflight`, or running `testflight.yml` without `dry_run` | Builds, signs and uploads to TestFlight | Test build only |
-| Merge to `main` touching `site/**`, or running `pages.yml` | Deploys popin.tangomike.app | Ship |
+| Merge to `main` touching `site/**` or `pages.yml`, or running `pages.yml` | Deploys popin.tangomike.app (Cloudflare Pages project `popin-site`) | Ship |
 | Running `publish-screenshots.yml` | Publishes screenshots at public URLs (the repo is public) for Grok to upload | Ship |
 
 Everything not listed here uploads and deploys nothing (`build.yml`, `ux-audit.yml` and `screenshots.yml` build and

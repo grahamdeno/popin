@@ -26,7 +26,7 @@ was decided.
 - **Listing source:** docs/app-store-listing.md. Screenshots: `screenshots.yml`, then `publish-screenshots.yml`
   with the run id (a ship step: it publishes public URLs).
 - **Privacy answer:** "Data Not Collected". The page is `site/privacy.html`.
-- **Websites:** popin.tangomike.app (`site/` here, deployed by `pages.yml` on merge), tangomike.app
+- **Websites:** popin.tangomike.app (`site/` here, deployed to Cloudflare Pages by `pages.yml` on merge), tangomike.app
   (grahamdeno/tangomike).
 - **Compiled-in dates:** the theme release calendar, `GumPalette.releaseDays` in `App/Shared/GumColors.swift`.
 - **EU:** excluded until there's a DSA trader declaration.
